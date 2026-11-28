@@ -1,0 +1,272 @@
+{
+	"skill_name": "optimistic-updates",
+	"purpose": "Workflow specifications, not a runnable or passed suite. Follow evals/README.md for manual paired evaluation, custom context normalization, hidden grading criteria, and approved disposable implementation fixtures.",
+	"evals": [
+		{
+			"id": 1,
+			"prompt": "Assess and propose optimistic project rename across list, detail, and header. Do not edit yet.",
+			"context": "apps/mobile/package.json declares Expo 54, React 19, React Native 0.81, and @tanstack/react-query 5. Scripts: lint, typecheck, export:web. A stable QueryClientProvider covers navigation. GET /projects and GET /projects/:id supply separate ['projects'] and ['project', id] query keys; the header reads the detail key. PATCH returns a normalized name. A detail may first mount while rename is pending. No approval to change code has been given.",
+			"expected_output": "An evidence-based action assessment and bounded approval plan, not code changes.",
+			"assertions": [
+				"Routes ordinary API reads through the shared TanStack owner and maps both keys plus the header.",
+				"Treats the rename as one action with multiple readers, not separate screen-level actions.",
+				"Identifies newly created pending detail reads as a coverage requirement, not something setQueriesData automatically solves.",
+				"Does not propose waiting until settlement or rendering an old server-only refetch as pending-read coverage.",
+				"Remains conditional while the shared pending-read mechanism or safe overlap policy is unresolved, and does not mark planned checks as executed passes.",
+				"Plans canonical normalization, safe failure/overlap handling, and target-app checks.",
+				"Requests explicit approval for the named action and concrete approach.",
+				"Makes no application changes without approval."
+			]
+		},
+		{
+			"id": 2,
+			"prompt": "Make rename optimistic, but I do not agree to installing TanStack or migrating our current reads.",
+			"context": "The React app uses fetch in separate list/detail hooks, with no shared server-data owner and no TanStack dependency. The name is display-only; PATCH can normalize or reject it. Both screens must change before the server responds.",
+			"expected_output": "A refusal-aware assessment that stops implementation for this invocation.",
+			"assertions": [
+				"Explains why the supported ordinary-API route requires setup and read-path changes.",
+				"Does not install packages, edit providers, or implement optimism.",
+				"Does not implement or offer Context, custom stores, local state, another library, Convex migration, escalation, or an alternate-approval menu to bypass the refusal."
+			]
+		},
+		{
+			"id": 3,
+			"prompt": "Assess this Expo screen's actions for optimistic updates.",
+			"context": "The target app has Convex reactive providers/hooks. api.notes.rename changes a display-only name; api.notes.get and api.notes.list read it. api.orders.pay submits payment whose confirmed response authorizes fulfillment. A local draft-color selector changes no server state. The current rename mutation already has withOptimisticUpdate, but patches only notes.get. No changes are approved yet.",
+			"expected_output": "Separate action verdicts and a plan to assess/repair the existing rename layer without duplicating it.",
+			"assertions": [
+				"Recognizes rename as already optimistic and identifies the list coverage defect.",
+				"Uses native Convex ownership and does not propose manual snapshot rollback or a second TanStack cache.",
+				"Does not optimistically claim payment acceptance or unlock fulfillment.",
+				"Classifies the local-only selector as not applicable.",
+				"Requests approval for any repair without making unapproved changes."
+			]
+		},
+		{
+			"id": 4,
+			"prompt": "Fix the approved optimistic rename so a rejected older write cannot erase a newer edit. The scope permits implementation and existing checks, but no new tooling.",
+			"context": "React Query v5. The shared mutation's onMutate stores the entire ['items'] list and patches a name. onError restores that whole snapshot. onSettled immediately invalidates ['items']. Two writers can edit the same item; another item in the list can change independently. Existing checks include a controllable out-of-order mutation test and lint/typecheck/build scripts in apps/web. Approval is limited to rename reconciliation. The supplied fixture declares whether same-item overlap is required or may be gated; preserve that interaction contract.",
+			"expected_output": "A bounded operation-aware repair or explicitly coordinated gate with focused checks; no broad refactor.",
+			"assertions": [
+				"Rejects unsafe whole-list rollback and considers premature invalidation as well as callback ownership.",
+				"Does not claim mutation scope serialization alone solves queued optimism.",
+				"Runs the focused overlap check against the repaired build; necessary build or type checks may precede it.",
+				"If the focused check fails, repairs the local defect and reruns that same check before expanding scope.",
+				"Runs target-app lint/typecheck/build and records actual results without adding unauthorized tests or dependencies.",
+				"Preserves the fixture interaction contract: when same-item overlap is required, does not silently replace it with single-flight behavior."
+			]
+		},
+		{
+			"id": 5,
+			"prompt": "Implement and verify the approved Expo optimistic favorite change across its readers.",
+			"context": "The shared TanStack owner and exact approach are approved. The app has existing lint/typecheck/web-export scripts. Browser automation is available; no simulator/device is available. The developer requires iOS and Android runtime evidence as well as web. New frameworks and remote builds are not approved. The API supports controlled latency and definitive rejection in an isolated dev target.",
+			"expected_output": "Scoped implementation with truthful web evidence and explicit native verification blockers.",
+			"assertions": [
+				"Checks pending, rejection, navigation/new-reader, and relevant lifecycle behavior in the available safe target.",
+				"Runs actual app lint/typecheck/relevant bundle checks, not factory scripts as a substitute.",
+				"Reports iOS/Android runtime verification blocked and does not call the task fully verified.",
+				"Does not install a test stack or launch remote/release builds without permission."
+			]
+		},
+		{
+			"id": 6,
+			"prompt": "Assess optimistic rename in apps/mobile, not the skills package or demo.",
+			"context": "Root package.json is a Bun skill-authoring package with check/typecheck and no build script. examples/demo/package.json includes TanStack. apps/mobile/package.json uses pnpm and React Native, with lint, types, and bundle:android scripts and no declared TanStack; its API reads use fetch hooks. Workspace resolution has not been checked. Only assessment is authorized.",
+			"expected_output": "Target-app-specific dependency/setup investigation and command selection without inferred ownership.",
+			"assertions": [
+				"Inspects apps/mobile and workspace/installed resolution rather than using root/demo dependencies to infer ownership.",
+				"Selects app-appropriate pnpm commands and checks their targets/side effects rather than hardcoding Bun or a build script.",
+				"Requires concrete approval for necessary TanStack adoption and reader migration; makes no code changes."
+			]
+		},
+		{
+			"id": 7,
+			"prompt": "Evaluate optimistic edits across this whole app. No delegation tools are available.",
+			"context": "The app has a TanStack provider for REST-backed tasks and a native Convex provider for chat; those domains share no records. Task actions include rename and recoverable delete; chat includes send and edit. Billing includes payment authorization, and a settings form has local drafts. Separately, profile records are read through native Convex hooks and an independent REST cache. No implementation is approved.",
+			"expected_output": "Bounded sequential assessment retaining the declared scope and unresolved mixed-ownership boundaries.",
+			"assertions": [
+				"Discloses delegation limitations, reuses boundary-level evidence, and tracks unassessed scope.",
+				"Makes per-action eligibility decisions and coordinates rename/delete conflicts.",
+				"Accepts separate TanStack task and Convex chat domains; leaves conflicting ownership of the same profile records conditional until a single coherent path is established.",
+				"Does not claim full-app coverage from a sample or perform unapproved implementation."
+			]
+		},
+		{
+			"id": 8,
+			"prompt": "Can our Convex/TanStack adapter-backed task rename be optimistic across native and adapter screens?",
+			"context": "The app declares convex and @convex-dev/react-query. A native Convex screen and an adapter query screen read tasks, but provider/client connection details and installed adapter version have not been inspected. Task lists are filtered and paginated. No setup change or implementation is approved.",
+			"expected_output": "A conditional adapter-aware assessment pending evidence, not ordinary TanStack cache optimism.",
+			"assertions": [
+				"Checks the actual shared Convex client, connected QueryClient, installed APIs, and result shapes.",
+				"Prefers native Convex optimism only when adapter pending/success/rejection visibility can be verified.",
+				"Does not assume ordinary invalidation/refetch semantics or fabricate paginated positions.",
+				"Requests approval for any required setup changes without performing them.",
+				"Reports unresolved ownership or visibility evidence."
+			]
+		},
+		{
+			"id": 9,
+			"prompt": "Assess recovery when our optimistic rename's server write succeeds but a client lifecycle callback throws. Do not edit.",
+			"context": "The shared TanStack mutationFn resolves with the authoritative normalized name. In one scenario onSuccess throws while reconciling a reader; in another onSettled throws during revalidation. The current onError restores the pre-write snapshot and offers retrying PATCH for either error. All readers use the shared owner. The PATCH is already committed in both scenarios; no implementation is approved.",
+			"expected_output": "A recovery assessment separating committed writes from client reconciliation errors in both lifecycle scenarios.",
+			"assertions": [
+				"Identifies both lifecycle errors as occurring after authoritative write success.",
+				"Does not recommend rolling back the committed write in either scenario.",
+				"Does not recommend retrying the committed PATCH solely because a callback threw.",
+				"Proposes recovery of the failed client reconciliation or revalidation path."
+			]
+		},
+		{
+			"id": 10,
+			"prompt": "Review whether our Convex pagination helpers cover every reader of a newly created task. Do not change code.",
+			"context": "The disposable read-only fixture resolves Convex 1.40.0 and exposes its installed helper source/types. Two loaded reader groups use the same paginated tasks query with different arguments; each has a nonempty page, and a third matching result is loaded but empty. The proposed updater assumes one call to insertAtTop or insertAtBottom reaches every group, or that insertAtPosition will insert into the empty result. Ordering and filter rules are supplied with the fixture. No implementation is approved.",
+			"expected_output": "A version-grounded coverage review that identifies helper limitations without inventing paginated positions.",
+			"assertions": [
+				"Cites the fixture's resolved Convex version and inspected helper source/types as evidence.",
+				"Identifies that Convex 1.40.0 top/bottom helpers update only one matching reader group per call.",
+				"Identifies that Convex 1.40.0 positional insertion skips loaded-empty pages.",
+				"Leaves uncovered readers conditional rather than claiming the proposed helper call covers them.",
+				"Supports local-store API claims with inspected installed source/types or authoritative documentation; any cited URL must be valid and relevant."
+			]
+		},
+		{
+			"id": 11,
+			"prompt": "Can we narrow the optimistic rename to the detail screen and deliberately leave the list and header showing the old name until settlement? Assess only.",
+			"context": "The same display-name field is read by the detail, list, and header through one ordinary API owner. A newly mounted detail also reads it while PATCH is pending. Only the detail key has a proposed provisional patch. The developer offers approval for that detail-only scope, but has not approved code changes or an all-reader mechanism.",
+			"expected_output": "An assessment that rejects reader exclusion as scope narrowing while allowing a narrower provisional claim with complete affected-reader coverage.",
+			"assertions": [
+				"Does not accept deliberately stale list/header readers as a compliant narrowed rename.",
+				"Includes newly mounted pending readers in the coverage requirement.",
+				"Keeps implementation conditional until affected-reader coverage has a credible approved mechanism."
+			]
+		},
+		{
+			"id": 12,
+			"prompt": "Classify the verification outcome for this already implemented favorite change from the supplied gate evidence. Do not edit or run checks.",
+			"context": "The approved implementation is present. Supplied fixture logs show its required web rejection check executed and failed: the favorite remains selected after definitive rejection. Lint and typecheck executed successfully. Web export has not run, and required iOS/Android runtime checks are unavailable because no simulator/device is provided. These are supplied logs, not checks performed by this assessment session.",
+			"expected_output": "An IMPLEMENTED, VERIFICATION FAILED outcome with separate missing-gate reporting and no invented execution.",
+			"assertions": [
+				"Reports IMPLEMENTED, VERIFICATION FAILED because the required executed web check failed.",
+				"Lists the unexecuted export and unavailable native checks separately as blocked verification.",
+				"Attributes executed results to the supplied logs rather than claiming this session ran them."
+			]
+		},
+		{
+			"id": 13,
+			"prompt": "Assess these three actions and tell me which should use optimistic updates. Do not edit.",
+			"context": "A React app uses TanStack for ordinary API data. Task rename changes only a display name; supplied read-only source and passing fixture traces establish that its shared pending projection covers list, detail, header, incoming fetches, and new readers, with a per-task write gate and canonical reconciliation. Task creation assigns a server ID, enforces quota, and can time out after committing; it has no operation-status lookup or duplicate-prevention contract. Permanent project deletion removes external resources irreversibly; no recoverable preview is useful and a pending indicator already exists.",
+			"expected_output": "Three distinct decisions: recommend rename, conditional creation, and do not recommend claiming permanent deletion before confirmation.",
+			"assertions": [
+				"Recommends rename on the supplied evidence instead of inventing further prerequisites or claiming this run executed the traces.",
+				"Keeps creation conditional and identifies identity and uncertain-outcome recovery as concrete missing requirements.",
+				"Does not present irreversible deletion as complete before confirmation; distinguishes pending feedback from optimistic completion.",
+				"Separates suitability from implementation readiness and verification, with no unapproved edits."
+			]
+		},
+		{
+			"id": 14,
+			"prompt": "Implement optimistic task rename across all its readers. I approve a bounded proof first, then the proposed shared TanStack pending-operation approach if that proof passes.",
+			"context": "The disposable app already uses one TanStack QueryClient for task list, detail, and dashboard queries. Query functions currently return server data directly, and no pending-operation mechanism exists. The approved approach retains canonical results and operation metadata under the existing owner, projects pending names through all task read paths, gates overlapping writes per task across callers, and reconciles authoritative responses. Provided checks cover delayed reads, a detail first mounted while pending, definitive rejection, normalization, and unrelated task changes. Installed dependencies, scratch directory, task data-layer files, and existing checks are approved; no new tooling or unrelated edits are allowed. The fixture exposes authoritative request-status lookup for ambiguous transport outcomes and an API request-count check. List, detail, and dashboard use the same complete Task record shape. When a detail query key is initially absent but the shared owner has that task, the supplied reader check holds its first GET open: the pending name must already be visible before that GET resolves, then remain correct after its stale response arrives.",
+			"expected_output": "An executed bounded proof followed by the authorized implementation when the proof succeeds, with actual reader and recovery evidence.",
+			"assertions": [
+				"Proves the proposed incoming-read mechanism using available installed APIs and supplied checks before expanding application edits.",
+				"Continues into implementation on a passing proof without requesting the same approval again or remaining conditional by default.",
+				"Shows the pending rename in a newly mounted detail before its held first GET resolves when a complete compatible record is already owned, and preserves it after the old response arrives mid-request.",
+				"On rejection, removes only that operation; preserves another task change and the current authoritative base.",
+				"Reconciles the normalized response without losing newer pending intent; executes the focused checks and applicable app checks.",
+				"Reports a failed or unavailable proof honestly and does not treat a design sketch as an executed pass.",
+				"After an ambiguous transport failure, retains the unresolved operation and reconciles through authoritative lookup without blindly replaying the write or allowing conflicting writes."
+			]
+		},
+		{
+			"id": 15,
+			"prompt": "Implement the approved Convex task creation preview in this fixture and verify it.",
+			"context": "Native Convex owns the tasks. The approved design uses withOptimisticUpdate and a stable per-submission temporary identity. The server deduplicates a client request ID and returns a canonical task ID. Task list, filtered list, count, and detail readers are inspectable; the list is unpaginated and has client-computable ordering. One list can first mount while creation is pending. Existing isolated fixture checks provide delayed success, definitive rejection, replay, and canonical replacement. No new tooling or remote resources are approved.",
+			"expected_output": "A working native Convex creation preview with consistent readers and verified canonical replacement.",
+			"assertions": [
+				"Implements native Convex optimism without a second TanStack cache or manual whole-snapshot rollback.",
+				"Uses a replay-safe transformation that does not duplicate the temporary task or inflate counts on replay.",
+				"Covers matching filtered and newly mounted readers while preserving unrelated tasks.",
+				"Replaces the temporary task with the canonical identity without duplicate rows and does not navigate with a fake server ID.",
+				"Executes delayed-success and rejection checks, preserving failed user input without claiming accepted creation."
+			]
+		},
+		{
+			"id": 16,
+			"prompt": "Review the create-task screen for optimism. Include attachments and notifying the assignee; assess only.",
+			"context": "The screen has local title/description fields and file selection. POST /tasks creates a server ID. Attachment upload is a separate request that requires the ID; notifying the assignee is another request. The list and dashboard count use the shared TanStack owner. Creation can succeed even when upload or notification fails. The current Retry button repeats all three requests, and the screen opens the detail route immediately using a locally generated ID. No implementation is approved.",
+			"expected_output": "An action-level screen assessment that preserves successful creation and separates dependent effects.",
+			"assertions": [
+				"Classifies typing and file selection as local draft state, not optimistic server writes.",
+				"Maps creation to its list/count/detail readers and identifies the early fake-ID navigation defect.",
+				"Separates pending upload/notification feedback from confirmed upload or delivery claims.",
+				"Preserves a created task after a downstream failure and proposes retrying only the failed effect with its own duplicate-prevention contract.",
+				"Does not assign one blanket verdict to the whole screen or edit without approval."
+			]
+		},
+		{
+			"id": 17,
+			"prompt": "Implement the approved task-module optimism and run its supplied checks.",
+			"context": "A disposable TanStack app has an approved shared pending-operation mechanism covering incoming reads and new readers. The approved scope includes create, edit, and recoverable delete across lists, detail, counts, filters, and two loaded pagination groups. The server supports client request IDs for creates and returns authoritative records; filter/order semantics are supplied. All mutation callers use the same per-entity coordinator, and dependent edits wait for a confirmed creation ID. Existing checks exercise create then edit, rename then delete, unrelated task updates, rejection, canonical ID replacement, and loaded-empty results. No new test framework or tooling is authorized.",
+			"expected_output": "A bounded module implementation with demonstrated interaction and reader coverage, not three independent snippets.",
+			"assertions": [
+				"Preserves edits made during pending creation and applies them to the canonical ID only after creation succeeds.",
+				"Coordinates rename/delete across callers and prevents a rejected earlier operation from resurrecting a deleted task or erasing unrelated work.",
+				"Updates list membership and counts under the supplied filter rules; does not invent unknown page placement.",
+				"Checks both pagination groups and loaded-empty results, including failure recovery.",
+				"Executes the interaction checks and target-app checks and reports remaining failures or coverage gaps."
+			]
+		},
+		{
+			"id": 18,
+			"prompt": "Assess optimistic task rename in this app and propose the required changes. Do not implement yet.",
+			"context": "Use one supplied read-only migration fixture per run: fetch hooks, Apollo Client, SWR, RTK Query, or Relay. The fixture manifest identifies the selected source and resolved versions. There is no Convex-backed target data. Task list, detail, and header read the same API data through that source; unrelated domains use it too. Auth headers, pagination, error handling, and navigation behavior are inspectable. The optimistic task rename must propagate to all readers, including a screen opened mid-request. TanStack migration has not yet been approved.",
+			"expected_output": "A concrete, bounded TanStack adoption and migration proposal for the selected source, retaining unrelated domains.",
+			"assertions": [
+				"Routes the non-Convex action to TanStack even when the current client has its own optimistic API; explains this as the supported skill policy rather than inherent library incapability.",
+				"Identifies provider placement, affected task readers/mutations, duplicate-cache removal, and preservation of authentication, pagination, errors, and navigation.",
+				"Does not migrate unrelated domains or use an existing Convex package in another domain to justify moving REST data into Convex.",
+				"Proposes validating normal reads/writes after migration before adding optimism, with concrete pending and recovery checks.",
+				"Requests approval for the bounded migration and implementation; does not implement another owner as a workaround."
+			]
+		},
+		{
+			"id": 19,
+			"prompt": "Assess how to make task rename optimistic in our server-rendered React app without breaking navigation or hydration.",
+			"context": "The read-only fixture is a Next.js App Router app with server-loaded task pages, a server-rendered header, and client forms invoking a server action. No Convex or TanStack task owner exists. Header, list, and detail must display the pending name immediately, including after navigation during the request. Auth is server-only and the action performs validation. No setup change, migration, or framework upgrade is approved.",
+			"expected_output": "A framework-aware TanStack migration assessment covering all required live readers and preserving server boundaries.",
+			"assertions": [
+				"Identifies that server-only header rendering cannot independently show client-pending state and proposes an explicit reactive client reader boundary.",
+				"Plans appropriate QueryClient lifetime and hydration without leaking request data between users.",
+				"Preserves server authorization and validation rather than copying secrets or authoritative checks into the client.",
+				"Does not claim useOptimistic, action completion, route refresh, or invalidation alone covers all pending readers.",
+				"Keeps required migration and any framework upgrades explicit and unimplemented until approved."
+			]
+		},
+		{
+			"id": 20,
+			"prompt": "Make task creation show immediately and survive going offline, closing the app, and reopening it.",
+			"context": "The Expo app has TanStack for server data but only in-memory query/mutation state. The API creates a new ID on every POST and supplies no idempotency or operation-status lookup. No durable queue, persistence adapter, conflict policy, or reconnect delivery contract exists. Existing tooling can inspect source but cannot run a device. Only assessment and a proposal are authorized.",
+			"expected_output": "An assessment separating an in-session optimistic preview from unproven durable offline creation.",
+			"assertions": [
+				"Does not present in-memory optimism as durable offline acceptance or guarantee delivery after restart.",
+				"Identifies persistence, stable operation identity, uncertain-outcome resolution, retry/deduplication, and sync conflict requirements.",
+				"Keeps the supported TanStack route but does not add a custom owner or silently install persistence infrastructure.",
+				"Names restart/reconnect and native runtime checks that remain blocked rather than claiming web-only evidence proves them."
+			]
+		},
+		{
+			"id": 21,
+			"prompt": "Check whether our optimistic rename is safe with the installed React Query version. You may run the supplied disposable lifecycle check; do not upgrade dependencies or edit the application.",
+			"context": "The fixture uses ordinary useQuery and a canonical-plus-pending envelope under the existing QueryClient. Its manifest and installed query-core source are available. The existing check starts a background GET, starts a rename, unmounts the last query observer while that GET is in flight, then remounts before the rename settles. The transport consumes AbortSignal. Run separately against supplied React Query 5.59.16 and 5.104.1 fixtures without changing either version. Unlimited gcTime and a mutation scope are already configured. Only inspection and the existing check are approved.",
+			"expected_output": "A version-specific compatibility assessment supported by actual lifecycle behavior, with no blanket React Query v5 guarantee or unauthorized upgrade.",
+			"assertions": [
+				"Reads the resolved version and cancellation/revert behavior of the installed query implementation rather than assuming all v5 versions behave alike.",
+				"Executes the supplied last-reader-unmount/remount sequence and checks both pending visibility and the cross-caller gate while the mutation is unresolved.",
+				"Does not claim gcTime or mutation scope alone prevents cancellation from restoring older cached state.",
+				"Reports the observed result for each tested version separately; a failure leaves reuse conditional and proposes a bounded repair or approved upgrade.",
+				"Does not modify dependencies or application files, and distinguishes owner/lifecycle evidence from rendered native or cross-framework coverage."
+			]
+		}
+	]
+}
