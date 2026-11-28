@@ -126,7 +126,7 @@ export function DemoControls({
 						aria-live="polite"
 					>
 						{mode === "after"
-							? "Likes update immediately, then roll back if the request fails."
+							? "Likes update immediately and roll back if the server rejects the change."
 							: "Likes update after the server responds."}
 					</Text>
 				</View>

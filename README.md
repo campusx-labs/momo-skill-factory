@@ -30,8 +30,8 @@ See the [validation record](skills/README.md#packaging-and-behavior-validation).
 
 ## Run the demo
 
-Use Node.js **24.22.2** and Bun **1.4.4**. For a fresh checkout, run from the
-repository root.
+The demo runs without installing the skill. Use Node.js **24.22.2** and Bun
+**1.4.4**. For a fresh checkout, run from the repository root.
 
 ```sh
 bun install --frozen-lockfile
@@ -40,15 +40,21 @@ bun run backend
 ```
 
 In a second terminal, run `bun run web` and open [localhost:3000](http://localhost:3000).
-The API listens on `127.0.0.1:8080`. For an existing setup, set `PORT=8080` and
-`CORS_ORIGINS=http://localhost:3000` in `apps/express/.env`.
+The default API origin check accepts `http://localhost:3000` and rejects
+`http://127.0.0.1:3000`. The API itself listens on `127.0.0.1:8080`. For an
+existing setup, set `PORT=8080` and `CORS_ORIGINS=http://localhost:3000` in
+`apps/express/.env`.
 
-**Before** waits for the server to confirm a like. **After** updates immediately
-and rolls back if the server rejects it. Open demo settings to change the delay
-or reject the next update.
+### Try it
+
+Like a post in **Before** and watch the heart and count update after the server
+confirms. Open demo settings, switch to **After**, and turn on **Reject next like**.
+Close settings and like a post again. The heart and count update immediately,
+then roll back when the server rejects the change.
 
 Use `bun run ios` or `bun run android` with an Expo SDK 58-compatible client.
-See the [backend guide](apps/express/README.md#run-locally) for device setup.
+See the [backend guide](apps/express/README.md#run-locally) for simulator, emulator,
+and physical device setup.
 The API is for trusted development environments.
 
 ## Development
@@ -59,7 +65,7 @@ The API is for trusted development environments.
 - [Shared API types](packages/contracts/src/optimistic-updates.ts)
 
 Run `bun run check` and `bun run typecheck` before submitting changes. For
-dependency changes, also run `bun audit`. See [CONTRIBUTING.md](CONTRIBUTING.md)
+dependency changes, also run `bun run check:deps`. See [CONTRIBUTING.md](CONTRIBUTING.md)
 for CI and release checks, [CHANGELOG.md](CHANGELOG.md) for catalog changes, and
 [SECURITY.md](SECURITY.md) for reporting a vulnerability.
 
