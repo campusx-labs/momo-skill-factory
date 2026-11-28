@@ -1,0 +1,22 @@
+{
+	"name": "@momo/express",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"dev": "bun --watch --env-file=.env src/index.ts",
+		"start": "bun --env-file=.env src/index.ts",
+		"typecheck": "tsc --noEmit"
+	},
+	"dependencies": {
+		"cors": "2.8.5",
+		"express": "5.3.0",
+		"helmet": "8.3.0",
+		"@momo/contracts": "workspace:*"
+	},
+	"devDependencies": {
+		"@types/cors": "^2.8.17",
+		"@types/express": "^5.0.0",
+		"@types/node": "^24.0.0",
+		"typescript": "~6.0.3"
+	}
+}
