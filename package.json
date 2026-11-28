@@ -1,0 +1,51 @@
+{
+	"name": "momo-skill-factory",
+	"version": "0.1.0",
+	"private": true,
+	"description": "Independently installable coding-agent skills with optional demo apps in a Bun monorepo.",
+	"packageManager": "bun@1.4.4",
+	"engines": {
+		"node": ">=24.22.2 <25",
+		"bun": "1.4.4"
+	},
+	"scripts": {
+		"prepare": "husky",
+		"check": "biome check . --max-diagnostics=1024",
+		"check:fix": "biome check . --write --max-diagnostics=1024",
+		"ci:biome": "biome ci . --max-diagnostics=1024",
+		"check:deps": "bun audit --audit-level=high",
+		"start": "bun run --cwd apps/expo start",
+		"web": "bun run --cwd apps/expo web",
+		"ios": "bun run --cwd apps/expo ios",
+		"android": "bun run --cwd apps/expo android",
+		"export": "bun run --cwd apps/expo export",
+		"typecheck": "bun run --cwd packages/contracts typecheck && bun run --cwd apps/express typecheck && bun run --cwd apps/expo typecheck",
+		"backend": "bun run --cwd apps/express dev",
+		"backend:start": "bun run --cwd apps/express start",
+		"expo-doctor": "bun run --cwd apps/expo expo-doctor",
+		"expo-deps:check": "bun run --cwd apps/expo expo-deps:check",
+		"ci:typecheck": "bun run typecheck",
+		"ci:expo-doctor": "bun run --cwd apps/expo expo-doctor",
+		"ci:bundle:web": "bun run --cwd apps/expo export --platform web --output-dir dist/dist-web",
+		"ci:bundle:ios": "bun run --cwd apps/expo export --platform ios --output-dir dist/dist-ios",
+		"ci:bundle:android": "bun run --cwd apps/expo export --platform android --output-dir dist/dist-android"
+	},
+	"lint-staged": {
+		"*.{js,jsx,ts,tsx}": "biome check --write --no-errors-on-unmatched",
+		"*.json": "biome check --write --no-errors-on-unmatched"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "2.4.16",
+		"husky": "9.1.7",
+		"lint-staged": "17.6.0"
+	},
+	"overrides": {
+		"glob": "14.0.4",
+		"minimatch": "11.0.5"
+	},
+	"workspaces": [
+		"apps/*",
+		"packages/*"
+	],
+	"license": "SEE LICENSE IN LICENSE"
+}
