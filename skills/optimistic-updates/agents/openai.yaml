@@ -1,0 +1,4 @@
+interface:
+  display_name: "Optimistic Updates"
+  short_description: "Assess, implement, and verify optimistic updates"
+  default_prompt: "Use $optimistic-updates to assess this React web or native action and propose a verified optimistic-update approach before making changes."
