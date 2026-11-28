@@ -1,0 +1,6 @@
+# Maintainers responsible for repository changes.
+# Keep both owners on each line; either eligible owner's approval can satisfy
+# GitHub's required code-owner review once enabled for the target branch.
+* @yashsinggg @MOHINI1403
+/.github/workflows/ @yashsinggg @MOHINI1403
+/.github/CODEOWNERS @yashsinggg @MOHINI1403

@@ -1,0 +1,17 @@
+name: Feature request
+description: Propose a skill, demo, or repository improvement.
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem and intended users
+      description: Describe the task and why current behavior is insufficient.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Proposed outcome and acceptance criteria
+      description: Include affected consumers, alternatives, and how to verify success.
+    validations:
+      required: true

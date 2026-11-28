@@ -1,0 +1,126 @@
+name: 🐞 Bug Report
+description: Report a bug in an Momo Skill Factory skill, demo, or repository tool.
+title: '[Bug]: '
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve Momo Skill Factory. Search open and closed
+        issues before opening a new report, and report one problem per issue.
+        If a matching report exists, add your reproduction details there.
+
+        Include what you know; optional fields can be left blank.
+        Remove credentials, tokens, personal data, and private project source
+        from prompts, logs, screenshots, and reproduction examples.
+        For suspected vulnerabilities, follow SECURITY.md instead of this form.
+
+  - type: checkboxes
+    id: existing_issues
+    attributes:
+      label: Existing reports
+      options:
+        - label: I searched open and closed issues and did not find a matching report.
+          required: true
+
+  - type: dropdown
+    id: component
+    attributes:
+      label: Affected area
+      description: Where did you encounter the problem?
+      options:
+        - Skill behavior or installation
+        - Demo app (web, iOS, or Android)
+        - Demo API or backend
+        - Repository setup, tooling, or CI
+        - Documentation
+        - Not sure
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Describe the bug
+      description: >-
+        Briefly explain the task and observed failure in your own words. If an
+        agent helps write this report, review its summary and distinguish what
+        you observed from the agent's explanation of the cause.
+      placeholder: Describe the task, the affected skill/page/command, and the unexpected result or error.
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Affected version or commit
+      description: Include the release, installed skill revision, or checkout commit if known. For a local checkout, run git rev-parse --short HEAD.
+      placeholder: Release/tag, commit SHA, or installed skill revision
+
+  - type: textarea
+    id: steps_to_reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Provide the smallest example that reproduces the problem. Include relevant commands, inputs, configuration, or a sanitized skill prompt.
+      placeholder: |
+        1. Start from this setup or state: ...
+        2. Run this command, invoke this skill, or open this page: ...
+        3. Perform this action with these inputs: ...
+        4. Observe this result: ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected_behavior
+    attributes:
+      label: Expected behavior
+      description: What should have happened? Include the relevant documentation or intended behavior if helpful.
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Include only details relevant to the affected area. Omit anything that does not apply.
+      placeholder: |
+        - Operating system and version:
+        - Shell (for installation or command-line issues):
+        - Node.js / Bun versions (node --version / bun --version):
+        - Skill installation method or command (if applicable):
+        - Coding agent and version (for skill issues):
+        - Model and exact skill name (for skill issues):
+        - Other relevant skills, plugins, or project instructions:
+        - Browser and version, or device/simulator and OS (for demo issues):
+        - Expo Go or development build and version (if applicable):
+
+  - type: textarea
+    id: skill_comparison
+    attributes:
+      label: Skill or platform comparison (if applicable)
+      description: >-
+        For skill issues, if practical, compare the same task in a fresh session
+        without the affected skill. Explain what you tried and whether the
+        behavior changed. This helps identify interactions with the agent,
+        model, or other instructions. Leave blank for unrelated issues;
+        "Not checked" is also a valid answer.
+      placeholder: |
+        - With the affected skill:
+        - Without the affected skill:
+        - Other relevant differences between the sessions:
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs or conversation excerpt
+      description: >-
+        Include the relevant error and surrounding output. For skill issues,
+        include a short sanitized excerpt showing the prompt, skill invocation,
+        and unexpected agent response or action. Remove secrets and private data;
+        a full conversation is not required. Code formatting is applied automatically.
+      render: text
+
+  - type: textarea
+    id: additional_context
+    attributes:
+      label: Screenshots and additional context
+      description: Attach screenshots or recordings if useful. Include how often the problem occurs, a last known working version, workarounds, or a minimal public reproduction link if available.
