@@ -1,0 +1,208 @@
+@layer theme, base, components, utilities;
+
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/preflight.css" layer(base);
+@import "tailwindcss/utilities.css" layer(utilities);
+@import "uniwind";
+
+/* Shared dark palette. */
+@theme static {
+	--color-surface-primary: #000000;
+	--color-surface-grouped-primary: #1c1c1e;
+	--color-surface-sidebar: #1c1c1e;
+	--color-label-primary: #ffffff;
+	--color-label-secondary: #aeaeb2;
+	--color-separator: rgba(255, 255, 255, 0.16);
+	--color-fill-quaternary: rgba(255, 255, 255, 0.08);
+	--color-scrim: rgba(0, 0, 0, 0.48);
+	--scrim-alpha: 0.48;
+	--color-accent-primary: #a49bff;
+	--color-accent-secondary: #e777f5;
+	--color-accent-surface: rgba(164, 155, 255, 0.14);
+	--color-status-success: #32d74b;
+	--color-status-draft: #ffd60a;
+	--color-status-error: #ed4956;
+	--color-post-accent: #0095f6;
+	--color-post-ring-primary: #c13584;
+	--color-post-ring-secondary: #fcaf45;
+	--color-post-media-overlay: rgba(0, 0, 0, 0.65);
+
+	--color-control-background: #242424;
+	--color-control-hover: #333333;
+	--color-control-press: #424242;
+	--color-control-focus: #333333;
+	--color-control-border: #424242;
+	--color-control-border-hover: #4a4a4a;
+	--color-control-border-press: #333333;
+	--color-control-border-focus: #424242;
+	--color-control-outline: var(--color-label-primary);
+	--color-control-placeholder: #757575;
+	--color-control-quiet: transparent;
+
+	/* Search input base. Comments uses the surface and separator roles. */
+	--color-input-background: transparent;
+	--color-input-hover: transparent;
+	--color-input-press: transparent;
+	--color-input-focus: transparent;
+	--color-input-border: #292929;
+	--color-input-border-hover: #333333;
+	--color-input-border-press: #242424;
+	--color-input-border-focus: #292929;
+	--color-input-outline: var(--color-label-primary);
+	--color-input-placeholder: #757575;
+
+	--spacing-control-inline: 18px;
+	--spacing-drawer-inline: 13px;
+	--spacing-drawer-item-gap: 7px;
+	--spacing-drawer-gap: 18px;
+	--radius-control: 9px;
+
+	--text-caption-2: 11px;
+	--text-caption-2--line-height: 13px;
+	--text-caption-2--letter-spacing: 0.06px;
+	--text-caption-1: 12px;
+	--text-caption-1--line-height: 16px;
+	--text-caption-1--letter-spacing: 0px;
+	--text-footnote: 13px;
+	--text-footnote--line-height: 18px;
+	--text-footnote--letter-spacing: -0.08px;
+	--text-subheadline: 15px;
+	--text-subheadline--line-height: 20px;
+	--text-subheadline--letter-spacing: -0.23px;
+	--text-callout: 16px;
+	--text-callout--line-height: 21px;
+	--text-callout--letter-spacing: -0.31px;
+	--text-body: 17px;
+	--text-body--line-height: 22px;
+	--text-body--letter-spacing: -0.43px;
+	--text-headline: 17px;
+	--text-headline--line-height: 22px;
+	--text-headline--letter-spacing: -0.43px;
+	--text-title-3: 20px;
+	--text-title-3--line-height: 25px;
+	--text-title-3--letter-spacing: -0.58px;
+	--text-title-2: 22px;
+	--text-title-2--line-height: 28px;
+	--text-title-2--letter-spacing: -0.56px;
+	--text-title-1: 28px;
+	--text-title-1--line-height: 34px;
+	--text-title-1--letter-spacing: -0.86px;
+	--text-large-title: 34px;
+	--text-large-title--line-height: 41px;
+	--text-large-title--letter-spacing: -1.2px;
+}
+
+@layer components {
+	.text-caption-2,
+	.text-caption-1,
+	.text-footnote,
+	.text-subheadline,
+	.text-callout,
+	.text-body,
+	.text-headline,
+	.text-title-3,
+	.text-title-2,
+	.text-title-1,
+	.text-large-title {
+		@apply text-label-primary web:font-[family-name:Inter,-apple-system,system-ui,"system-ui","Segoe_UI",Roboto,Helvetica,Arial,sans-serif] web:font-normal native:font-[family-name:InterRegular];
+		--typography-emphasis-weight: 600;
+		--typography-emphasis-face: InterSemiBold;
+	}
+}
+
+@utility text-headline {
+	@apply web:font-semibold native:font-[family-name:InterSemiBold];
+}
+
+@layer utilities {
+	.text-title-1,
+	.text-title-2,
+	.text-large-title {
+		--typography-emphasis-weight: 700;
+		--typography-emphasis-face: InterBold;
+	}
+}
+
+@utility emphasized {
+	@variant web {
+		font-weight: var(--typography-emphasis-weight, 600);
+	}
+
+	@variant native {
+		font-family: var(--typography-emphasis-face, InterSemiBold);
+	}
+}
+
+@layer components {
+	.app-button {
+		/* Match the native HTML button default above Pressable's web touch rule. */
+		@apply min-h-[44px] flex-row items-center justify-center gap-control-inline rounded-control border border-transparent bg-control-quiet px-control-inline py-0 active:opacity-70 disabled:opacity-35 web:aria-disabled:opacity-35 web:aria-disabled:pointer-events-none web:cursor-pointer web:touch-auto! web:text-surface-primary web:text-[13.3333px] web:leading-[normal] web:focus-visible:outline-2 web:focus-visible:outline-offset-2 web:focus-visible:outline-control-outline;
+	}
+
+	.app-input {
+		@apply min-h-[44px] rounded-control border-input-border bg-input-background px-4 py-0;
+
+		@variant web {
+			outline-style: none;
+			outline-width: 0;
+
+			&:focus {
+				outline: 2px solid var(--color-input-outline);
+				outline-offset: 2px;
+			}
+		}
+	}
+}
+
+@utility system-typography {
+	@variant web {
+		font-family: system-ui;
+	}
+
+	@variant native {
+		/* biome-ignore lint/a11y/useGenericFontNames: Native text accepts one family. */
+		font-family: System;
+	}
+}
+
+@utility app-selection {
+	&::selection {
+		color: var(--color-selection-label);
+		background-color: var(--color-control-hover);
+	}
+}
+
+@utility post-media-trigger {
+	@variant web {
+		&:focus-visible {
+			outline: none;
+
+			/* Keep the outline inside the carousel scrollport and visible over light media. */
+			&::after {
+				content: "";
+				position: absolute;
+				inset: 7px;
+				pointer-events: none;
+				outline: 2px solid var(--color-label-primary);
+				outline-offset: 2px;
+				box-shadow: 0 0 0 6px var(--color-post-media-overlay);
+			}
+		}
+	}
+}
+
+@theme static {
+	--color-selection-label: #cccccc;
+}
+
+@layer base {
+	html {
+		line-height: normal;
+	}
+}
+
+@utility app-sheet-tall {
+	height: 85dvh;
+	/* The original web sheet rounded its vertical translation to a whole pixel. */
+	bottom: calc(15dvh - round(nearest, 15dvh, 1px));
+}

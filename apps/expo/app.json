@@ -1,0 +1,57 @@
+{
+	"expo": {
+		"name": "Momo Skill Factory",
+		"slug": "momo-skill-factory",
+		"scheme": "momo-skill-factory",
+		"version": "0.1.0",
+		"icon": "./assets/branding/momo-icon-dark.png",
+		"userInterfaceStyle": "dark",
+		"ios": {
+			"icon": {
+				"light": "./assets/branding/momo-icon-light.png",
+				"dark": "./assets/branding/momo-icon-dark.png"
+			},
+			"supportsTablet": true
+		},
+		"android": {
+			"predictiveBackGestureEnabled": true,
+			"blockedPermissions": [
+				"android.permission.READ_EXTERNAL_STORAGE",
+				"android.permission.WRITE_EXTERNAL_STORAGE"
+			],
+			"adaptiveIcon": {
+				"foregroundImage": "./assets/branding/momo-adaptive-icon.png",
+				"monochromeImage": "./assets/branding/momo-monochrome-icon.png",
+				"backgroundColor": "#000000"
+			}
+		},
+		"web": {
+			"bundler": "metro",
+			"output": "single",
+			"favicon": "./assets/branding/momo-favicon.png"
+		},
+		"plugins": [
+			"expo-router",
+			"expo-font",
+			[
+				"expo-splash-screen",
+				{
+					"image": "./assets/branding/momo-with-glasses-transparent.png",
+					"imageWidth": 200,
+					"resizeMode": "contain",
+					"backgroundColor": "#FFFFFF",
+					"dark": {
+						"image": "./assets/branding/momo-with-glasses-transparent.png",
+						"backgroundColor": "#000000"
+					}
+				}
+			],
+			"expo-image",
+			"expo-status-bar"
+		],
+		"experiments": {
+			"typedRoutes": true,
+			"reactCompiler": true
+		}
+	}
+}
