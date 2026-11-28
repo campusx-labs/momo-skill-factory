@@ -1,0 +1,128 @@
+Momo Skill Factory Restricted Use License
+Version 1.0
+
+Copyright (c) 2026 Mohini Chauhan. All rights reserved except as granted below.
+
+Mohini Chauhan is the licensor. CAMPUSX SOCIAL TECHNOLOGIES PRIVATE LIMITED
+(CampusX) is the project affiliation. Affiliation does not transfer ownership,
+make CampusX a joint licensor, or grant trademark rights. The Licensor grants
+only rights she owns or is authorized to license.
+
+1. SCOPE
+
+These terms cover first-party materials supplied with this license, except
+materials under separate terms.
+
+- Skill Materials are the instructions, references, agent metadata, evaluation
+  files, helpers, and related files in each skill bundle under skills/. Copies
+  installed from a bundle remain Skill Materials.
+- Demo Materials are the first-party apps, API contracts, sample data, artwork,
+  and app configuration under apps/ and packages/.
+- Supporting Materials are the other first-party docs, catalog metadata, tools,
+  and configuration. This license may accompany authorized copies.
+
+Third-party works, public-domain material, and rights outside the Licensor's
+control are excluded. See Section 6.
+
+2. PERMITTED SKILL USE
+
+You may obtain Skill Materials from the official project, install and use them
+for your own development, make needed local or private backup copies, and
+privately modify your installation. This covers personal, internal business,
+and commercial app development. You may give the materials to an agent,
+assistant, or processing service solely to help with that work.
+
+You may use, publish, distribute, and sell apps and code you independently create
+with the skills. Using a skill alone does not license your app under these
+terms or require attribution in it. This permission does not cover embedded
+copies of protected Skill Materials or reuse of Demo Materials. Copied
+materials and third-party output retain their applicable terms.
+
+General programming ideas, techniques, functionality, and independent
+implementations remain available for use.
+
+3. SKILL DISTRIBUTION
+
+Except as allowed by these terms, the Licensor's written permission, platform
+rights, or law, you may not share, publish, sublicense, sell, or distribute Skill
+Materials. This applies to original and modified copies, including free or
+paid plugins, hosted products, APIs, prompt packs, courses, and catalogs.
+Renaming, translating, or changing the format does not remove these limits.
+
+Keep installed skill files out of repositories, application downloads, and
+packages you distribute. Preserve this license and applicable notices in
+permitted copies. Do not falsely claim authorship of the original Skill
+Materials or imply an official or endorsed release.
+Other users can install from the official project.
+
+4. DEMO USE
+
+You may download, inspect, build, run, and privately modify Demo Materials
+solely for local study, evaluation, testing, or demonstration. You may capture
+and share screenshots or recordings solely to explain the demo. Credit Momo
+Skill Factory and Mohini Chauhan, and respect applicable third-party rights
+and notices.
+
+Incorporating the demo, including its source, UI, API contracts, data, or
+artwork, into another product requires separate written permission. So do
+production use, public hosting, redistribution of source, builds, or standalone
+assets, rebranding, repackaging, sublicensing, resale, and extraction of artwork
+for other uses, subject to Section 6. You may apply the demo's general
+techniques in your own independently written apps.
+
+5. SUPPORTING MATERIALS AND CONTRIBUTIONS
+
+You may read and copy Supporting Materials as needed to obtain and use the
+skills, build and evaluate the demo, and preserve notices. Other reuse or
+distribution requires separate written permission, subject to Section 6.
+
+You may copy and modify materials as needed to submit a contribution through
+the official project. Contributors must have authority to offer their changes.
+Contributors retain ownership unless they agree otherwise. Any additional grant
+requires a separate agreement.
+
+6. THIRD-PARTY RIGHTS, BRANDING, AND ARTWORK
+
+Third-party software, fonts, artwork, and marks retain their own terms.
+Preserve their required notices. See THIRD-PARTY-LICENSES in the repository
+and the licenses shipped with installed dependencies. The repository notice
+file is not required to use an installed skill.
+
+Using CampusX, Momo, Instagram, Meta, or other third-party marks to brand
+another product or imply endorsement requires the relevant rights. Local use of
+the intact demo under Section 4 remains subject to third-party rights. These
+terms preserve lawful descriptive use.
+
+The demo includes AI-generated and AI-edited artwork. Provenance does not
+establish uniqueness, copyright protection, exclusive ownership, or freedom
+from third-party claims. These terms apply only to rights the Licensor controls.
+
+Hosting-platform permissions, including applicable GitHub viewing and forking
+rights, still apply. Those permissions grant no additional off-platform
+redistribution rights under this license. Mandatory legal rights, exceptions,
+and public-domain uses remain available.
+
+7. RIGHTS RESERVED AND TERMINATION
+
+The applicable rights holder reserves rights not expressly granted. These
+terms transfer no ownership and grant no exclusive license or general patent
+or trademark license.
+
+A breach ends the permissions under these terms. Stop the use they authorized
+and remove copies you no longer have permission to keep, except as required
+by law or allowed by separate rights. Termination does not affect ownership
+of independently created apps or third-party and mandatory legal rights.
+
+8. DISCLAIMER
+
+To the maximum extent permitted by applicable law, the materials are provided
+"AS IS", without warranties, including merchantability, fitness for a particular
+purpose, title, or non-infringement. The Licensor is not liable for claims, damages,
+or other liability arising from the materials or their use, except to the extent
+liability cannot lawfully be excluded.
+
+For other permissions, contact Mohini Chauhan through the maintainer channel
+at https://github.com/campusx-labs/momo-skill-factory.
+
+The catalog copy is at skills/LICENSE. A skill installer may omit that file.
+Read the catalog terms before installing. This is a source-available license.
