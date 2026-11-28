@@ -1,0 +1,3 @@
+[install]
+# Avoid duplicate native-module installations across Expo's peer dependency contexts.
+linker = "hoisted"

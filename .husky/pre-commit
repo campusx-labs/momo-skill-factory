@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+PROTECTED_BRANCHES=("main")
+CURRENT_BRANCH="$(git symbolic-ref --short HEAD || echo '')"
+
+for branch in "${PROTECTED_BRANCHES[@]}"; do
+  if [[ "$CURRENT_BRANCH" == "$branch" ]]; then
+    echo "🚫 Direct commits to the '$branch' branch are not allowed."
+    exit 1
+  fi
+done
+
+echo "🧹 Running lint-staged (format + lint on staged files)..."
+bunx lint-staged
+
+echo "✅ Commit allowed."
