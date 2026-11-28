@@ -1,0 +1,16 @@
+{
+	"name": "@momo/contracts",
+	"private": true,
+	"type": "module",
+	"exports": {
+		"./optimistic-updates": {
+			"types": "./src/optimistic-updates.ts"
+		}
+	},
+	"scripts": {
+		"typecheck": "tsc --noEmit"
+	},
+	"devDependencies": {
+		"typescript": "~6.0.3"
+	}
+}
