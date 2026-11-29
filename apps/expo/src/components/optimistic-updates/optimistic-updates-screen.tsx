@@ -1,8 +1,8 @@
 import { useNavigation } from "expo-router";
 import { useDrawerStatus } from "expo-router/drawer";
 import { DrawerActions } from "expo-router/react-navigation";
-import { useEffect, useRef, useState } from "react";
-import { Platform } from "react-native";
+import { type ComponentRef, useEffect, useRef, useState } from "react";
+import { type View as NativeView, Platform } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { DemoControls } from "@/components/optimistic-updates/demo-controls";
 import { InstagramProvider } from "@/components/optimistic-updates/instagram-context";
@@ -14,7 +14,14 @@ import {
 	type FooterPanel,
 	InstagramPanels,
 } from "@/components/optimistic-updates/instagram-panels";
-import { Heart, Home, Plus, Search, SquarePlay } from "@/components/ui/icons";
+import {
+	Heart,
+	Home,
+	Menu,
+	Plus,
+	Search,
+	SquarePlay,
+} from "@/components/ui/icons";
 import { Image } from "@/components/ui/image";
 import { Button, View } from "@/components/ui/tailwind-controls";
 import { Text } from "@/components/ui/text";
@@ -39,6 +46,8 @@ export default function OptimisticUpdatesScreen() {
 	const [view, setView] = useState<InstagramView>({ kind: "feed" });
 
 	const controlsTrigger = useRef<ToolDrawerTriggerHandle>(null);
+	const menuButton = useRef<ComponentRef<typeof NativeView> | null>(null);
+	const drawerOpenedFromMenu = useRef(false);
 	const drawerStatus = useDrawerStatus();
 	const previousDrawerStatus = useRef(drawerStatus);
 	const insets = useSafeAreaInsets();
@@ -56,8 +65,11 @@ export default function OptimisticUpdatesScreen() {
 			isWeb &&
 			drawerStatus === "closed" &&
 			previousDrawerStatus.current === "open"
-		)
-			controlsTrigger.current?.focus();
+		) {
+			if (drawerOpenedFromMenu.current) menuButton.current?.focus();
+			else controlsTrigger.current?.focus();
+			drawerOpenedFromMenu.current = false;
+		}
 		previousDrawerStatus.current = drawerStatus;
 	}, [drawerStatus, isWeb]);
 
@@ -69,6 +81,12 @@ export default function OptimisticUpdatesScreen() {
 	function handleOpenDrawer() {
 		// Sheet has completed its close and restored this trigger; blur before the drawer hides the scene.
 		if (isWeb) controlsTrigger.current?.blur();
+		drawerOpenedFromMenu.current = false;
+		navigation.dispatch(DrawerActions.openDrawer());
+	}
+
+	function handleMenuOpenDrawer() {
+		drawerOpenedFromMenu.current = true;
 		navigation.dispatch(DrawerActions.openDrawer());
 	}
 
@@ -279,15 +297,23 @@ export default function OptimisticUpdatesScreen() {
 						<View
 							className={
 								isWeb
-									? "flex-row h-[48px] items-center border-b border-separator"
-									: "flex-row h-[64px] items-center border-b border-separator"
+									? "flex-row h-[48px] items-center gap-[4px] border-b border-separator"
+									: "flex-row h-[64px] items-center gap-[4px] border-b border-separator"
 							}
 							testID="instagram-header"
 							style={{
-								paddingLeft: Math.max(insets.left, 16),
+								paddingLeft: Math.max(insets.left, 4),
 								paddingRight: Math.max(insets.right, 16),
 							}}
 						>
+							<Button
+								ref={menuButton}
+								className="w-[44px] min-h-[0px] h-[44px] p-[0px]"
+								aria-label="Open skill drawer"
+								onPress={handleMenuOpenDrawer}
+							>
+								<Menu size={23} colorClassName="accent-label-primary" />
+							</Button>
 							<InstagramWordmark
 								className={isWeb ? "w-[104px] h-[30px]" : "w-[122px] h-[38px]"}
 							/>
