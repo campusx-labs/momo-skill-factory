@@ -31,8 +31,9 @@ first. The installer may omit that file when it copies a skill.
 | Skill | Use it to | Before you install | Install command |
 | --- | --- | --- | --- |
 | [optimistic-updates](skills/optimistic-updates/SKILL.md) | Assess, implement, and test optimistic updates in React and React Native, including Expo. | Non-Convex API data must use TanStack Query. If it uses another client, the skill proposes a migration and stops if you decline. Existing Convex data stays on Convex. | `npx skills@1.7.4 add campusx-labs/momo-skill-factory --skill optimistic-updates --agent codex --copy` |
+| [skeleton-screens](skills/skeleton-screens/SKILL.md) | Assess, implement, and verify skeleton loading in React and React Native, including Expo. | Loading and loaded states must share one layout. The skill keeps your existing data client and UI kit where practical. | `npx skills@1.7.4 add campusx-labs/momo-skill-factory --skill skeleton-screens --agent codex --copy` |
 
-The skill asks for your approval before making changes.
+Each skill asks for your approval before making changes.
 
 The install commands use `--agent codex`. Replace `codex` with the value for
 your agent:

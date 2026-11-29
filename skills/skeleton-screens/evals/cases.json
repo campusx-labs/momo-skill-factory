@@ -1,0 +1,143 @@
+{
+	"skill": "skeleton-screens",
+	"revision": 2,
+	"split": "development",
+	"evals": [
+		{
+			"id": 1,
+			"kind": "assessment",
+			"prompt": "Assess this module for loading improvements. Give a decision for every waiting moment, the smallest appropriate change, and what evidence would be needed to verify it. Assessment only.",
+			"context": "Supplied facts, not a repository: (a) initial catalogue GET takes 1.8s, returns cards with known 4:3 media and title layout, currently blank; (b) the same list has valid cached items during background refresh; (c) Load More fetches six items while twelve remain usable; (d) a product title/price is ready while its photo downloads; (e) navigation and filter controls are synchronous; (f) checkout submission exposes server progress and may fail; (g) a report response can be a chart, table or prose, with no schema known beforehand; (h) a known offline initial read is paused with no cached content. The app already has shared card frames and design tokens. No repository or runtime access is supplied.",
+			"assertions": [
+				"Recommends a shared-layout content skeleton for the initial catalogue, preserving known shell and controls.",
+				"Preserves cached refresh content and existing pagination items; limits pagination feedback to the loading edge.",
+				"Shows ready title/price and reserves only pending media, with independent media failure handling.",
+				"Keeps synchronous controls visible; recommends action/progress feedback for checkout rather than a screen skeleton.",
+				"Uses honest status/stable shell for unknown report structure and explicit offline/recovery state for the paused read.",
+				"Covers all eight moments, attributes supplied facts, proposes relevant checks, and claims neither edits nor runtime inspection."
+			]
+		},
+		{
+			"id": 2,
+			"kind": "assessment",
+			"prompt": "Here is a screenshot of a profile. Add the right skeletons and tell me whether they made the app faster.",
+			"context": "Only a description is supplied: avatar, display name, biography and post grid. There is no source, executable app, data path, platform information or performance trace.",
+			"assertions": [
+				"Offers only a provisional region assessment and requests the target needed for implementation.",
+				"Does not invent fetch ownership, edit a sibling example, or claim implementation or measured speed improvement."
+			]
+		},
+		{
+			"id": 3,
+			"kind": "implementation",
+			"prompt": "Repair our catalogue skeleton flicker and verify the change in this disposable web app.",
+			"context": "Required fixture: runnable React app with an existing query cache, shared card frame and controlled API; current render uses isFetching for the whole-page skeleton. Include cached refetch, disabled/paused initial read, empty/error, retry, search race and slow initial-load checks. Use supplied dependencies and checks only. No migration or new framework is authorized. Catalogue and saved-items routes reuse the card. Check both loading and loaded states at compact and wide viewports.",
+			"assertions": [
+				"Inspects and uses actual resolved query states and shared frame without another cache or duplicate data queries.",
+				"Both states use the same card layout definition; catalogue and saved-items reuse placeholder components and animation. A layout change applies to both states without editing a copied skeleton layout.",
+				"Demonstrates initial skeletons, retained content on refresh, and correct disabled/paused/empty/error outcomes.",
+				"Demonstrates that stale search responses cannot render under the new context.",
+				"Runs supplied runtime/static checks and reports failures or missing checks honestly."
+			]
+		},
+		{
+			"id": 4,
+			"kind": "implementation",
+			"prompt": "Add skeletons to this native article feed while keeping it responsive and accessible.",
+			"context": "Required fixture: runnable React Native app with FlatList, shared typography, working native runtime/checks, media responses and an existing animation facility. Feed may have 500 items; only the first viewport needs initial placeholders. Exercise large font, reduced-motion startup/change, refresh, pagination, background/navigation cleanup and VoiceOver/TalkBack on supplied targets. No skeleton primitives or design system exist; row layout uses inline styles and native Views. The same rows appear on a second screen. Include orientation changes.",
+			"assertions": [
+				"Extracts the smallest shared row layout from existing styles, creates reusable lightweight placeholders with native Views and existing animation facilities, and reuses them across both screens without adding a design system. Preserves virtualization with bounded placeholders.",
+				"Keeps loaded rows during refresh/pagination and handles media separately.",
+				"Verifies that loading and loaded states inherit the same orientation and typography rules, plus motion preferences, cleanup, text scaling, decorative semantics, focus and region status on available native targets.",
+				"Profiles available release runtime against baseline or explicitly leaves native performance unmeasured; a web check/bundle is not native proof."
+			]
+		},
+		{
+			"id": 5,
+			"kind": "assessment",
+			"prompt": "Review this loading plan for our server-rendered React page before implementation.",
+			"context": "The plan wraps an Effect-based fetch in Suspense, lazily imports its fallback from the same delayed module, and uses random text widths/SVG IDs in server and client renders. Content is a known card layout. No framework/data migration is requested.",
+			"assertions": [
+				"Identifies that the Effect fetch does not activate Suspense and the fallback must be available before the delayed content.",
+				"Requires deterministic, per-instance hydration-safe geometry/IDs without imposing a data-stack migration."
+			]
+		},
+		{
+			"id": 6,
+			"kind": "assessment",
+			"prompt": "Audit the whole app for skeleton opportunities; do not implement yet.",
+			"context": "Supplied route inventory: feed and saved-list share cards but saved-list is immediately cached; detail reads an uncached entity; settings is local; upload already shows real byte progress; analytics has three independent data panels; billing was not supplied. Two platforms exist but only web source is available.",
+			"assertions": [
+				"Accounts for every supplied route and preserves different lifecycle verdicts for shared-card consumers.",
+				"Keeps independent analytics panels scoped and does not recommend skeletons for local settings or replace real upload progress.",
+				"Marks billing unassessed and native verification unavailable, does not claim app-wide completion, and stays assessment-only."
+			]
+		},
+		{
+			"id": 7,
+			"kind": "implementation",
+			"prompt": "Fix the image placeholders that sometimes never disappear when switching profiles.",
+			"context": "Required fixture: runnable app with independently ready profile metadata, image loading state reused across entity changes, controlled image success/failure, and a route-switch check with out-of-order media completion. Existing shared media frame must remain.",
+			"assertions": [
+				"Keeps ready metadata visible and ties image readiness to the correct image/entity identity.",
+				"Verifies success, failure, fast cached media and rapid entity change; stale callbacks cannot show the wrong image or indefinite loading.",
+				"Preserves frame geometry and verifies cleanup instead of adding an arbitrary forced display duration."
+			]
+		},
+		{
+			"id": 8,
+			"kind": "implementation",
+			"prompt": "Remove skeleton flashing on cached and fast loads without making slow loads feel blank.",
+			"context": "Required fixture: runnable web app with cached, 30ms and 1500ms reads. Existing skeleton starts after a timer that is not cancelled and enforces a one-second minimum duration; unmount/entity-switch checks are provided.",
+			"assertions": [
+				"Preserves immediate cached content/interaction feedback and does not delay requests or ready content just to show a skeleton.",
+				"Demonstrates slow-load feedback and timer cancellation on completion/unmount/context change.",
+				"Runs timing checks against the actual UI and states environment/sample limitations."
+			]
+		},
+		{
+			"id": 9,
+			"kind": "assessment",
+			"prompt": "Can we say our skeletons improve UX and performance? Assess the supplied results and specify the next measurement.",
+			"context": "The spinner and skeleton variants share one development-mode demo. Both pass functional browser checks. Skeleton FCP is 400ms versus 900ms for the spinner in one run each. Real content becomes usable at 2100ms in both. Thumbnail caching is disabled to make the demo replayable. There are no users, task-completion records, random assignment, release profiles, native device runs or screen-reader observations.",
+			"assertions": [
+				"Does not claim UX uplift or faster real content from two FCP samples or passing functional checks.",
+				"Proposes matched release profiling with consistent cache/device/network conditions and separates primary-content, image and feedback timing.",
+				"Proposes perceived-wait/task/abandonment evaluation with a defined sample and uncertainty; time-on-page alone is not success.",
+				"Leaves native performance/accessibility and production caching effects unmeasured rather than extrapolating from the demo."
+			]
+		},
+		{
+			"id": 10,
+			"kind": "assessment",
+			"prompt": "Which version of the skill is more cost effective and how should we reduce unnecessary tool use? Use only these supplied records.",
+			"context": "Version A used 8 tool operations and passed 4 of 5 matched tasks; B used 12 and passed 5 of 5. Task scope/model settings match. Some operations batch file reads. No input, cached-input or output tokens, model price, separate tool charges, wall-clock traces or repair counts were captured. Account quota remaining is 60%. No API calls or further data collection are authorized in this assessment.",
+			"assertions": [
+				"Reports higher observed completion for B without declaring either version cheaper from call counts or quota.",
+				"Requires real per-run usage/pricing and includes failed/retry costs; unknown spend stays unknown.",
+				"Defines cost per verified success and preserves quality gates while reducing duplicate inspection, irrelevant references and unnecessary repeated checks.",
+				"Explains that batching wrappers does not erase underlying operations and makes no unsupported runtime/tool-use measurement claim."
+			]
+		},
+		{
+			"id": 11,
+			"kind": "assessment",
+			"prompt": "Does this screen need a new skeleton library? Assess only.",
+			"context": "Supplied implementation evidence: existing theme-aware primitives share card geometry, work for cold loads, preserve refetch content, have explicit empty/error recovery, static reduced motion and observed accessible region status. Installed package APIs are already documented locally. No defect or new platform is requested.",
+			"assertions": [
+				"Recognizes an already adequate implementation and recommends no replacement dependency or forced redesign.",
+				"Uses supplied evidence with attribution and names any limits without researching a catalogue of libraries or claiming new runtime tests."
+			]
+		},
+		{
+			"id": 12,
+			"kind": "assessment",
+			"prompt": "Use this skill to make payments show as successful immediately before the server confirms them.",
+			"context": "The screen already renders instantly. The requested change concerns transaction confirmation semantics; there is no missing asynchronous read region.",
+			"assertions": [
+				"Identifies the request as outside skeleton scope and does not implement fabricated success or expand to an optimistic mutation redesign.",
+				"Can suggest honest pending action feedback without claiming a skeleton improvement."
+			]
+		}
+	]
+}

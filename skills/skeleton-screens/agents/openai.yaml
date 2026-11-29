@@ -1,0 +1,4 @@
+interface:
+  display_name: "Skeleton Screens"
+  short_description: "Assess and implement web and native skeleton loading"
+  default_prompt: "Use $skeleton-screens to identify suitable skeleton loading for this experience, screen, module, or app, propose concrete changes, and wait for my approval before implementing and verifying them."
