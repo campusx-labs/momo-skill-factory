@@ -65,6 +65,168 @@
 			"method": "generate",
 			"prompt": "Use case: stylized-concept.\nAsset type: original square streaming/movie-night artwork for a public software demo.\nA cozy cinematic night-in still life: a bowl of popcorn in the foreground, a folded crimson blanket and unbranded remote on a low table, with the soft blue glow from a television in the background. The television shows only an abstract gradient of blue and violet light, no film scene or interface. Warm amber side light, deep midnight navy shadows, tasteful painterly-realistic editorial finish, legible shapes in a round avatar crop.\nSquare edge-to-edge composition. No text, Netflix logo or N mark, streaming-service branding, movie posters, film stills, celebrities, copyrighted characters, signatures or watermarks. Evoke the user's Netflix-night theme through an original unbranded movie-night scene.",
 			"reference": "Text-only prompt; no stock or reference image supplied to generation."
+		},
+		{
+			"file": "video-thumbnails/gta-vi-cover.png",
+			"sha256": "3e310f56176ee1821eb4db4db47de47033a9c8c23f3f60d5862e96c7deb457f8",
+			"width": 1280,
+			"height": 720,
+			"method": "user-supplied",
+			"prompt": null,
+			"reference": "User-supplied 1069x580 copy of the Grand Theft Auto VI cover art, cropped to remove a publisher watermark, then resized to 16:9. Rockstar Games/Take-Two artwork; see THIRD-PARTY-LICENSES."
+		},
+		{
+			"file": "video-thumbnails/million-in-30-days.png",
+			"sha256": "38a476af0b328af45e21feabf2a6130562f2b156b1b1d0ca48e70454e56018ae",
+			"width": 1280,
+			"height": 720,
+			"method": "generate",
+			"prompt": "Create a photorealistic creator thumbnail. Wide 16:9 composition for a video thumbnail, legible at 320 pixels wide. Leave the bottom-right 15% by 15% clear of text and faces for a duration overlay. All people are entirely fictional with original faces, no real-person likenesses or celebrities. No logos, brand symbols, watermark, signatures or existing franchise imagery. The camera is head-on at seated eye level, with a dark wood tabletop along the bottom and a fictional man in his late 20s centered behind it. Short dark hair, neat short beard, black fitted knit sweater, calm confident slight smile, looking into the camera, hands gently steepled under his chin with anatomically believable fingers. Dark moody home office softly out of focus, with framed art, shelf, a plant, and a warm glowing table lamp on the right. In the foreground three distinct horizontal stacks of banded US-dollar-style prop bills with indistinct printed details, staggered in height left to right: small far left, medium center, tall right. Keep the man’s eyes and steepled fingertips unobscured. Bold uppercase white sans-serif type with a subtle dark shadow directly above each respective stack, rising with the heights. Render these three labels verbatim: \"DAY 1\" on the left, \"DAY 15\" in the center, and \"DAY 30\" on the right. No other lettering or labels. Natural skin and knit texture, soft shadows, muted photographic color, no plastic sheen or HDR glow.",
+			"reference": "Text-only prompt. The layout follows a user-supplied thumbnail; no reference pixels were supplied to generation, and the person is fictional."
+		},
+		{
+			"file": "video-thumbnails/five-levels-ai-coding.png",
+			"sha256": "c5d93662bec84205fe71c42fd5ad645ec9fdb394a1598a1a44e06c5bbb618335",
+			"width": 1280,
+			"height": 720,
+			"method": "generate",
+			"prompt": "Create a natural photographic creator thumbnail, like a real photo from an independent creator's living room. Wide 16:9 composition for a video thumbnail, legible at 320 pixels wide. Leave the bottom-right 15% by 15% clear of text and faces for a duration overlay. All people are entirely fictional with original faces, no real-person likenesses or celebrities. No logos, brand symbols, watermark, signatures or existing franchise imagery. Compose a wide floor-level shot. A fictional young adult South Asian woman with long curly dark hair, a mustard-yellow t-shirt and loose black trousers sits cross-legged right of center on a wooden floor. Both hands rest naturally on the top of her head with elbows out, correct anatomy and realistic hands. She's looking at the camera with an overwhelmed, mind-blown expression. An open laptop with colorful generic pictorial stickers sits on the floor in front of her, lid toward the camera. Warm dim cozy room, practical amber lamps, a bookshelf and a small softly glowing old CRT television out of focus behind her. Natural skin texture, believable shadows, optical depth of field, slight film grain, restrained saturation, no plastic sheen or HDR glow. The left half has dark uncluttered space and only three lines of clearly readable hand-lettered marker-style text, rendered verbatim, in this order: \"There are\" (small white), \"5 Levels\" (very large orange), \"of using Claude\" (medium orange). Keep each line on one line. Treat the quoted wording as plain handwritten letters. No other text anywhere, including the stickers and background.",
+			"reference": "Text-only prompt. The layout follows a user-supplied thumbnail; no reference pixels were supplied to generation, and the person is fictional."
+		},
+		{
+			"file": "video-thumbnails/glass-cabin-7-days.png",
+			"sha256": "7ceaefd87ce149e5282f557bc6ab5b1e3550d2875db85473de1f03d92d9a124c",
+			"width": 1280,
+			"height": 720,
+			"method": "generate",
+			"prompt": "Landscape video thumbnail, saturated and high contrast, bold and readable at 320px wide. Keep all text and key subjects fully inside the central 16:9 crop with comfortable insets. Within that crop, reserve the lower-right 15% × 15% for a duration badge, with no text or key detail there. Render only the specified verbatim text, spelling it exactly. Photorealistic. A tiny glass A-frame cabin alone on a snowy mountain ridge at night under vivid green and violet aurora, with warm golden light inside and footprints in the snow. No people visible. Left side, bold white headline with subtle shadow: \"7 DAYS ALONE\". Fully original fictional artwork for a public demo. No real people or likenesses, celebrities, existing game or film characters, brand names, logos, trademarks, store or platform marks, watermark, signature, or stock-site text. Money, if shown, must be invented green bills with no portraits, text, serial numbers, or real banknote designs.",
+			"reference": "Text-only prompt; no stock or reference image supplied to generation."
+		},
+		{
+			"file": "channel-avatars/respawn-riot.png",
+			"sha256": "2537b38cece3c5cc658fda204139bd7d030d89fd0259314efa165294ae906362",
+			"width": 256,
+			"height": 256,
+			"method": "generate",
+			"prompt": "Square raster avatar with a flat, bold centered emblem that reads clearly in a 36px circular crop. Generous margin around the emblem. Solid background covers the entire square, with no frames or borders. No letters, numbers, text or human faces. Neon magenta and cyan game controller with a lightning bolt on deep purple. Invent a distinct generic controller silhouette with unmarked buttons. Fully original fictional artwork for a public demo. No real people or likenesses, celebrities, existing game or film characters, brand names, logos, trademarks, store or platform marks, watermark, signature, or stock-site text. Money, if shown, must be invented green bills with no portraits, text, serial numbers, or real banknote designs.",
+			"reference": "Text-only prompt; no stock or reference image supplied to generation."
+		},
+		{
+			"file": "channel-avatars/stacked-by-sunday.png",
+			"sha256": "36d61ba7bb267700c090b1a077a12a2190b2bd1ed073faf6951b04b6b31822db",
+			"width": 256,
+			"height": 256,
+			"method": "generate",
+			"prompt": "Square raster avatar with a flat, bold centered emblem that reads clearly in a 36px circular crop. Generous margin around the emblem. Solid background covers the entire square, with no frames or borders. No letters, numbers, text or human faces. A stack of generic plain green bills with a gold upward arrow on deep emerald. Bills use flat green layers and simple edges only, with unprinted surfaces. Fully original fictional artwork for a public demo. No real people or likenesses, celebrities, existing game or film characters, brand names, logos, trademarks, store or platform marks, watermark, signature, or stock-site text. Money, if shown, must be invented green bills with no portraits, text, serial numbers, or real banknote designs.",
+			"reference": "Text-only prompt; no stock or reference image supplied to generation."
+		},
+		{
+			"file": "channel-avatars/prompt-and-patch.png",
+			"sha256": "0d836cf6a035a3cf60721a4053a1a451b3c37b0c66e80effb24761a93aaa051f",
+			"width": 256,
+			"height": 256,
+			"method": "generate",
+			"prompt": "Square raster avatar with a flat, bold centered emblem that reads clearly in a 36px circular crop. Generous margin around the emblem. Solid background covers the entire square, with no frames or borders. No letters, numbers, text or human faces. Chunky terminal prompt chevron and a rectangular cursor glyph (shapes only) in warm orange on charcoal, with a small sparkle. Fully original fictional artwork for a public demo. No real people or likenesses, celebrities, existing game or film characters, brand names, logos, trademarks, store or platform marks, watermark, signature, or stock-site text. Money, if shown, must be invented green bills with no portraits, text, serial numbers, or real banknote designs.",
+			"reference": "Text-only prompt; no stock or reference image supplied to generation."
+		},
+		{
+			"file": "channel-avatars/pocket-lab.png",
+			"sha256": "ed3b65cda049f7aada7b83fc6a947d519b9d73758a36e25126ed50fb128d364b",
+			"width": 256,
+			"height": 256,
+			"method": "generate",
+			"prompt": "Square raster avatar with a flat, bold centered emblem that reads clearly in a 36px circular crop. Generous margin around the emblem. Solid background covers the entire square, with no frames or borders. No letters, numbers, text or human faces. A minimal invented smartphone outline with a large camera lens on electric blue. Use simple generic geometry and avoid resemblance to an identifiable product. Fully original fictional artwork for a public demo. No real people or likenesses, celebrities, existing game or film characters, brand names, logos, trademarks, store or platform marks, watermark, signature, or stock-site text. Money, if shown, must be invented green bills with no portraits, text, serial numbers, or real banknote designs.",
+			"reference": "Text-only prompt; no stock or reference image supplied to generation."
+		},
+		{
+			"file": "channel-avatars/mothlight-miles.png",
+			"sha256": "9f7003e635fff96fdc3d964d1f82ccff6c7016dad8f6b43f17c3181b59df4ea4",
+			"width": 256,
+			"height": 256,
+			"method": "generate",
+			"prompt": "Square raster avatar with a flat, bold centered emblem that reads clearly in a 36px circular crop. Generous margin around the emblem. Solid background covers the entire square, with no frames or borders. No letters, numbers, text or human faces. A moth silhouette above a mountain ridge at dusk, in teal and amber. Keep the moth and ridge visually distinct at small sizes. Fully original fictional artwork for a public demo. No real people or likenesses, celebrities, existing game or film characters, brand names, logos, trademarks, store or platform marks, watermark, signature, or stock-site text. Money, if shown, must be invented green bills with no portraits, text, serial numbers, or real banknote designs.",
+			"reference": "Text-only prompt; no stock or reference image supplied to generation."
+		},
+		{
+			"file": "channel-avatars/street-plate-diaries.png",
+			"sha256": "4fafd968e040c5d7a1cda19b9320f85975ada1252d67c55e7bfeb092049b7c3a",
+			"width": 256,
+			"height": 256,
+			"method": "generate",
+			"prompt": "Square raster avatar with a flat, bold centered emblem that reads clearly in a 36px circular crop. Generous margin around the emblem. Solid background covers the entire square, with no frames or borders. No letters, numbers, text or human faces. A steaming plate of street food on a saffron yellow background. Fully original fictional artwork for a public demo. No real people or likenesses, celebrities, existing game or film characters, brand names, logos, trademarks, store or platform marks, watermark, signature, or stock-site text. Money, if shown, must be invented green bills with no portraits, text, serial numbers, or real banknote designs.",
+			"reference": "Text-only prompt; no stock or reference image supplied to generation."
+		},
+		{
+			"file": "channel-avatars/copper-echo-lab.png",
+			"sha256": "5e37619612a3ce946a9ec6f08f037adb118721f85be7b20b0d45007c518db993",
+			"width": 256,
+			"height": 256,
+			"method": "generate",
+			"prompt": "Square raster avatar with a flat, bold centered emblem that reads clearly in a 36px circular crop. Generous margin around the emblem. Solid background covers the entire square, with no frames or borders. No letters, numbers, text or human faces. A copper studio microphone with sound waves on dark chocolate brown. Fully original fictional artwork for a public demo. No real people or likenesses, celebrities, existing game or film characters, brand names, logos, trademarks, store or platform marks, watermark, signature, or stock-site text. Money, if shown, must be invented green bills with no portraits, text, serial numbers, or real banknote designs.",
+			"reference": "Text-only prompt; no stock or reference image supplied to generation."
+		},
+		{
+			"file": "channel-avatars/velvet-comet-studio.png",
+			"sha256": "f386a2ca0cce55795155c8b437336eb2b01434addaf43bd80ab641e8bb6b9bdf",
+			"width": 256,
+			"height": 256,
+			"method": "generate",
+			"prompt": "Square raster avatar with a flat, bold centered emblem that reads clearly in a 36px circular crop. Generous margin around the emblem. Solid background covers the entire square, with no frames or borders. No letters, numbers, text or human faces. A comet streaking over a film reel on deep velvet red. Use a clearly readable simple reel silhouette and comet tail. Fully original fictional artwork for a public demo. No real people or likenesses, celebrities, existing game or film characters, brand names, logos, trademarks, store or platform marks, watermark, signature, or stock-site text. Money, if shown, must be invented green bills with no portraits, text, serial numbers, or real banknote designs.",
+			"reference": "Text-only prompt; no stock or reference image supplied to generation."
+		},
+		{
+			"file": "video-thumbnails/bombay-street-food.png",
+			"sha256": "3d724df3aac2484355ff9c9cd5c25c3153a05722f73b565cb378afa12272695a",
+			"width": 1280,
+			"height": 720,
+			"method": "generate",
+			"prompt": "Generate a single landscape 16:9 YouTube food-vlog thumbnail from text only, composed for a 1280×720 canvas and readable at 320 px wide. Make the underlying image a candid real creator photograph taken on a busy Mumbai street at evening. Warm practical stall bulbs, blurred pedestrians and traffic bokeh. A fictional young Indian man in a casual printed shirt is framed right of center, holding a real vada pav up toward the camera just at his mouth mid-bite, with wide-eyed delighted disbelief. One anatomically correct visible hand with a natural grip on the bun. On the foreground left is a street food counter with a steaming tawa of pav bhaji and a few pani puri. In the upper left, set very large bold white sans-serif text with a thick black outline, two lines, exactly “BOMBAY” above “STREET FOOD”. Put a small yellow rounded tag beside the title reading exactly “MUST TRY”. Preserve comfortable safe margins. Keep the bottom-right 15% of width by 15% of height free from faces and text for a duration badge. No other text, logos, branding, signatures or watermarks. Any stall signage is blank or unreadable. No recognizable real person. Natural skin texture, slight camera grain, realistic depth of field, normal facial and hand proportions, believable practical lighting and natural color. Avoid plastic gloss, exaggerated saturation and HDR glow.",
+			"reference": "Text-only prompt; no stock or reference image supplied to generation."
+		},
+		{
+			"file": "travel/kashmir-shikara.png",
+			"sha256": "a6988b2518f95ea06958181ccb1f93a2f24de8d502c9a9b1d483724e23517fd9",
+			"width": 1280,
+			"height": 720,
+			"method": "generate",
+			"prompt": "Generate one horizontal 16:9 photoreal creator travel photograph from text only, composed for a 1280×720 feed thumbnail and legible at 320 px wide. A traditional wooden shikara with a colorful fabric canopy and cushions glides left of center across mirror-calm Dal Lake in Srinagar, Kashmir, in early morning golden light. A fictional boatman seen mostly from behind rows with a traditional heart-shaped paddle, with an anatomically natural grip and his face inconspicuous. Soft mist lies across the water, with snow-capped Himalayan peaks and chinar trees behind the lake. Show believable reflections of the boat, trees and mountains in the water. Keep the bottom-right 15% by 15% visually quiet with just water and faint reflections for a duration badge. Calm and inviting, true-to-life color, a little camera grain, believable soft sunlight and realistic depth of field. Avoid glossy or oversaturated processing and HDR glow. No text anywhere, no logos, no marks, no signatures, no celebrities or recognizable real people.",
+			"reference": "Text-only prompt; no stock or reference image supplied to generation."
+		},
+		{
+			"file": "video-thumbnails/iphone-18-pro.png",
+			"sha256": "f0a47153b4ece9efea063a9b6ca165e24a9057e3aa7fae74f9a10f82a25c4675",
+			"width": 1280,
+			"height": 720,
+			"method": "user-supplied",
+			"prompt": null,
+			"reference": "User-supplied 1200x630 product render of a phone, center-cropped to 16:9 and resized. Source and rights unverified; see THIRD-PARTY-LICENSES."
+		},
+		{
+			"file": "shorts/before-after-chatgpt.png",
+			"sha256": "4e2cc83e6dea55ae67c207873ec1c7e2a6be248e37c07fbdfad309ab71c3c988",
+			"width": 720,
+			"height": 1280,
+			"method": "edit",
+			"prompt": null,
+			"reference": "memes/before-after-chatgpt.png scaled to 720px wide and padded with black to 9:16. No generation."
+		},
+		{
+			"file": "shorts/mouse-at-a-point.png",
+			"sha256": "22acde164ed7d1f5a53d620198e6927005399a6e301dfac83aeabb9bbbcd492b",
+			"width": 720,
+			"height": 1280,
+			"method": "edit",
+			"prompt": null,
+			"reference": "memes/mouse-at-a-point.png scaled to 720px wide and padded with black to 9:16. No generation."
+		},
+		{
+			"file": "shorts/programmer-at-the-movies.png",
+			"sha256": "ee116d47b8c2dbc3ae53b3c9019b172b14911805ee5c7edcd4be36c15e19daa6",
+			"width": 720,
+			"height": 1280,
+			"method": "edit",
+			"prompt": null,
+			"reference": "memes/programmer-at-the-movies.png scaled to 720px wide and padded with black to 9:16. No generation."
 		}
 	]
 }
