@@ -11,4 +11,4 @@
   the demo. Redistributing the skill or demo files requires written permission.
 
 See the [validation record](skills/README.md#packaging-and-behavior-validation)
-and [release policy](CONTRIBUTING.md#catalog-changes-and-releases).
+and [release policy](MAINTAINING.md#catalog-changes-and-releases).

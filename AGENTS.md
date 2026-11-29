@@ -32,7 +32,7 @@
 - Run `bun run check` for every change and `bun run check:deps` for dependency changes.
   Use frozen installs to verify lockfile changes.
 - Preserve `.github/workflows/pr-checks.yml` with its Blacksmith runner, pinned
-  runtimes, app checks, and PR result reporting, as documented in `CONTRIBUTING.md`.
+  runtimes, app checks, and PR result reporting, as documented in `MAINTAINING.md`.
   Do not add separate audit or workflow-validation workflows.
 - PR checks require Blacksmith runner access, but no deployment environment or
   secrets. Keep contributor checks read-only and optional comment reporting in a
@@ -126,7 +126,7 @@
 
 ## Skills
 
-- Root `package.json` owns the catalog release version. Follow the release policy in `CONTRIBUTING.md`
+- Root `package.json` owns the catalog release version. Follow the release policy in `MAINTAINING.md`
   and record consumer-facing skill changes under `Unreleased` in `CHANGELOG.md`.
   Keep the demo's version separate; do not add per-skill version files or require
   root metadata at skill runtime. Tagging/pushing and release publication require

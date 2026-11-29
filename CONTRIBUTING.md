@@ -1,201 +1,272 @@
 # Contributing
 
-Use a focused branch and a pull request with a clear problem, scope, and evidence. Keep
-unrelated refactors separate. The local hook uses Bash strict mode,
-blocks direct commits on `main`, prints progress messages, and runs `bunx lint-staged`
-for staged JavaScript, TypeScript, and JSON formatting/linting. Review the resulting
-staged diff before committing. Hosted review and CI remain required.
+Thanks for helping improve Momo Skill Factory. This guide covers what you can
+contribute and how to get a change merged, step by step.
 
-## Licensing and contribution scope
+| I want to… | Start here |
+| --- | --- |
+| Report a bug | [Open a bug report](https://github.com/campusx-labs/momo-skill-factory/issues/new?template=bug_report.yml) |
+| Suggest a feature, demo, or new skill | [Open a feature request](https://github.com/campusx-labs/momo-skill-factory/issues/new?template=feature_request.yml) |
+| Fix a bug, improve a skill, or update the docs | [Contribute step by step](#contribute-step-by-step) |
+| Report a vulnerability | [SECURITY.md](SECURITY.md). Don't open a public issue. |
 
-The [Restricted Use License](LICENSE) permits skill use in your own application
-development while prohibiting redistribution/resale of original or modified skills.
-The demo, shared contracts, and first-party media are for local evaluation
-and demonstration. You may share credited screenshots or recordings to explain
-the demo under the license. Redistributing demo files or reusing them in other
-products requires written permission. Third-party rights and mandatory legal
-exceptions still apply.
+---
 
-Keep the root `LICENSE` and the catalog-level `skills/LICENSE` aligned. The catalog
-has one shared license; do not add copies inside individual skill folders. A skill
-installer may omit the parent license file, so installation documentation must
-point readers to the catalog terms before installation.
-License changes are consumer-facing catalog changes and must be described under
-`Unreleased`. Do not imply that an independently developed consuming application
-inherits these restrictions solely because its developer used a skill.
+## Before you start
 
-Keep upstream texts, source references, media/branding notices, and open review
-items together in `THIRD-PARTY-LICENSES`. Update that file when dependencies or
-assets change, preserving upstream wording. Do not invent copyright holders or
-fill missing notices from a guessed template. Review open items and any additional
-native/binary notices before distributing the affected build. No notice collector
-or additional licensing directory is required by this project.
+Read these before you contribute:
 
-Contributors retain their own rights unless they separately agree otherwise. Do not
-assume that a pull request transfers ownership to Mohini Chauhan or CampusX. Before
-accepting outside contributions, confirm the rights and maintainer permission needed
-to include and distribute them under the intended terms. No contributor agreement
-or company ownership assignment is created by the project-affiliation notice.
+- [License](LICENSE)
+- [Security policy](SECURITY.md)
 
-## Development
+---
 
-1. Use the Node and Bun versions documented in the README.
-2. Run `bun install --frozen-lockfile` from the root.
-3. Make the change and run `bun run check`.
-4. Run `bun run check:deps` for dependency changes. Commit the manifest and root
-   lockfile together; review transitive changes and lifecycle scripts.
-5. Include relevant evidence and remaining limitations in the pull request.
+## About this repository
 
-Use `bun run check:fix` to apply formatting. Add dependencies with
-`bun add --dev --exact <package>` only when repository tooling needs them. Runtime
-dependencies belong to their owning manifest: `apps/expo/package.json` or
-`apps/express/package.json`. Add dependencies from that app and commit the single
-root lockfile. Shared API types belong in `packages/contracts/` with no runtime
-server dependencies. Both apps consume its typed exports, never another app's source.
-Keep application assets under `apps/expo/assets/`. Run `bun run typecheck` to check
-contracts, Express, and Expo. Add features within existing apps; add another app
-only when a real demonstration needs it.
+This repository is a monorepo with two parts: **skills** that you install into
+a coding agent, and **demo apps** that show what each skill builds.
 
-## Catalog changes and releases
+- [Bun](https://bun.sh) workspaces manage the packages, with one lockfile at the root.
+- [TypeScript](https://www.typescriptlang.org) is used throughout.
+- The demo app uses [Expo](https://expo.dev) and [Expo Router](https://docs.expo.dev/router/introduction/)
+  to run on web, iOS, and Android from one codebase.
+- Styling uses [Uniwind](https://uniwind.dev) (Tailwind CSS for React Native)
+  and [HeroUI](https://heroui.com) components on web.
+- [TanStack Query](https://tanstack.com/query) handles server data in the demo.
+- The demo API runs [Express](https://expressjs.com) on Bun.
+- [Biome](https://biomejs.dev) formats and lints the code.
+- [GitHub Actions](https://docs.github.com/actions) runs the checks on every pull request.
 
-For consumer-facing skill changes, add an entry under `Unreleased` in
-[CHANGELOG.md](CHANGELOG.md). Identify the affected skills, compatibility impact,
-validation, and migration steps when required. Explain the intended patch/minor/major
-impact in the PR; update the root catalog version during release preparation.
-Demo-only and internal tooling changes do not require a catalog version bump.
+### Structure
 
-The root `package.json` is the single catalog version source. Keep skill bundles
-independently installable without per-skill manifests or version files. Identify
-an installed skill by its name and exact catalog tag or full commit SHA.
+```text
+apps/
+├── expo/         Demo app for web, iOS, and Android
+└── express/      Demo API
+packages/
+└── contracts/    API types shared by both apps
+skills/
+└── <skill-name>/ One folder per skill
+```
 
-Use semantic versioning across the catalog:
+| Path | What it contains |
+| --- | --- |
+| `skills/<skill-name>/` | A skill's instructions, references, and evaluations. Each skill installs on its own. |
+| `apps/expo/` | The demo app. Code is grouped by demo, such as `components/optimistic-updates/`. |
+| `apps/express/` | The demo API. Each demo has a folder under `src/features/`. |
+| `packages/contracts/` | Request and response types shared by the app and the API. |
 
-- Compatible fixes and clarifications receive a patch bump.
-- New skills or compatible capabilities receive a minor bump.
-- Breaking changes receive a minor bump while on `0.x`, explicitly marked breaking;
-  from `1.0.0` onward, they receive a major bump. Breaking changes include skill
-  removal/renaming, new required tools, and incompatible approval boundaries.
-- Demo-only and internal tooling changes do not bump the catalog. Use the highest
-  applicable bump across affected skills.
+---
 
-Releases are manual and require explicit release approval:
+## What you can contribute
 
-1. Confirm distribution rights, legal review of the custom license and authority to
-   grant it, a monitored private security-reporting
-   path, repository protections, and hosted CI results before public release.
-2. Review changed bundles and verify discovery and isolated installation for the
-   supported agents. Run fresh-context behavior evaluations for behavior changes
-   and before the initial release; packaging checks alone are insufficient.
-3. Run the relevant repository and demo checks. Record exact tools, results, and
-   unresolved findings. Keep dependencies and demo code out of skill-only installs.
-4. Prepare a reviewed release PR with matching root version and dated changelog
-   heading `X.Y.Z - YYYY-MM-DD`. Retain an `Unreleased` section and document breaking
-   changes, required actions, and validation limits.
-5. After approval and merge, tag the exact reviewed commit on `main` with an annotated
-   `vX.Y.Z` tag and publish matching GitHub Release notes. Verify installation from
-   that tag before announcement. Mark preview versions as prereleases.
+**Welcome:**
 
-Never overwrite a published tag. Correct a bad release with a new version; consumers
-can reinstall a known-good exact revision in a fresh session after reviewing local
-customizations. Reinstallation does not undo application changes made by a skill.
-Creating a local version record does not publish a release or authorize tagging/pushing.
+- Bug fixes in a skill, the demo apps, or the repository tooling.
+- Improvements to an existing skill's instructions, references, or evaluations.
+- New skills for React and React Native apps. Open a feature request first so
+  the scope can be agreed.
+- Demo changes that show a skill's results more clearly.
+- Documentation fixes and clarifications.
 
-## GitHub security settings
+**Please don't:**
 
-These controls require configuration in GitHub settings.
-Use the existing PR workflow. No additional workflow, action, package, or secret is
-needed for this checklist. Pushing, changing settings, and making the repository
-public remain separate actions requiring explicit authorization.
+- Combine unrelated changes in one pull request.
+- Add a new app, framework, or test framework without agreeing on it in an issue first.
+- Add placeholder code, scripts, or skills that don't do anything yet.
+- Add deployment or hosting setup. The demo is meant to run locally.
+- Package the skills as plugins, marketplace listings, or prompt collections.
+- Include secrets, credentials, personal data, or code from private projects.
+- Submit code, images, fonts, or other material that you don't have the right to share.
 
-- [ ] **Outside-contributor workflow approval:** under Settings → Actions → General,
-  require approval for workflows from **all outside collaborators**, rather than
-  only first-time contributors. Record the effective policy, including any
-  organization override. Review contributor changes before approving a run.
-- [ ] **Protect `main`:** under Settings → Rules → Rulesets (or Branches → branch
-  protection), enforce an active rule targeting `main`. Require a pull request,
-  at least one maintainer approval, and the existing validation job `checks` to
-  succeed. Confirm that accounts eligible to satisfy the general approval rule
-  are maintainers. Select the exact `checks` context from a hosted PR run in
-  the release repository and choose GitHub Actions as its source where available.
-  The separate `report` job posts the result comment. Confirm force pushes and
-  deletion are blocked, and review bypass permissions so maintainers cannot
-  routinely skip the protections.
-- [ ] **Require code-owner review:**
-  confirm [CODEOWNERS](.github/CODEOWNERS) exists on `main`, has no GitHub syntax
-  errors, and both listed accounts still have write access or higher. Enable
-  **Require review from Code Owners** in the `main` rule. Both accounts own all
-  files. Verify owner requests on a ready-for-review PR changing an ordinary file
-  and on one changing a workflow. Record merge status while `checks` is pending,
-  after it passes with owner approval missing, and after an owner approves.
-  Approval from either eligible owner suffices. The PR author cannot approve their
-  own PR.
-- [ ] **Secret protection:** under Settings → Advanced Security, enable repository
-  secret scanning and push protection where available. Review existing alerts
-  and handle exposed credentials according to [SECURITY.md](SECURITY.md). Verify
-  the repository-level configuration; personal-account push protection alone is
-  not evidence that repository protection is enabled. Recheck the effective
-  settings after any separately authorized visibility change.
-- [ ] **Private vulnerability reporting:** under Settings → Advanced Security,
-  enable **Private vulnerability reporting** when the repository is public.
-  Confirm **Report a vulnerability** appears in the repository's Security tab
-  as described in [SECURITY.md](SECURITY.md).
+---
 
-Record the verifier, date, and effective value when completing each item. Never
-include secret values. Do not mark an item complete based only on an intended
-configuration or this document.
+## Contribute step by step
 
-GitHub references: [Actions settings](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository),
-[ruleset rules](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets),
-[code owners](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners),
-[repository security setup](https://docs.github.com/en/code-security/getting-started/quickstart-for-securing-your-repository),
-and [private vulnerability reporting](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/configure-vulnerability-reporting/configure-for-a-repository).
+### 1. Find or open an issue
 
-## Workflow validation
+Search [open and closed issues](https://github.com/campusx-labs/momo-skill-factory/issues?q=is%3Aissue)
+first. For anything larger than a typo, open an issue before you start so the
+scope can be agreed.
 
-The PR workflow uses a Blacksmith runner for repository and app checks.
-Node comes from `.nvmrc`, Bun from `packageManager` in
-`package.json`, and actions are pinned to verified commit SHAs. Update action pins
-deliberately, verify the upstream release, and rerun workflow validation. PR checks
-need runner access but no GitHub environment or deployment secrets.
+### 2. Get the code
 
-- Every PR to `main` or `release/**` runs a frozen install and Biome. Bun's downloaded
-  package cache is reused by OS, architecture, runtime, and lockfile; installation is
-  never skipped on a cache hit. Superseded runs are cancelled.
-- Only changes under `skills/`, issue templates, the PR template, or the
-  root `AGENTS.md`, `CHANGELOG.md`, `CONTRIBUTING.md`, `README.md`, and `SECURITY.md` skip app checks.
-  Any other changed path runs the full app checks, including workflow, manifest,
-  lockfile, runtime, and configuration changes. Both sides of renames are considered.
-- App and shared-contract changes run TypeScript for all three workspaces and non-blocking Expo Doctor. Drafts skip the three
-  platform exports; marking them ready for review triggers another run. A successful
-  draft check therefore does not establish bundle readiness. Require review and mark
-  PRs ready before merging. Exports do not verify device behavior.
-- Every run has step results and a job summary, including Doctor warnings. Fork and
-  Dependabot PRs use these results without attempting a write-token comment.
-  Same-repository PRs update one comment from a separate job that never checks out
-  contributor code. Comment failures are advisory; require the `checks` job for merges.
+You need Git, Node.js **24.22.2**, and Bun **1.4.4**. Fork the repository on
+GitHub, then clone your fork:
 
-One check job shares one dependency install across the checks and exports. No bundle
-artifacts or Metro caches are uploaded. Benchmark cold and warm runs before adding
-more caching or splitting jobs. Standard GitHub-hosted runners are free for public
-repositories; compare those with Blacksmith's speed and provider cost after the
-first hosted runs ([GitHub billing](https://docs.github.com/en/billing/concepts/product-billing/github-actions)).
+```sh
+git clone https://github.com/<your-github-alias>/momo-skill-factory.git
+cd momo-skill-factory
+git remote add upstream https://github.com/campusx-labs/momo-skill-factory.git
+bun install --frozen-lockfile
+```
 
-Check YAML syntax, referenced commands, and any embedded scripts when editing
-workflows. Biome does not validate YAML. Use `actionlint` with the custom runner
-label declared in a temporary config, and validate the embedded Bash and JavaScript.
-Check app/contract/skill/config and root documentation changes, renamed/deleted files, draft-to-ready transitions,
-failed checks, cancellation, fork PRs, and comment updates. Verify the workflow on
-the target GitHub repository before requiring it for merges. Merge queues need a
-separate `merge_group` design before enabling them. Standalone audit and
-workflow-validation workflows are not included.
-Future deployment workflows remain separate from PR validation.
+`upstream` points at this repository so you can start each branch from the
+latest `main`. `bun install` also sets up a pre-commit hook that formats your
+staged files.
 
-## Review expectations
+### 3. Create a focused branch
 
-Check correctness, consumer compatibility, recovery, accessibility where relevant, and
-provenance of copied material. Provide regression evidence proportional to the change.
-Report unavailable checks explicitly. No test framework, application, or placeholder
-skill is required for documentation-only foundation work.
+Create one branch per change, starting from the latest `main`:
 
-Report suspected vulnerabilities according to [SECURITY.md](SECURITY.md). Be respectful
-and specific in reviews; discuss code and evidence, not personal traits.
+```text
+<type>/<your-github-alias>/<short-description>
+```
+
+| Type | Use it for | Example |
+| --- | --- | --- |
+| `feature` | A new skill, demo, or capability | `feature/octocat/keyboard-avoidance-skill` |
+| `bugfix` | A bug fix | `bugfix/octocat/tooltip-dismissal` |
+| `hotfix` | An urgent fix for something broken on `main` | `hotfix/octocat/broken-install-command` |
+| `chore` | Documentation, dependencies, tooling, or CI | `chore/octocat/update-expo` |
+
+The types follow [Conventional Branch](https://conventionalbranch.org).
+`feat` and `fix` are accepted as short forms of `feature` and `bugfix`.
+
+- Use lowercase letters, numbers, and hyphens. Don't use spaces, underscores,
+  or capital letters.
+- Keep the description short and specific. Add the issue number if there is
+  one, such as `bugfix/octocat/issue-42-tooltip-dismissal`.
+
+Create the branch yourself:
+
+```sh
+git fetch upstream
+git switch -c bugfix/<your-github-alias>/<short-description> upstream/main
+```
+
+Or ask your coding agent to do it:
+
+```text
+Fetch the latest main from the upstream remote and create a new branch from it.
+Name it <type>/<your-github-alias>/<short-description> using the branch naming
+rules in CONTRIBUTING.md, based on this change: <describe the change>.
+```
+
+Don't commit to `main`. The pre-commit hook blocks it.
+
+### 4. Make your change
+
+Keep the branch to the one problem described in your issue. If you change a
+skill or the demo apps, also read [Changing a skill](#changing-a-skill) or
+[Changing the demo apps](#changing-the-demo-apps).
+
+### 5. Run the checks
+
+| Command | When to run it |
+| --- | --- |
+| `bun run check` | Every change. Run `bun run check:fix` to fix formatting. |
+| `bun run typecheck` | Changes under `apps/` or `packages/`. |
+| `bun run check:deps` | When you add, remove, or update a dependency. |
+| [Run the demo](README.md#try-the-demo) | Changes to how the demo looks or behaves. |
+
+Keep a note of what you ran and anything you couldn't check. You'll need it
+for the pull request description.
+
+### 6. Commit
+
+Write commit messages as `type(scope): summary`, following
+[Conventional Commits](https://www.conventionalcommits.org). For example,
+`fix(expo): dismiss web tooltips on pointer interaction`. The scope is optional.
+
+Common types are `feat`, `fix`, `docs`, `refactor`, `chore`, `build`, and `ci`.
+
+### 7. Open a pull request against `main`
+
+Push your branch and open a pull request with `main` as the base branch. The
+description opens with the [pull request template](.github/pull_request_template.md).
+Fill it in using either option:
+
+| Option | How |
+| --- | --- |
+| **Write it yourself** | Complete each section of the template, and delete sections that don't apply. |
+| **Ask your coding agent** | Ask it to draft the description from the template, then review the draft before you submit. |
+
+To ask an agent, you can use a prompt like this:
+
+```text
+Write a pull request description for my branch using
+.github/pull_request_template.md. Base it on the commits and diff against main
+and the checks I ran: <list them>. Leave out sections that don't apply, and
+don't claim any check passed unless I listed it.
+```
+
+Either way, the description should cover:
+
+- The problem and the related issue.
+- What changed.
+- Whether an agent helped, and what you checked yourself.
+- The checks you ran and their results, including anything you couldn't check.
+
+Open the pull request as a draft while you're still working, then mark it
+**Ready for review**. The full set of checks runs once it's ready.
+
+### 8. Get it reviewed
+
+A maintainer reviews every pull request, and the checks must pass before it's
+merged. Push follow-up commits to the same branch to address feedback.
+
+Reviewers look at:
+
+- Whether the change works, and doesn't break existing users of a skill.
+- Evidence that matches the size of the change, such as check results,
+  screenshots, or recordings.
+- Accessibility, for changes to the demo's interface.
+- Where any copied code or assets came from.
+
+---
+
+## Changing a skill
+
+Each skill lives in its own folder:
+
+| Path | Contents |
+| --- | --- |
+| `skills/<skill-name>/SKILL.md` | The instructions the agent follows. |
+| `skills/<skill-name>/references/` | Detailed guides the skill reads when it needs them. |
+| `skills/<skill-name>/agents/openai.yaml` | Display details for agents that support them. |
+| `skills/<skill-name>/evals/` | Test cases for checking the skill's behavior. |
+
+- Keep every skill self-contained. It must work when installed on its own,
+  without the demo apps or this repository's dependencies.
+- Keep the skill's existing checkpoints. For example, a skill that assesses a
+  project and asks for approval before editing code must keep doing so.
+- Add a line under `Unreleased` in [CHANGELOG.md](CHANGELOG.md) describing
+  what changes for people who use the skill.
+- Check that the skill still installs on its own, using the steps in the
+  [skills guide](skills/README.md#packaging-and-behavior-validation).
+- If you change how the skill behaves, run its evaluations in a fresh agent
+  session. See the [optimistic-updates evaluation guide](skills/optimistic-updates/evals/README.md)
+  for an example. A successful install doesn't show that the skill behaves correctly.
+
+**Adding a new skill:** use the same folder layout, add a row to the skill table
+in the [README](README.md#install-a-skill), and describe the skill in
+[skills/README.md](skills/README.md).
+
+---
+
+## Changing the demo apps
+
+Put code beside the demo it belongs to:
+
+| What | Where |
+| --- | --- |
+| Screens, components, hooks, and constants | `apps/expo/src/`, in the demo's folder, such as `components/optimistic-updates/` |
+| Pages | `apps/expo/src/app/`. Keep these files short and import the screen. |
+| Navigation drawer entries | `apps/expo/src/constants/demo-registry.ts` |
+| Images | `apps/expo/assets/<demo-name>/`, with a note on where each one came from |
+| API routes and sample data | `apps/express/src/features/<demo-name>/` |
+| Shared request and response types | `packages/contracts/src/<demo-name>.ts` |
+
+- Add a dependency to the app that uses it, from that app's folder. Commit the
+  updated `package.json` and the root `bun.lock` together.
+- The apps must not import each other's code. Share types through `packages/contracts/`.
+- If you add a dependency, image, or font, list it in
+  [THIRD-PARTY-LICENSES](THIRD-PARTY-LICENSES) with its source.
+
+---
+
+## Need help?
+
+Ask in the issue for your change, or open a new issue. Maintainers can find
+release and repository-settings guidance in [MAINTAINING.md](MAINTAINING.md).

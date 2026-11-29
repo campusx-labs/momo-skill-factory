@@ -86,7 +86,7 @@ skill, explain why the change belongs in the shared skill rather than a single
 consuming project's instructions. Explain meaningful alternatives or tradeoffs.
 If there is no compatibility impact, say so briefly.
 For consumer-facing skill changes, state the catalog version-bump impact and add
-an Unreleased entry to CHANGELOG.md, following CONTRIBUTING.md#catalog-changes-and-releases.
+an Unreleased entry to CHANGELOG.md, following MAINTAINING.md#catalog-changes-and-releases.
 -->
 
 ## Checklist
