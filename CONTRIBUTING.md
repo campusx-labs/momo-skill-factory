@@ -102,7 +102,7 @@ Creating a local version record does not publish a release or authorize tagging/
 
 ## GitHub security settings
 
-These four controls require GitHub settings; local files alone do not enforce them.
+These controls require configuration in GitHub settings.
 Use the existing PR workflow. No additional workflow, action, package, or secret is
 needed for this checklist. Pushing, changing settings, and making the repository
 public remain separate actions requiring explicit authorization.
@@ -135,6 +135,10 @@ public remain separate actions requiring explicit authorization.
   the repository-level configuration; personal-account push protection alone is
   not evidence that repository protection is enabled. Recheck the effective
   settings after any separately authorized visibility change.
+- [ ] **Private vulnerability reporting:** under Settings → Advanced Security,
+  enable **Private vulnerability reporting** when the repository is public.
+  Confirm **Report a vulnerability** appears in the repository's Security tab
+  as described in [SECURITY.md](SECURITY.md).
 
 Record the verifier, date, and effective value when completing each item. Never
 include secret values. Do not mark an item complete based only on an intended
@@ -143,7 +147,8 @@ configuration or this document.
 GitHub references: [Actions settings](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository),
 [ruleset rules](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets),
 [code owners](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners),
-and [repository security setup](https://docs.github.com/en/code-security/getting-started/quickstart-for-securing-your-repository).
+[repository security setup](https://docs.github.com/en/code-security/getting-started/quickstart-for-securing-your-repository),
+and [private vulnerability reporting](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/configure-vulnerability-reporting/configure-for-a-repository).
 
 ## Workflow validation
 

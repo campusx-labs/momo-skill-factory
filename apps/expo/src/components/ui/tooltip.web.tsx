@@ -1,5 +1,6 @@
 import {
 	cloneElement,
+	type PointerEvent as ReactPointerEvent,
 	useEffect,
 	useId,
 	useLayoutEffect,
@@ -40,6 +41,13 @@ function observeInput() {
 			document.removeEventListener("pointerdown", trackPointerInput, true);
 		}
 	};
+}
+
+function containsTarget(
+	element: HTMLElement | null,
+	target: EventTarget | null,
+) {
+	return element !== null && target instanceof Node && element.contains(target);
 }
 
 export function Tooltip({
@@ -87,7 +95,10 @@ export function Tooltip({
 		function closeAfterScrollLeave(event: PointerEvent) {
 			if (pointerStayedStill(event)) return;
 			window.removeEventListener("pointermove", closeAfterScrollLeave, true);
-			if (event.target instanceof Node && element?.contains(event.target))
+			if (
+				containsTarget(element, event.target) ||
+				containsTarget(bubble.current, event.target)
+			)
 				return;
 			stop();
 		}
@@ -110,11 +121,20 @@ export function Tooltip({
 			// Closing a sheet can reveal this trigger beneath a stationary pointer.
 			// Wait for movement before starting the hover delay.
 			window.removeEventListener("pointermove", closeAfterScrollLeave, true);
+			if (containsTarget(bubble.current, event.relatedTarget)) return;
 			awaitingPointerMove = true;
 		}
 
 		function handleLeave(event: PointerEvent) {
 			awaitingPointerMove = false;
+			if (
+				containsTarget(bubble.current, event.relatedTarget) ||
+				element?.matches(":focus-visible")
+			) {
+				clearTimeout(timer);
+				timer = undefined;
+				return;
+			}
 			// Chrome emits a leave when scroll moves the anchor under a still
 			// pointer. Keep an open tooltip attached until the pointer moves away.
 			if (timer === undefined && event.isTrusted && pointerStayedStill(event)) {
@@ -191,7 +211,7 @@ export function Tooltip({
 					rect.left + (rect.width - width) / 2,
 				),
 			);
-			bubbleElement.style.top = `${Math.round(top)}px`;
+			bubbleElement.style.top = `${top}px`;
 			bubbleElement.style.left = `${Math.round(left)}px`;
 		}
 
@@ -226,6 +246,15 @@ export function Tooltip({
 		};
 	}, [appearance, visible]);
 
+	function handleBubbleLeave(event: ReactPointerEvent<HTMLDivElement>) {
+		if (
+			containsTarget(trigger.current, event.relatedTarget) ||
+			trigger.current?.matches(":focus-visible")
+		)
+			return;
+		setIsOpen(false);
+	}
+
 	function attachTrigger(node: HTMLElement | null) {
 		trigger.current = node;
 		if (typeof childRef === "function") return childRef(node);
@@ -248,6 +277,7 @@ export function Tooltip({
 						id={id}
 						ref={bubble}
 						role="tooltip"
+						onPointerLeave={handleBubbleLeave}
 					>
 						<Text
 							className={

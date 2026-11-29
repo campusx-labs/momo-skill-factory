@@ -227,5 +227,4 @@
 	align-items: center;
 	width: min-content;
 	max-width: calc(100vw - 20px);
-	pointer-events: none;
 }

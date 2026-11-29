@@ -1,5 +1,5 @@
 name: 🐞 Bug Report
-description: Report a bug in an Momo Skill Factory skill, demo, or repository tool.
+description: Report a bug in a Momo Skill Factory skill, demo, or repository tool.
 title: '[Bug]: '
 body:
   - type: markdown
