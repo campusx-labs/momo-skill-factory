@@ -1,7 +1,9 @@
 # Demo backend
 
-Express on Bun serves the sample feed and like updates. Before and After use
-separate demo instances. Bookmarks, comments, reposts, and drafts stay in the app.
+Express on Bun serves the Optimistic Updates sample feed and like updates
+and the Skeleton Screens video catalog. Optimistic Updates uses separate
+Before and After instances. Its bookmarks, comments, reposts, and drafts
+stay in the app.
 
 ## Run locally
 
@@ -36,6 +38,12 @@ in `apps/expo/.env` to your computer's network address, such as
 | `GET /api/instagram/instances/:id` | Read posts and artwork choices. |
 | `PATCH /api/instagram/instances/:id/likes` | Update a post's liked state. |
 | `POST /api/instagram/instances/:id/reset` | Replace an idle instance with a new `instanceId`. |
+| `GET /api/youtube/videos` | List up to six fictional videos per page. |
+| `GET /api/youtube/videos/shorts` | List sample Shorts. |
+| `GET /api/youtube/videos/channels` | List subscribed channels. |
+| `GET /api/youtube/videos/channels/:id` | Read a channel profile using a video ID. |
+| `GET /api/youtube/videos/details/:id` | Read a video description. |
+| `GET /api/youtube/videos/comments/:id` | Read sample comments. |
 
 A like update takes `postId`, `liked`, `expectedRevision`, `operationId`,
 `delayMs`, and `reject`. An uncertain write can be retried with the same
@@ -47,6 +55,15 @@ Edit the sample feed in [data.ts](src/features/optimistic-updates/data.ts).
 Both apps use [the shared API types](../../packages/contracts/src/optimistic-updates.ts).
 Artwork IDs map to files in the [Expo asset registry](../expo/src/constants/optimistic-updates/instagram-assets.ts).
 
+The video endpoints accept GET and HEAD. Simulation parameters include
+`latency` (0, 1200, or 3000 ms), `images` (fast, slow, mixed, or failure),
+and `outcome` (success, error, or empty). Feed filters
+include `category`, `search`, `page` (0–3), `subscriptions`, and `channel`.
+The API returns thumbnail timing and failure metadata. Expo resolves the
+artwork from its local bundle. Edit the fictional videos in
+[the video catalog](src/features/skeleton-screens/data.ts) and see
+[the video contracts](../../packages/contracts/src/skeleton-screens.ts).
+
 ## Limits
 
 Instances expire after an hour of inactivity or an API restart. The API caps
@@ -56,7 +73,11 @@ one write at a time and retains up to 40 write results and 40 allocation IDs.
 Request bodies are limited to 16 KiB after decompression. Simulated delays
 are capped at five seconds.
 
-The API uses the direct connection address for quotas. A reverse proxy can
+Video endpoints share a limit of 100 active requests. Server-side delays
+are capped at 3 seconds. Expo applies up to 4 seconds of additional thumbnail
+delay locally.
+
+The instance API uses the direct connection address for quotas. A reverse proxy can
 cause clients to share a quota. Review deployment controls before internet
 hosting. Transport limits live in [index.ts](src/index.ts). Shutdown drains
 accepted requests for up to 10 seconds before closing stalled connections.
