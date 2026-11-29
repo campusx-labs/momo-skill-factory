@@ -326,7 +326,7 @@ function InstagramWordmark({ className }: { className: string }) {
 	return (
 		<Image
 			className={className}
-			source={require("../../../assets/optimistic-updates/branding/instagram-wordmark.png")}
+			source={require("../../../assets/branding/instagram/instagram-wordmark.png")}
 			contentFit="contain"
 			tintColorClassName="accent-label-primary"
 			accessibilityLabel="Instagram"

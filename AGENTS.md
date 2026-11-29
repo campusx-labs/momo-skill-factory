@@ -54,7 +54,7 @@
   Keep Uniwind and Tailwind styles in `apps/expo/src/global.css`. Load HeroUI React
   styles on web from `src/heroui.css` via `heroui-styles.web.ts`. Web components and
   native fallbacks share app-owned `*.types.ts`.
-- Group components, hooks, API clients, constants, and assets by demo feature.
+- Group components, hooks, API clients, and constants by demo feature.
   `optimistic-updates` is the feature; Instagram is its presentation. Keep query keys,
   storage keys, state, resets, and simulation controls scoped to that feature.
 - Use regular `.ts` backend files with Bun. Keep the Express entry point at
@@ -67,8 +67,8 @@
   `@momo/contracts/optimistic-updates` and consumed with `import type` only.
   Keep contracts free of server runtime dependencies. Apps must not import another
   app's source; skills must not import any app or contract package.
-- Keep Momo assets in `apps/expo/assets/branding/` and Instagram assets and attribution
-  in `apps/expo/assets/optimistic-updates/`. The frontend asset registry contains static
+- Keep Momo assets in `apps/expo/assets/branding/` and shared artwork in the top-level asset
+  categories listed in `apps/expo/assets/README.md`. The frontend asset registry contains static
   image bindings and display geometry; editable demo content belongs to the API seed data.
 - Preserve the public, dark demo experience: no login, theme toggle, or global
   branded header. Launch the first drawer page directly and preserve shareable URLs.

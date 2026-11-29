@@ -50,7 +50,7 @@ jimp-compact@0.16.1:
 MEDIA, FONTS, AND BRANDING
 
 Instagram wordmark:
-  apps/expo/assets/optimistic-updates/branding/
+  apps/expo/assets/branding/instagram/
   https://commons.wikimedia.org/wiki/File:Instagram_logo.svg
   Wikimedia Commons classifies the SVG as public domain under its originality
   assessment and flags trademark restrictions. The PNG is a white rasterization.
@@ -72,17 +72,28 @@ Momo Skill Factory banner:
   are not yet recorded. Review their licenses before release.
 
 Demo artwork:
-  apps/expo/assets/optimistic-updates/provenance.json records seven generated or
-  edited images. posts/notes-02.png and posts/notes-03.png are existing typography
+  apps/expo/assets/provenance.json records seven generated or
+  edited images. quote-cards/notes-02.png and quote-cards/notes-03.png are existing typography
   cards with their ocean-photo avatars replaced by the violet DP monogram from
-  posts/notes-01.png. The versions in commit b5bd285 still contain the ocean
+  quote-cards/notes-01.png. The versions in commit b5bd285 still contain the ocean
   photograph, whose source and rights remain unverified.
   First-party rights follow the demo and evaluation terms in LICENSE.
   Generation does not establish exclusive rights or clearance of third-party
   claims.
 
+Meme sources (apps/expo/assets/memes/):
+  returning-to-work.png is the user-supplied doll photograph with its original
+  caption. The original photographer, caption author, and licenses are unverified.
+  before-after-chatgpt.png uses generated doodles and adapts the coding and
+  debugging joke and timings from a user-supplied reference marked Tech Marcos.
+  mouse-at-a-point.png is cropped from an OpenAI-generated preview and retains
+  the caption from a user-supplied reference. Caption authorship is unverified.
+  programmer-at-the-movies.png retains the supplied film still, corner mark,
+  and caption wording. OpenAI image generation supplied replacement lettering.
+  Rights to the third-party source material have not been verified.
+
 Incredible India campaign name:
-  apps/expo/assets/optimistic-updates/posts/heritage-india.png and the demo
+  apps/expo/assets/travel/heritage-india.png and the demo
   seed text in apps/express/src/features/optimistic-updates/data.ts use
   “Incredible India”, a campaign name used by India's Ministry of Tourism.
   Review use of the phrase before release.

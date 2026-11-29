@@ -8,10 +8,10 @@ type ArtworkAsset = {
 	slides?: number[];
 };
 
-const heritage = require("../../../assets/optimistic-updates/posts/heritage-india.png");
-const nature = require("../../../assets/optimistic-updates/posts/nature-valley.png");
-const music = require("../../../assets/optimistic-updates/posts/music-night.png");
-const movie = require("../../../assets/optimistic-updates/posts/movie-night.png");
+const heritage = require("../../../assets/travel/heritage-india.png");
+const nature = require("../../../assets/travel/nature-valley.png");
+const music = require("../../../assets/entertainment/music-night.png");
+const movie = require("../../../assets/entertainment/movie-night.png");
 
 /** Stable API artwork IDs resolve to generated demo media; no stock photographs are bundled. */
 export const instagramAssets: Record<ArtworkId, ArtworkAsset> = {
@@ -24,12 +24,12 @@ export const instagramAssets: Record<ArtworkId, ArtworkAsset> = {
 	notes: {
 		color: "#FFFFFF",
 		aspectRatio: 1,
-		source: require("../../../assets/optimistic-updates/posts/notes-01.png"),
+		source: require("../../../assets/quote-cards/notes-01.png"),
 		avatar: nature,
 		slides: [
-			require("../../../assets/optimistic-updates/posts/notes-01.png"),
-			require("../../../assets/optimistic-updates/posts/notes-02.png"),
-			require("../../../assets/optimistic-updates/posts/notes-03.png"),
+			require("../../../assets/quote-cards/notes-01.png"),
+			require("../../../assets/quote-cards/notes-02.png"),
+			require("../../../assets/quote-cards/notes-03.png"),
 		],
 	},
 	trek: { color: "#345848", aspectRatio: 1, source: nature },

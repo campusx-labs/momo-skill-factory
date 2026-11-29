@@ -4,7 +4,7 @@
 	"distribution_license": "First-party demo/evaluation-only terms under the repository Restricted Use License, to the extent of rights controlled by Mohini Chauhan. CampusX is the affiliation. Third-party rights are excluded; legal/public-release review remains pending.",
 	"assets": [
 		{
-			"file": "posts/heritage-india.png",
+			"file": "travel/heritage-india.png",
 			"sha256": "498316fad31b4141150f86ac11078a19ad94d05e1ca3bb0ed8416fabf39d9ffa",
 			"width": 1122,
 			"height": 1402,
@@ -13,7 +13,7 @@
 			"reference": "Text-only prompt; no stock or reference image supplied to generation."
 		},
 		{
-			"file": "posts/notes-01.png",
+			"file": "quote-cards/notes-01.png",
 			"sha256": "8fef36f103a6fbb7d3563c485ec4da958bce720a8e703a647a9e760c9ea67fdb",
 			"width": 1254,
 			"height": 1254,
@@ -22,25 +22,25 @@
 			"reference": "Existing demo quote card from an earlier internal draft. The photographic avatar was fully replaced."
 		},
 		{
-			"file": "posts/notes-02.png",
+			"file": "quote-cards/notes-02.png",
 			"sha256": "06f2190ea1f0d33a599dba300c8b79064c55c69cf02410c16577450a045523f2",
 			"width": 1080,
 			"height": 1080,
 			"method": "edit",
 			"tool": "Pillow",
-			"reference": "Existing demo typography card with sample copy. The resized violet DP monogram from posts/notes-01.png fully replaced the ocean-photo avatar."
+			"reference": "Existing demo typography card with sample copy. The resized violet DP monogram from quote-cards/notes-01.png fully replaced the ocean-photo avatar."
 		},
 		{
-			"file": "posts/notes-03.png",
+			"file": "quote-cards/notes-03.png",
 			"sha256": "316e1d88b3ac3b9f16276260b8ce311faef3e9b01d39367ed4b2fd16109091d8",
 			"width": 1080,
 			"height": 1080,
 			"method": "edit",
 			"tool": "Pillow",
-			"reference": "Existing demo typography card with sample copy. The resized violet DP monogram from posts/notes-01.png fully replaced the ocean-photo avatar."
+			"reference": "Existing demo typography card with sample copy. The resized violet DP monogram from quote-cards/notes-01.png fully replaced the ocean-photo avatar."
 		},
 		{
-			"file": "posts/nature-valley.png",
+			"file": "travel/nature-valley.png",
 			"sha256": "224a01c954d1f23faf5d78d324dde745e1421a7b85586483829fef6fc66dc6fc",
 			"width": 1254,
 			"height": 1254,
@@ -49,7 +49,7 @@
 			"reference": "Text-only prompt; no stock or reference image supplied to generation."
 		},
 		{
-			"file": "posts/music-night.png",
+			"file": "entertainment/music-night.png",
 			"sha256": "8d1b3f7305da2568cd63cbc299cb2dcf96e31565660fc153ad0c28243ed68c98",
 			"width": 1254,
 			"height": 1254,
@@ -58,7 +58,7 @@
 			"reference": "Text-only prompt; no stock or reference image supplied to generation."
 		},
 		{
-			"file": "posts/movie-night.png",
+			"file": "entertainment/movie-night.png",
 			"sha256": "420bbd1429107d6da0c31dc9d8249e8ffbe6ad6273e3b5cd530c5c51ba03b919",
 			"width": 1254,
 			"height": 1254,
