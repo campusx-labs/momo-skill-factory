@@ -1,67 +1,131 @@
-# Momo Skill Factory
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="apps/expo/assets/branding/momo-skill-factory-banner-dark.png">
+    <img alt="Momo Skill Factory: Give your agent the skills to build for web, iOS, and Android." src="apps/expo/assets/branding/momo-skill-factory-banner-light.png" width="100%">
+  </picture>
+  <p>
+    Coding-agent skills for React and React Native apps, including Expo.
+    Each skill installs on its own.
+  </p>
+</div>
 
-<img alt="Momo Skill Factory" src="apps/expo/assets/branding/momo-with-glasses-transparent.png" width="112">
+<br>
 
-Coding-agent skills with an optional demo. The first skill,
-[optimistic-updates](skills/optimistic-updates/SKILL.md), helps assess, implement,
-and test optimistic updates in React and React Native.
+| I want to… | Go to |
+| --- | --- |
+| Use a skill in my own project | [Install a skill](#install-a-skill). You don't need to clone this repository. |
+| See what a skill's results look like | [Try the demo](#try-the-demo) |
+| Contribute to this repository | [Contribute](#contribute), then follow the [contributing guide](CONTRIBUTING.md) step by step. |
 
-**TanStack Query is required for non-Convex API data.** If the affected data uses
-another client, the skill proposes a migration to TanStack Query and stops if you
-decline. Existing Convex data stays on Convex. The skill asks for approval before
-making changes. Installing the skill copies only its files.
+---
 
 ## Install a skill
 
-Run from the project where you want to use the skill. You need Node.js 22.20+
-and Git. Read the [catalog license](skills/LICENSE) first. The installer may
-omit that file when it copies a skill.
+**You don't need to clone this repository.** Run the install command from the
+project where you want to use the skill. The installer copies only that skill's
+files into your project. The demo apps and their dependencies are not installed.
+
+You need Node.js 22.20+ and Git. Read the [catalog license](skills/LICENSE)
+first. The installer may omit that file when it copies a skill.
+
+| Skill | Use it to | Before you install | Install command |
+| --- | --- | --- | --- |
+| [optimistic-updates](skills/optimistic-updates/SKILL.md) | Assess, implement, and test optimistic updates in React and React Native, including Expo. | Non-Convex API data must use TanStack Query. If it uses another client, the skill proposes a migration and stops if you decline. Existing Convex data stays on Convex. | `npx skills@1.7.4 add campusx-labs/momo-skill-factory --skill optimistic-updates --agent codex --copy` |
+
+The skill asks for your approval before making changes.
+
+The install commands use `--agent codex`. Replace `codex` with the value for
+your agent:
+
+| Agent | `--agent` value |
+| --- | --- |
+| Codex | `codex` |
+| Claude Code | `claude-code` |
+| Cursor | `cursor` |
+| GitHub Copilot | `github-copilot` |
+
+On Windows, use `npx.cmd` if PowerShell blocks `npx`. To install from a local
+checkout, replace `campusx-labs/momo-skill-factory` with the path to that
+checkout. See the [validation record](skills/README.md#packaging-and-behavior-validation).
+
+---
+
+## Try the demo
+
+The demo is optional. You don't need it to use a skill, and it runs without
+installing one.
+
+| Demo | Skill | What it shows |
+| --- | --- | --- |
+| Optimistic Updates | [optimistic-updates](skills/optimistic-updates/SKILL.md) | Instagram-style post likes in two modes: **Before** waits for the server, and **After** updates immediately and rolls back if the server rejects the change. |
+
+### 1. Set up
+
+You need Node.js **24.22.2** and Bun **1.4.4**.
 
 ```sh
-npx skills@1.7.4 add campusx-labs/momo-skill-factory --skill optimistic-updates --agent codex --copy
-```
-
-To install from a local checkout, replace `campusx-labs/momo-skill-factory` with
-the path to that checkout. Choose `codex`, `claude-code`, `cursor`, or
-`github-copilot` with `--agent`. On Windows, use `npx.cmd` if PowerShell blocks
-`npx`.
-
-See the [validation record](skills/README.md#packaging-and-behavior-validation).
-
-## Run the demo
-
-Use Node.js **24.22.2** and Bun **1.4.4**. For a fresh checkout, run from the
-repository root.
-
-```sh
+git clone https://github.com/campusx-labs/momo-skill-factory.git
+cd momo-skill-factory
 bun install --frozen-lockfile
 cp apps/express/.env.example apps/express/.env
+```
+
+### 2. Start the API and the web app
+
+```sh
 bun run backend
 ```
 
-In a second terminal, run `bun run web` and open [localhost:3000](http://localhost:3000).
-The API listens on `127.0.0.1:8080`. For an existing setup, set `PORT=8080` and
-`CORS_ORIGINS=http://localhost:3000` in `apps/express/.env`.
+The API listens on `127.0.0.1:8080`. In a second terminal, run:
 
-**Before** waits for the server to confirm a like. **After** updates immediately
-and rolls back if the server rejects it. Open demo settings to change the delay
-or reject the next update.
+```sh
+bun run web
+```
+
+Open [localhost:3000](http://localhost:3000). Use `localhost`, not
+`127.0.0.1`: the API's default origin check accepts `http://localhost:3000`
+and rejects `http://127.0.0.1:3000`. If you already have an
+`apps/express/.env`, make sure it sets `PORT=8080` and
+`CORS_ORIGINS=http://localhost:3000`.
+
+### 3. Try it
+
+1. In **Before**, like a post. The heart and count update after the server
+   confirms.
+2. Open **Settings** (the profile picture in the navigation bar on narrow
+   screens). Switch to **After** and turn on **Reject next like**.
+3. Close settings and like a post again. The heart and count update
+   immediately, then roll back when the server rejects the change.
+4. You'll see a **Like undone** notice with a **Retry** action.
+
+### Run on iOS or Android
 
 Use `bun run ios` or `bun run android` with an Expo SDK 58-compatible client.
-See the [backend guide](apps/express/README.md#run-locally) for device setup.
-The API is for trusted development environments.
+See the [backend guide](apps/express/README.md#run-locally) for simulator,
+emulator, and physical device setup. The API is for trusted development
+environments.
 
-## Development
+---
+
+## Contribute
+
+Bug fixes, skill improvements, new skills, and demo changes are welcome. The
+[contributing guide](CONTRIBUTING.md) walks you through it step by step:
+open an issue, create a branch, make the change, run the checks, and open a
+pull request.
+
+Useful references while you work:
 
 - [Skills and evaluation results](skills/README.md)
 - [Expo assets](apps/expo/assets/README.md)
 - [Express backend](apps/express/README.md)
 - [Shared API types](packages/contracts/src/optimistic-updates.ts)
+- [Changelog](CHANGELOG.md)
 
-Run `bun run check` and `bun run typecheck` before submitting changes. For
-dependency changes, also run `bun audit`. See [CONTRIBUTING.md](CONTRIBUTING.md)
-for CI and release checks, [CHANGELOG.md](CHANGELOG.md) for catalog changes, and
-[SECURITY.md](SECURITY.md) for reporting a vulnerability.
+To report a vulnerability, follow [SECURITY.md](SECURITY.md) instead of opening
+a public issue.
+
+---
 
 ## License and permitted use
 

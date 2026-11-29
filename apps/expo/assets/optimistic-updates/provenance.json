@@ -19,7 +19,25 @@
 			"height": 1254,
 			"method": "edit",
 			"prompt": "Use case: text-localization.\nEdit target: the supplied original demo quote card. Keep the square white canvas, restrained black serif quote typography, generous margins, small sans-serif header and gray footer, and the general layout.\nReplace the main quote with exactly this text, verbatim and entirely legible: \"why are we always waiting for something to go wrong before taking any action\"\nUse balanced line breaks, allowing the quote to fill roughly the center half of the square without cropping.\nKeep the fictional header \"The Daily Practice\" and \"@the.daily.practice\".\nIMPORTANT: replace the circular ocean photograph avatar with a completely flat solid deep violet circle containing the simple white letters \"DP\"; do not retain any pixels of the ocean photograph.\nReplace the lower tagline with \"A thought to act on.\" Keep footer \"THE DAILY PRACTICE\" and number \"01\".\nNo other quotation, attribution to a famous person, photography, logo, watermark or ornament.",
-			"reference": "Existing demo quote-card layout at commit 5ff17d7; photographic avatar replaced completely."
+			"reference": "Existing demo quote card from an earlier internal draft. The photographic avatar was fully replaced."
+		},
+		{
+			"file": "posts/notes-02.png",
+			"sha256": "06f2190ea1f0d33a599dba300c8b79064c55c69cf02410c16577450a045523f2",
+			"width": 1080,
+			"height": 1080,
+			"method": "edit",
+			"tool": "Pillow",
+			"reference": "Existing demo typography card with sample copy. The resized violet DP monogram from posts/notes-01.png fully replaced the ocean-photo avatar."
+		},
+		{
+			"file": "posts/notes-03.png",
+			"sha256": "316e1d88b3ac3b9f16276260b8ce311faef3e9b01d39367ed4b2fd16109091d8",
+			"width": 1080,
+			"height": 1080,
+			"method": "edit",
+			"tool": "Pillow",
+			"reference": "Existing demo typography card with sample copy. The resized violet DP monogram from posts/notes-01.png fully replaced the ocean-photo avatar."
 		},
 		{
 			"file": "posts/nature-valley.png",

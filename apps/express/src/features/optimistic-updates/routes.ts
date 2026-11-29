@@ -143,7 +143,8 @@ async function performChange(
 
 /**
  * Creates an independent Instagram API router with bounded instances and request admission.
- * Public JSON contracts remain in types.ts; runtime state belongs to this instance.
+ * Public JSON contracts come from @momo/contracts/optimistic-updates.
+ * Runtime state belongs to this router instance.
  */
 export function createInstagramRouter() {
 	const router = Router();

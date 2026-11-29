@@ -63,22 +63,36 @@ Momo Skill Factory logo:
   are adapted from it. The project grants no rights to brand another product
   or imply CampusX or Momo endorsement.
 
+Momo Skill Factory banner:
+  apps/expo/assets/branding/momo-skill-factory-banner-dark.png
+  apps/expo/assets/branding/momo-skill-factory-banner-light.png
+  Astra supplied both variants. They use the Momo mascot above and the demo
+  accent color, and were palette-compressed for the README. The pixel
+  wordmark and tagline typefaces, and the tools used to create the design,
+  are not yet recorded. Review their licenses before release.
+
 Demo artwork:
-  apps/expo/assets/optimistic-updates/provenance.json records five generated or
-  edited images. notes-02.png and notes-03.png are existing typography cards.
+  apps/expo/assets/optimistic-updates/provenance.json records seven generated or
+  edited images. posts/notes-02.png and posts/notes-03.png are existing typography
+  cards with their ocean-photo avatars replaced by the violet DP monogram from
+  posts/notes-01.png. The versions in commit b5bd285 still contain the ocean
+  photograph, whose source and rights remain unverified.
   First-party rights follow the demo and evaluation terms in LICENSE.
   Generation does not establish exclusive rights or clearance of third-party
   claims.
+
+Incredible India campaign name:
+  apps/expo/assets/optimistic-updates/posts/heritage-india.png and the demo
+  seed text in apps/express/src/features/optimistic-updates/data.ts use
+  “Incredible India”, a campaign name used by India's Ministry of Tourism.
+  Review use of the phrase before release.
+  https://www.pib.gov.in/PressReleasePage.aspx?PRID=1579228&lang=2&reg=48
 
 Fonts and icons:
   Inter uses SIL Open Font License 1.1. Lucide and Feather notices appear
   below. Twenty-four icons come from lucide-react-native@1.72.0. The
   Instagram icon is lucide-static@0.577.0's instagram.svg, the last Lucide
   release with brand icons. Verify the notices for the actual release files.
-
-Historical media:
-  Earlier commits still contain the removed creator photo and undocumented
-  covers. Resolve rights before publishing any of that history.
 
 Before public release, review the custom terms, licensing authority, brand
 use, and the materials and artifacts being published.

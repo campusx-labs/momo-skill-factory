@@ -10,10 +10,22 @@ root, run `bun run backend` for watch mode or `bun run backend:start` to start
 without a watcher.
 
 The API listens on `127.0.0.1:8080`. Set `CORS_ORIGINS=http://localhost:3000`
-to allow the local Expo web app. For a physical device, set `HOST=0.0.0.0` in
-the Express environment and `EXPO_PUBLIC_API_URL` in `apps/expo/.env` to your
-computer's network address, such as `http://192.168.1.10:8080`. For a browser
-on that network, add the exact Expo origin to `CORS_ORIGINS`.
+and open the desktop web app at `http://localhost:3000`. Feed allocation uses
+`crypto.randomUUID()`, which requires a secure context. Browsers on other devices
+would need an HTTPS origin and an HTTPS API endpoint.
+
+Keep the API on loopback for the iOS Simulator and Android Emulator. From the
+repository root, start Expo with the API address for your platform.
+
+| Platform | Command |
+| --- | --- |
+| iOS Simulator | `EXPO_PUBLIC_API_URL=http://localhost:8080 bun run ios` |
+| Android Emulator | `EXPO_PUBLIC_API_URL=http://10.0.2.2:8080 bun run android` |
+
+For a physical device, set `HOST=0.0.0.0` in `apps/express/.env` and restart
+the API. This exposes the development API on the LAN. Set `EXPO_PUBLIC_API_URL`
+in `apps/expo/.env` to your computer's network address, such as
+`http://192.168.1.10:8080`, and use the same trusted network for both devices.
 
 ## API
 

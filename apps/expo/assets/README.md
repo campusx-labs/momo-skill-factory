@@ -1,6 +1,6 @@
 # Application assets
 
-- [Branding](branding/README.md) covers Momo logos, app icons, and splash images.
+- [Branding](branding/README.md) covers Momo logos, README banners, app icons, and splash images.
 - [Optimistic updates](optimistic-updates/README.md) covers demo artwork and attribution.
 
 The [asset registry](../src/constants/optimistic-updates/instagram-assets.ts) maps
