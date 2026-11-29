@@ -57,6 +57,13 @@ Instagram wordmark:
   Instagram and Meta retain their trademark rights. Review brand use before
   release.
 
+YouTube name and logo:
+  The Skeleton Screens demo uses a Lucide rendition of the logo in the drawer.
+  Its header pairs a red play-button badge with “YouTube” wordmark text.
+  The marks belong to Google LLC. Momo Skill Factory is unaffiliated with
+  YouTube or Google. Review brand use before release.
+  https://brand.youtube/
+
 Momo Skill Factory logo:
   apps/expo/assets/branding/momo-with-glasses-transparent.png
   The maintainer supplied the Momo artwork. Launcher icons and the favicon
@@ -129,9 +136,10 @@ Incredible India campaign name:
 
 Fonts and icons:
   Inter uses SIL Open Font License 1.1. Lucide and Feather notices appear
-  below. Twenty-four icons come from lucide-react-native@1.72.0. The
-  Instagram icon is lucide-static@0.577.0's instagram.svg, the last Lucide
-  release with brand icons. Verify the notices for the actual release files.
+  below. Thirty-four icons come from lucide-react-native@1.72.0. The
+  Instagram and YouTube icons use instagram.svg and youtube.svg from
+  lucide-static@0.577.0, the last Lucide release with brand icons. Verify the
+  notices for the actual release files.
 
 Before public release, review the custom terms, licensing authority, brand
 use, and the materials and artifacts being published.
@@ -1608,10 +1616,10 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 ===============================================================================
 
-Used in apps/expo/src/components/ui/icons/. Twenty-four icons are imported
+Used in apps/expo/src/components/ui/icons/. Thirty-four icons are imported
 from lucide-react-native@1.72.0 (Home uses house, MoreHorizontal uses ellipsis
-and Trash2 uses trash). Instagram.tsx redraws instagram.svg from
-lucide-static@0.577.0, under its own notice below.
+and Trash2 uses trash). Instagram.tsx and Youtube.tsx redraw instagram.svg
+and youtube.svg from lucide-static@0.577.0, under its own notice below.
   https://registry.npmjs.org/lucide-react-native/-/lucide-react-native-1.72.0.tgz
   https://registry.npmjs.org/lucide-static/-/lucide-static-0.577.0.tgz
 
@@ -1665,7 +1673,7 @@ SOFTWARE.
 
 ===============================================================================
 
-lucide-static@0.577.0 / LICENSE (Instagram icon)
+lucide-static@0.577.0 / LICENSE (Instagram and YouTube icons)
 
 -------------------------------------------------------------------------------
 

@@ -27,6 +27,12 @@
 	--color-post-ring-secondary: #fcaf45;
 	--color-post-media-overlay: rgba(0, 0, 0, 0.65);
 
+	--color-video-surface: #0f0f0f;
+	--color-video-chip: #272727;
+	--color-video-selected: #454545;
+	--color-video-brand: #ff0033;
+	--color-skeleton: #353535;
+
 	--color-control-background: #242424;
 	--color-control-hover: #333333;
 	--color-control-press: #424242;
