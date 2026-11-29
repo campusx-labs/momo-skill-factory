@@ -1,9 +1,15 @@
-# Momo Skill Factory
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="apps/expo/assets/branding/momo-skill-factory-banner-dark.png">
+    <img alt="Momo Skill Factory: Give your agent the skills to build for web, iOS, and Android." src="apps/expo/assets/branding/momo-skill-factory-banner-light.png" width="100%">
+  </picture>
+  <p>
+    Coding-agent skills for React and React Native apps, including Expo.
+    Each skill installs on its own.
+  </p>
+</div>
 
-<img alt="Momo Skill Factory" src="apps/expo/assets/branding/momo-with-glasses-transparent.png" width="112">
-
-Skills for coding agents, plus optional demo apps that show each skill's
-results in a working app.
+<br>
 
 | I want to… | Go to |
 | --- | --- |

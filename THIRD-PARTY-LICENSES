@@ -63,6 +63,14 @@ Momo Skill Factory logo:
   are adapted from it. The project grants no rights to brand another product
   or imply CampusX or Momo endorsement.
 
+Momo Skill Factory banner:
+  apps/expo/assets/branding/momo-skill-factory-banner-dark.png
+  apps/expo/assets/branding/momo-skill-factory-banner-light.png
+  Astra supplied both variants. They use the Momo mascot above and the demo
+  accent color, and were palette-compressed for the README. The pixel
+  wordmark and tagline typefaces, and the tools used to create the design,
+  are not yet recorded. Review their licenses before release.
+
 Demo artwork:
   apps/expo/assets/optimistic-updates/provenance.json records seven generated or
   edited images. posts/notes-02.png and posts/notes-03.png are existing typography
