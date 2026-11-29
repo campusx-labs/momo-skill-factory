@@ -231,8 +231,8 @@ Each skill lives in its own folder:
   without the demo apps or this repository's dependencies.
 - Keep the skill's existing checkpoints. For example, a skill that assesses a
   project and asks for approval before editing code must keep doing so.
-- Add a line under `Unreleased` in [CHANGELOG.md](CHANGELOG.md) describing
-  what changes for people who use the skill.
+- Add a row to the `Unreleased` table in [CHANGELOG.md](CHANGELOG.md)
+  describing what changes for people who use the skill.
 - Check that the skill still installs on its own, using the steps in the
   [skills guide](skills/README.md#packaging-and-behavior-validation).
 - If you change how the skill behaves, run its evaluations in a fresh agent
