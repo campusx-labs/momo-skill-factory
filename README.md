@@ -51,6 +51,7 @@ Like a post in **Before** and watch the heart and count update after the server
 confirms. Open demo settings, switch to **After**, and turn on **Reject next like**.
 Close settings and like a post again. The heart and count update immediately,
 then roll back when the server rejects the change.
+You’ll see a **Like undone** notice with a **Retry** action.
 
 Use `bun run ios` or `bun run android` with an Expo SDK 58-compatible client.
 See the [backend guide](apps/express/README.md#run-locally) for simulator, emulator,

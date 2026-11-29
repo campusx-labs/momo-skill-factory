@@ -246,13 +246,17 @@ export function Tooltip({
 		};
 	}, [appearance, visible]);
 
+	function closeBubble() {
+		setIsOpen(false);
+	}
+
 	function handleBubbleLeave(event: ReactPointerEvent<HTMLDivElement>) {
 		if (
 			containsTarget(trigger.current, event.relatedTarget) ||
 			trigger.current?.matches(":focus-visible")
 		)
 			return;
-		setIsOpen(false);
+		closeBubble();
 	}
 
 	function attachTrigger(node: HTMLElement | null) {
@@ -277,7 +281,9 @@ export function Tooltip({
 						id={id}
 						ref={bubble}
 						role="tooltip"
+						onPointerDown={closeBubble}
 						onPointerLeave={handleBubbleLeave}
+						onWheel={closeBubble}
 					>
 						<Text
 							className={
