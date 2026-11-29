@@ -72,11 +72,16 @@ Momo Skill Factory banner:
   are not yet recorded. Review their licenses before release.
 
 Demo artwork:
-  apps/expo/assets/provenance.json records seven generated or
-  edited images. quote-cards/notes-02.png and quote-cards/notes-03.png are existing typography
+  apps/expo/assets/provenance.json records twenty-five generated,
+  edited, or supplied images. quote-cards/notes-02.png and quote-cards/notes-03.png are existing typography
   cards with their ocean-photo avatars replaced by the violet DP monogram from
   quote-cards/notes-01.png. The versions in commit b5bd285 still contain the ocean
   photograph, whose source and rights remain unverified.
+  The Skeleton Screens demo uses its video-thumbnails/ and channel-avatars/
+  images, reuses the travel and entertainment images as later video thumbnails,
+  and adds the generated travel/kashmir-shikara.png. Its Shorts shelf mixes
+  those images with shorts/, three memes from memes/ padded to 9:16, so the
+  meme notices below apply to them.
   First-party rights follow the demo and evaluation terms in LICENSE.
   Generation does not establish exclusive rights or clearance of third-party
   claims.
@@ -92,10 +97,33 @@ Meme sources (apps/expo/assets/memes/):
   and caption wording. OpenAI image generation supplied replacement lettering.
   Rights to the third-party source material have not been verified.
 
+Product names in demo video titles:
+  apps/express/src/features/skeleton-screens/data.ts names Grand Theft Auto VI
+  (Take-Two Interactive and Rockstar Games), Claude Code (Anthropic), iPhone
+  (Apple), and Netflix (Netflix, Inc.) in fictional video titles, and the
+  five-levels-ai-coding.png thumbnail letters "Claude". Momo Skill Factory is
+  unaffiliated with these companies. Review the titles and lettering before
+  release.
+
+Grand Theft Auto VI cover:
+  apps/expo/assets/video-thumbnails/gta-vi-cover.png is a user-supplied copy
+  of the Grand Theft Auto VI cover art, including its logo and characters,
+  cropped to 16:9 to remove a news-site watermark. The artwork and marks
+  belong to Rockstar Games and Take-Two Interactive. It is included at the
+  maintainer's direction without a license. Replace it if a rights holder
+  objects.
+
+iPhone thumbnail:
+  apps/expo/assets/video-thumbnails/iphone-18-pro.png is a user-supplied
+  phone product render, center-cropped to 16:9 and resized. Its creator and
+  license are unverified; it may be Apple marketing imagery. It is included at
+  the maintainer's direction. Replace it if a rights holder objects.
+
 Incredible India campaign name:
   apps/expo/assets/travel/heritage-india.png and the demo
   seed text in apps/express/src/features/optimistic-updates/data.ts use
   “Incredible India”, a campaign name used by India's Ministry of Tourism.
+  Skeleton Screens reuses heritage-india.png in landscape thumbnails.
   Review use of the phrase before release.
   https://www.pib.gov.in/PressReleasePage.aspx?PRID=1579228&lang=2&reg=48
 

@@ -5,9 +5,12 @@
 | Category | Images |
 | --- | --- |
 | [Memes](memes/) | Returning to work, before and after ChatGPT, mouse at a point, programmer at the movies |
-| [Travel](travel/) | Heritage India, nature valley |
+| [Travel](travel/) | Heritage India, nature valley, Kashmir shikara |
 | [Entertainment](entertainment/) | Music night, movie night |
 | [Quote cards](quote-cards/) | Three numbered Daily Practice cards in carousel order |
+| [Video thumbnails](video-thumbnails/) | GTA VI cover, $1M in 30 days, five levels of Claude, iPhone 18 Pro, glass cabin, Bombay street food |
+| [Shorts](shorts/) | Three memes padded to 9:16 for portrait cards |
+| [Channel avatars](channel-avatars/) | Eight fictional channel emblems |
 
 See the [artwork notices](../../../THIRD-PARTY-LICENSES) for meme sources.
 
@@ -16,9 +19,14 @@ See the [artwork notices](../../../THIRD-PARTY-LICENSES) for meme sources.
 - [Branding](branding/README.md) covers Momo logos, README banners, app icons, and splash images.
 - [Fonts](fonts/) contains the bundled Inter typefaces.
 
-The [asset registry](../src/constants/optimistic-updates/instagram-assets.ts) maps
+The [Optimistic Updates registry](../src/constants/optimistic-updates/instagram-assets.ts) maps
 API artwork IDs to bundled images. Edit sample post content in the
 [Express seed data](../../express/src/features/optimistic-updates/data.ts).
+The [Skeleton Screens registry](../src/constants/skeleton-screens/artwork.ts)
+maps video artwork and channel avatar IDs to bundled images. Lettered thumbnails
+lead the feed; travel and entertainment images fill later pages, and Shorts mix
+those images with padded memes. Edit its
+fictional catalog in [the Express seed data](../../express/src/features/skeleton-screens/data.ts).
 When moving an asset, update its imports, configuration, and attribution.
 
 ## Artwork sources
@@ -28,17 +36,23 @@ When moving an asset, update its imports, configuration, and attribution.
 | `travel/heritage-india.png`, `travel/nature-valley.png`, `entertainment/music-night.png`, `entertainment/movie-night.png` | OpenAI image generation from text prompts. |
 | `quote-cards/notes-01.png` | Existing quote card edited with the OpenAI image tool. The supplied quote was retained and a DP monogram replaced the photographic avatar. |
 | `quote-cards/notes-02.png`, `quote-cards/notes-03.png` | Existing typography cards with sample copy. The violet DP monogram from `quote-cards/notes-01.png` replaced both ocean-photo avatars. |
+| `video-thumbnails/*.png` except `gta-vi-cover.png` and `iphone-18-pro.png`, `travel/kashmir-shikara.png`, `channel-avatars/*.png` | OpenAI image generation from text prompts, then cropped and resized. |
+| `video-thumbnails/gta-vi-cover.png` | User-supplied copy of Rockstar Games' Grand Theft Auto VI cover art, cropped to 16:9 without the publisher watermark. Not licensed. |
+| `video-thumbnails/iphone-18-pro.png` | User-supplied phone product render, cropped to 16:9. Source and rights unverified. |
+| `shorts/*.png` | The matching `memes/` images scaled and padded with black. |
 | `branding/instagram/instagram-wordmark.svg`, `branding/instagram/instagram-wordmark.png` | Wikimedia Commons SVG and a white PNG made from it. |
 
 [provenance.json](provenance.json) records sources, dimensions, hashes, and
-applicable prompts for the seven generated or edited images. The demo uses
-fictional account names. A Shutterstock preview served as visual direction only,
+applicable prompts for twenty-five generated, edited, or supplied images. The demo uses
+fictional account and channel names. A Shutterstock preview served as visual direction only,
 with no source image supplied to generation.
 
 The [Restricted Use License](../../../LICENSE) covers first-party artwork
 for demo and evaluation use within the licensor's rights. The Instagram name
-and wordmark are Meta trademarks. Review brand usage and artwork rights before
-release. See [the wordmark source](https://commons.wikimedia.org/wiki/File:Instagram_logo.svg)
+and wordmark are Meta trademarks. Skeleton Screens video titles name
+third-party products and services; the GTA VI and iPhone thumbnails are supplied
+third-party images. Review brand usage
+and artwork rights before release. See [the wordmark source](https://commons.wikimedia.org/wiki/File:Instagram_logo.svg)
 and [third-party notices](../../../THIRD-PARTY-LICENSES).
 
 The original `notes-02.png` and `notes-03.png` in commit `b5bd285` contain
