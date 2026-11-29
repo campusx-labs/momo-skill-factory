@@ -6,9 +6,18 @@ import {
 	mkdirSync,
 	readdirSync,
 	readFileSync,
+	realpathSync,
 	writeFileSync,
 } from "node:fs";
-import { dirname, isAbsolute, join, relative, resolve } from "node:path";
+import {
+	basename,
+	dirname,
+	isAbsolute,
+	join,
+	relative,
+	resolve,
+	sep,
+} from "node:path";
 import { fileURLToPath } from "node:url";
 
 // Preparation only. This does not call a model, observe discovery, or grade a run.
@@ -18,16 +27,52 @@ if (!outputArg || !isAbsolute(outputArg) || !caseArgs.length) {
 		"Usage: node evals/prepare-run.mjs /absolute/external/output case-id[:repeat-count] ...",
 	);
 }
-const evalDir = dirname(fileURLToPath(import.meta.url));
+const evalDir = realpathSync(dirname(fileURLToPath(import.meta.url)));
 const skillDir = dirname(evalDir);
-const repoDir = resolve(skillDir, "../..");
 const output = resolve(outputArg);
-const within = (parent, child) => {
+
+function gitRoot(start) {
+	for (let dir = start; ; dir = dirname(dir)) {
+		if (existsSync(join(dir, ".git"))) return dir;
+		if (dir === dirname(dir)) return undefined;
+	}
+}
+
+function realOutputPath(path) {
+	let parent = path;
+	while (!existsSync(parent)) parent = dirname(parent);
+	return resolve(realpathSync(parent), relative(parent, path));
+}
+
+function within(parent, child) {
 	const path = relative(parent, child);
-	return path === "" || (!path.startsWith("..") && !isAbsolute(path));
-};
-if (within(repoDir, output) || existsSync(output)) {
-	throw new Error("Use a new output directory outside the repository.");
+	return path !== ".." && !path.startsWith(`..${sep}`) && !isAbsolute(path);
+}
+
+const catalogDir = dirname(skillDir);
+const catalogParent = dirname(catalogDir);
+// Local copies also work in projects without Git, including .agents/skills installs.
+const localProject =
+	basename(catalogDir) === "skills"
+		? basename(catalogParent).startsWith(".")
+			? dirname(catalogParent)
+			: catalogParent
+		: undefined;
+const protectedDirs = [
+	skillDir,
+	gitRoot(skillDir) ?? localProject,
+	gitRoot(realpathSync(process.cwd())),
+];
+const realOutput = realOutputPath(output);
+if (
+	existsSync(output) ||
+	protectedDirs.some(
+		(dir) => dir && (within(dir, output) || within(dir, realOutput)),
+	)
+) {
+	throw new Error(
+		"Use a new output directory outside the repository and skill directory.",
+	);
 }
 const cases = JSON.parse(
 	readFileSync(join(evalDir, "cases.json"), "utf8"),
