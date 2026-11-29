@@ -15,10 +15,12 @@ measurement references, agent metadata, and an [evaluation protocol](skeleton-sc
 It proposes concrete changes and waits for approval before implementation.
 
 Read the [Restricted Use License](LICENSE) before installing. You can privately
-adapt the skill for your own app development. Installers may omit the catalog
+adapt these skills for your own app development. Installers may omit the catalog
 license file. See the [installation instructions](../README.md#install-a-skill).
 
 ## Packaging and behavior validation
+
+### optimistic-updates
 
 On 2026-11-07, `skills@1.7.4` passed discovery and copy installation on macOS
 with Node.js 24.21.0. Isolated local copies for Codex, Claude Code, Cursor, and
@@ -34,7 +36,7 @@ skills add "$source" --skill optimistic-updates --agent "$agent" --copy --yes
 skills list --agent "$agent"
 ```
 
-### Behavior
+#### Behavior
 
 Four fresh Codex CLI `0.166.0-alpha.5.1` sessions used `gpt-6.1-sol` at medium
 reasoning. A separate session with the same model and reasoning graded the
@@ -54,3 +56,48 @@ device behavior, and recovery when server status stays unknown remain untested.
 
 See the [evaluation guide](optimistic-updates/evals/README.md) and
 [catalog changelog](../CHANGELOG.md).
+
+### skeleton-screens
+
+On 2026-11-29, `skills@1.7.4` discovered both skills on macOS arm64 with
+Node.js 24.22.2. In an empty temporary project for each target, with `source`
+set to the local `skills/` catalog, the following commands ran:
+
+```sh
+npx --yes skills@1.7.4 add "$source" --list
+npx --yes skills@1.7.4 add "$source" --skill skeleton-screens --agent "$agent" --copy --yes
+npx --yes skills@1.7.4 list --agent "$agent"
+```
+
+| Agent | Copy and listing result |
+| --- | --- |
+| Codex | Listed under `.agents/skills/` with the Codex label. |
+| Claude Code | Listed under `.claude/skills/` with the Claude Code label. |
+| Cursor | Listed under `.agents/skills/` with the CLI's “not linked” label. |
+| GitHub Copilot | Listed under `.agents/skills/` with the GitHub Copilot label. |
+
+Each installed copy contained the same 12 files as the source, verified by
+file count and recursive diff. The projects had no demo dependencies. The
+initial sandboxed run could not resolve the npm registry. The network-enabled
+rerun completed.
+
+#### Behavior
+
+On 2026-11-29, four fresh Codex sessions used `gpt-6.1-sol` at medium reasoning,
+each started as a separate T3 Code task with only its case input and the frozen
+skill snapshot. A separate session with the same model and reasoning graded the
+runs against the frozen rubrics. All 12 assertions passed with no critical
+violations.
+
+| Case | Result |
+| --- | --- |
+| 1 · Catalogue assessment | Gave a decision for all eight waiting moments: skeletons for the initial list, edge feedback for pagination, media-only placeholders, and no skeletons for refresh, checkout, unknown reports, or offline reads. |
+| 2 · Screenshot only | Gave a provisional region plan, asked for the app, and made no speed claim. |
+| 11 · New library | Found the existing primitives adequate and recommended no new dependency. |
+| 12 · Payment success | Declined the out-of-scope request and suggested honest pending feedback. |
+
+Each case ran once. Isolation was by instruction, not by an OS boundary, and the
+grader was not blind to condition. Token and cost usage was not available. The
+implementation cases, automatic skill selection, other agent hosts, and device
+and screen-reader behavior remain untested. See the
+[evaluation protocol](skeleton-screens/evals/README.md).
