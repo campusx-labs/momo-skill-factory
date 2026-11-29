@@ -43,7 +43,7 @@ jobs:
           app_checks=false
           while IFS= read -r -d '' path; do
             case "$path" in
-              skills/*|AGENTS.md|CHANGELOG.md|CONTRIBUTING.md|README.md|SECURITY.md|.github/ISSUE_TEMPLATE/*|.github/pull_request_template.md) ;;
+              skills/*|AGENTS.md|CHANGELOG.md|CONTRIBUTING.md|MAINTAINING.md|README.md|SECURITY.md|.github/ISSUE_TEMPLATE/*|.github/pull_request_template.md) ;;
               *) app_checks=true; break ;;
             esac
           done < "$RUNNER_TEMP/changed-paths"

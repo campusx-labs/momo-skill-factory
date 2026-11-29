@@ -154,7 +154,7 @@ need runner access but no GitHub environment or deployment secrets.
   package cache is reused by OS, architecture, runtime, and lockfile; installation is
   never skipped on a cache hit. Superseded runs are cancelled.
 - Only changes under `skills/`, issue templates, the PR template, or the
-  root `AGENTS.md`, `CHANGELOG.md`, `CONTRIBUTING.md`, `README.md`, and `SECURITY.md` skip app checks.
+  root `AGENTS.md`, `CHANGELOG.md`, `CONTRIBUTING.md`, `MAINTAINING.md`, `README.md`, and `SECURITY.md` skip app checks.
   Any other changed path runs the full app checks, including workflow, manifest,
   lockfile, runtime, and configuration changes. Both sides of renames are considered.
 - App and shared-contract changes run TypeScript for all three workspaces and non-blocking Expo Doctor. Drafts skip the three
