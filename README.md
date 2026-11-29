@@ -15,7 +15,9 @@
 | --- | --- |
 | Use a skill in my own project | [Install a skill](#install-a-skill). You don't need to clone this repository. |
 | See what a skill's results look like | [Try the demo](#try-the-demo) |
-| Change this repository | [Development](#development) |
+| Contribute to this repository | [Contribute](#contribute), then follow the [contributing guide](CONTRIBUTING.md) step by step. |
+
+---
 
 ## Install a skill
 
@@ -45,6 +47,8 @@ your agent:
 On Windows, use `npx.cmd` if PowerShell blocks `npx`. To install from a local
 checkout, replace `campusx-labs/momo-skill-factory` with the path to that
 checkout. See the [validation record](skills/README.md#packaging-and-behavior-validation).
+
+---
 
 ## Try the demo
 
@@ -101,17 +105,27 @@ See the [backend guide](apps/express/README.md#run-locally) for simulator,
 emulator, and physical device setup. The API is for trusted development
 environments.
 
-## Development
+---
+
+## Contribute
+
+Bug fixes, skill improvements, new skills, and demo changes are welcome. The
+[contributing guide](CONTRIBUTING.md) walks you through it step by step:
+open an issue, create a branch, make the change, run the checks, and open a
+pull request.
+
+Useful references while you work:
 
 - [Skills and evaluation results](skills/README.md)
 - [Expo assets](apps/expo/assets/README.md)
 - [Express backend](apps/express/README.md)
 - [Shared API types](packages/contracts/src/optimistic-updates.ts)
+- [Changelog](CHANGELOG.md)
 
-Run `bun run check` and `bun run typecheck` before submitting changes. For
-dependency changes, also run `bun run check:deps`. See [CONTRIBUTING.md](CONTRIBUTING.md)
-for CI and release checks, [CHANGELOG.md](CHANGELOG.md) for catalog changes, and
-[SECURITY.md](SECURITY.md) for reporting a vulnerability.
+To report a vulnerability, follow [SECURITY.md](SECURITY.md) instead of opening
+a public issue.
+
+---
 
 ## License and permitted use
 
