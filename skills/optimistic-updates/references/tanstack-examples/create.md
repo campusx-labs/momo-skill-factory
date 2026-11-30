@@ -15,8 +15,8 @@ write. HTTP 422 proves rejection of that request ID.
 **Adapt:** allocate a request ID once using the app's existing ID generator.
 Reuse it on safe retry and keep the draft. The example checks authoritative
 request status first on a lost response. Its resend is safe only under the
-[deduplication contract](../assessment.md#recover-unknown-outcomes). Show
-unresolved outcomes distinctly from rejection and retain that attempt. The
+[deduplication contract](../assessment.md#recover-unknown-outcomes). Keep an
+unresolved row display-only with an outcome-unknown label. Recheck that ID. The
 request-status endpoint returns 200 with a committed row. If the existing API
 only offers deduplication, use it directly.
 
@@ -39,10 +39,12 @@ import {
 
 type Attempt = { requestId: string; name: string };
 type SavedTask = Attempt & { id: string; sequence: number };
-type TaskRow = { key: string; name: string; serverId: string | null };
+type TaskRow = { key: string; name: string; serverId: string | null; unresolved: boolean };
+class RejectedCreate extends Error {}
 export class UnresolvedCreate extends Error {}
 
 const createKey = ["create-task"] as const;
+const unresolvedKey = ["create-task", "unresolved"] as const;
 const newestTasks = ["tasks", "newest"] as const;
 const tasksUrl = "/api/tasks";
 
@@ -62,7 +64,7 @@ async function createTask(attempt: Attempt): Promise<SavedTask> {
   } catch {
     // A missing response may follow a committed create.
   }
-  if (response?.status === 422) throw new Error("The server rejected creation");
+  if (response?.status === 422) throw new RejectedCreate("The server rejected creation");
 
   try {
     const status = await fetch(tasksUrl + "/by-request/" + encodeURIComponent(attempt.requestId));
@@ -70,12 +72,14 @@ async function createTask(attempt: Attempt): Promise<SavedTask> {
   } catch {
     // The same request ID can still be retried under the server's deduplication contract.
   }
+  let retry: Response | undefined;
   try {
-    const retry = await post(attempt);
+    retry = await post(attempt);
     if (retry.status === 200 || retry.status === 201) return await retry.json();
   } catch {
     // Preserve the same attempt for later recovery.
   }
+  if (retry?.status === 422) throw new RejectedCreate("The server rejected creation");
   throw new UnresolvedCreate("Creation outcome is unknown");
 }
 
@@ -98,25 +102,46 @@ export function useTaskRows() {
     filters: { mutationKey: createKey, exact: true, status: "pending" },
     select: (mutation) => mutation.state.variables,
   }).filter(isAttempt).reverse();
+  const { data: unresolved } = useQuery({
+    queryKey: unresolvedKey,
+    queryFn: async (): Promise<Attempt[]> => [],
+    initialData: [],
+    enabled: false,
+    gcTime: Infinity,
+  });
   if (!query.data) return { query, rows: undefined };
   const seen = new Set(query.data.map((task) => task.requestId));
   const rows: TaskRow[] = [];
-  for (const attempt of pending) {
+  for (const attempt of [...pending, ...unresolved]) {
     if (seen.has(attempt.requestId)) continue;
     seen.add(attempt.requestId);
-    rows.push({ key: attempt.requestId, name: attempt.name, serverId: null });
+    rows.push({
+      key: attempt.requestId, name: attempt.name, serverId: null,
+      unresolved: !pending.some((operation) => operation.requestId === attempt.requestId),
+    });
   }
   return { query, rows: rows.concat(query.data.map((task) => ({
-    key: task.requestId, name: task.name, serverId: task.id,
+    key: task.requestId, name: task.name, serverId: task.id, unresolved: false,
   }))) };
 }
 
 export function useCreateTask() {
   const client = useQueryClient();
+  const forget = (attempt: Attempt) => client.setQueryData<Attempt[]>(unresolvedKey, (rows) =>
+    rows?.filter((row) => row.requestId !== attempt.requestId),
+  );
   return useMutation({
     mutationKey: createKey,
     mutationFn: createTask,
     retry: false,
+    onError: (error, attempt) => {
+      if (error instanceof RejectedCreate) forget(attempt);
+      if (error instanceof UnresolvedCreate) {
+        client.setQueryData<Attempt[]>(unresolvedKey, (rows = []) => [
+          attempt, ...rows.filter((row) => row.requestId !== attempt.requestId),
+        ]);
+      }
+    },
     onSuccess: async (created) => {
       try {
         await client.cancelQueries({ queryKey: newestTasks, exact: true });
@@ -127,6 +152,7 @@ export function useCreateTask() {
           );
           return [created, ...others].sort((a, b) => b.sequence - a.sequence);
         });
+        forget(created);
         await client.invalidateQueries({ queryKey: newestTasks }, { throwOnError: true });
       } catch (error) {
         console.error(error);
