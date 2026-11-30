@@ -7,7 +7,6 @@ description: "Assess, implement, repair, and verify optimistic server updates in
 # Optimistic Updates
 
 Show a useful provisional result and reconcile it with authoritative data.
-Pending feedback alone may be the right outcome.
 
 ## Contract
 
@@ -54,20 +53,18 @@ Never:
 
 ## 1. Inspect the Scope
 
-Trace event → hook → real write → affected readers. For a screen, inventory its
-server-changing actions. For a module or whole app, batch by data boundary, then
-rank the recommended actions. A rename read by list, detail, and header is one
-action. Use the [dependent-action examples](references/assessment.md#screens-and-dependent-actions)
-for task CRUD and related effects. Keep a conversation ledger with action,
-reads/owner, verdict, dependency or gap, approval, verification, and remaining
-scope. Create a separate report file only when requested or conventional.
+Trace event → hook → real write → affected readers. Inventory screen writes.
+Batch modules or apps by data boundary, then rank recommendations. Count a
+write once across list, detail, and header. Use the [dependent-action examples](references/dependent-actions.md)
+for CRUD. Keep a conversation ledger of actions, readers/owner, verdicts,
+dependencies, approval, checks, and remaining scope. Write a separate report
+file only when requested or conventional.
 
-Identify the executable app and establish shared context once per boundary.
-Check its manifest, workspace/lockfile resolution, installed APIs, package
-manager, stable provider/client, ordinary reads/writes, query conventions,
-SSR/native lifecycle, governing instructions, and available checks. A factory
-root, sibling demo, or installed package is not evidence of the target app's
-owner. Trace the app's actual read path and reuse the findings for each action.
+For each executable app, check its manifest, workspace/lockfile, installed APIs,
+package manager, stable provider/client, ordinary reads/writes, query conventions,
+SSR/native lifecycle, governing instructions, and checks once. Verify ownership
+from actual reads. A factory root, sibling demo, or installed package alone
+cannot establish it.
 
 For broad work, use independent read-only assessors when the host supports and
 permits them. Otherwise use bounded sequential batches. Give assessors their
@@ -78,9 +75,8 @@ app-wide coverage from a sample.
 
 ## 2. Decide and Route
 
-Use [assessment](references/assessment.md) to trace the contract and evidence.
-Attribute supplied facts and retain them unless stronger evidence contradicts
-them. Give each action three fields.
+Use [assessment](references/assessment.md). Attribute supplied facts and retain
+them unless stronger evidence contradicts them. Give each action three fields.
 
 | Verdict | When to use | Next step |
 | --- | --- | --- |
@@ -141,12 +137,10 @@ Do not install Convex as an alternative owner for ordinary API data.
 
 ## 3. Propose and Obtain Approval
 
-Use the template for the requested scope. Rank recommendations and suggest a
-first set. Present required TanStack migration as the user's choice to migrate
-or stop the dependent actions. Reuse existing authorization that covers the
-concrete plan. When the user requests assessment only or no change is suitable,
-report the assessment and stop. Ask for missing evidence or target access when
-it controls the proposal.
+Rank recommendations and suggest a first set. Offer required TanStack migration
+or stopping dependent actions. Reuse approval for the concrete plan. Report
+and stop for assessment-only requests or when no change is suitable. Ask for
+evidence or access if it controls the proposal.
 
 ```markdown
 ## Optimistic update assessment
@@ -182,14 +176,13 @@ before proposing it. Skill invocation alone authorizes assessment.
 
 ## 4. Implement in Slices
 
-Use the owner's Contents list to read only the sections needed for this action.
-Read the matching implementation pattern and the
+Read the one matching example and the
 [focused check and repair loop](references/verification.md#focused-check-and-repair).
 
 | Owner | Implementation patterns |
 | --- | --- |
 | [TanStack Contents](references/tanstack.md#contents) | [Cache patch](references/tanstack.md#multi-reader-cache-patch), [new readers](references/tanstack.md#pending-read-projection), [overlapping toggle](references/tanstack.md#overlapping-toggle), [create](references/tanstack.md#create-with-temporary-identity) |
-| [Convex Contents](references/convex.md#contents) | [Rename](references/convex.md#rename), [toggle](references/convex.md#toggle), [paginated create](references/convex.md#create-in-a-paginated-list), [delete](references/convex.md#recoverable-delete) |
+| [Convex Contents](references/convex.md#contents) | [Rename](references/convex-examples/rename.md), [toggle](references/convex-examples/toggle.md), [paginated create](references/convex-examples/paginated-create.md), [delete](references/convex-examples/delete.md) |
 
 Verify ordinary reads, writes, errors, and navigation after approved foundation
 work and before adding optimism. Use installed APIs and keep shared behavior in
@@ -198,37 +191,8 @@ check the smallest coherent action or tightly coupled behavior before expanding.
 
 ## 5. Review the Approved Plan
 
-Agree on mode and expected token cost with the plan. When subagents and model
-selection are available, use a fresh read-only reviewer at the most capable
-model the user has, from a different model family when available. If model
-selection is unavailable, use a fresh reviewer on the same model. If subagents
-are unavailable or disallowed, do a separate self-review pass and fill each
-checklist line with file:line evidence. Use a second reviewer only by user
-request or for a risky change, such as migration or many readers.
-
-Give the reviewer only the approved plan, diff, and checklist. Run at most two
-review rounds. Verify findings against the code before fixing them, recheck
-affected behavior after repairs, and report out-of-plan findings for separate
-approval.
-
-```markdown
-Review the approved plan and diff read-only. Cite file:line for each finding.
-- [ ] Only approved actions and files changed. No unrelated cleanup.
-- [ ] Every affected reader is covered, including first mount while pending.
-- [ ] Before confirmation, no access is granted, no acceptance, fulfillment or delivery is claimed, and no irreversible effect is unlocked. Real-ID navigation and dependent writes wait for confirmation.
-- [ ] Each affected record has one owner.
-- [ ] Success, rejection, unknown outcomes, retry, and overlap have recovery paths.
-- [ ] Deviations from the approved plan are listed.
-
-Must fix
-<violations with evidence>
-
-Suggestions
-<optional improvements within the approved plan>
-
-Out of scope
-<findings needing separate approval>
-```
+Use the [approved-plan review](references/review.md) after implementation,
+within the approved mode and token cost.
 
 ## 6. Verify and Report
 
@@ -244,20 +208,8 @@ unresolved and unassessed scope. Attribute provided evidence to its source.
 - **IMPLEMENTED, VERIFICATION BLOCKED** — required evidence is missing and
   executed required checks passed. A required unchecked platform is blocked.
 
-```markdown
-## Outcome
-
-- **Actions and status** — <outcome and changed boundaries per action, overall status>
-- **What you can do and how to try it** — <entry point, action and visible result>
-- **Deviations from the approved plan** — <what changed and why, or none>
-- **Review** — <reviewer model if known or self-review; rounds; closed/open findings>
-- **Checks** — <working directory, actual command/evidence, passed/failed/blocked/not applicable and reason>
-- **Platform coverage and remaining scope** — <what each platform result proves and any gaps>
-- **Manual steps for each blocked check** — <step → expected result>
-```
-
-A user's report that the manual steps passed can upgrade the applicable status.
-Attribute that result, for example “iOS: verified by user report.”
+Use the [report template](references/report.md) for deviations, review, checks,
+and manual handoff. Attribute a user's report when it verifies a blocked check.
 
 ## Maintaining This Skill
 
