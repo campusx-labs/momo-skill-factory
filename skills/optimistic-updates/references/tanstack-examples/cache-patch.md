@@ -16,33 +16,31 @@ conflicting writer through the same gate. This example's `rename(name)`
 blocks overlapping calls for the same task. For required overlap, use the
 [shared projection](pending-rename.md). Keep each patch token client-local.
 
-The fixture has no status endpoint. Prefer one when the app provides it.
-The handler only sets the field. HTTP 200 confirms the write and 422 proves
-rejection. The recovery
-GET is authoritative for the final state after a lost response.
-The recovery GET runs inside the mutation and keeps its scope held.
-A matching GET means display agreement. Only an accepted response gives
-`status: "accepted"`. If recovery fails, the owner blocks further writes to
-that task until `resolveTaskWrite` reads the authoritative task. Surface that
-error and offer an explicit refresh. Use the [repeatability rule](../assessment.md#recover-unknown-outcomes)
-for revision conflicts, retries and side effects. Keep post-commit callbacks
-non-throwing or use the [acceptance rule](../tanstack.md#concurrency-and-lifecycle).
-Keep rejection callbacks free of awaited work.
+Use the [shared recovery rules](../tanstack.md#lost-responses-and-stale-reads).
+Here, 200 confirms, 422 rejects, and a fenced GET proves final state.
+
+Use a verified read policy that preserves confirmed values through lagging
+refetches. Other writers of the name replace the patch marker with their own
+update. Revalidate only the affected task and compatible lists.
 
 ## Copyable Hook
 
 ```ts
-import { useMutation, useQueryClient, type QueryClient, type QueryKey } from "@tanstack/react-query";
+import { useMutation, useQueryClient, type Query, type QueryClient, type QueryKey } from "@tanstack/react-query";
 import { useRef } from "react";
 
-type Task = { id: string; name: string; favorite: boolean; patch?: number | undefined };
+type Task = { id: string; name: string; favorite: boolean; revision: number; patch?: number | undefined };
 type Result = { task: Task; status: "accepted" | "observed-match" | "observed-different" };
 class RejectedWrite extends Error {}
 export class UnresolvedWrite extends Error {}
 
-const reads = { queryKey: ["tasks"] };
 const lists = { queryKey: ["tasks", "list"] };
 const detailKey = (id: string) => ["tasks", "detail", id] as const;
+const affected = (id: string) => ({
+  predicate: ({ queryKey: key }: Query) => key[0] === "tasks" &&
+    (key[1] === "list" || key[1] === "detail" && key[2] === id),
+});
+const exactDetail = (id: string) => ({ queryKey: detailKey(id), exact: true });
 const taskUrl = (id: string) => "/api/tasks/" + encodeURIComponent(id);
 
 const blockedTasks = new WeakMap<QueryClient, Map<string, UnresolvedWrite>>();
@@ -52,9 +50,11 @@ function blocked(client: QueryClient) {
   return ids;
 }
 
-async function read<T>(url: string, signal?: AbortSignal): Promise<T> {
-  const response = await fetch(url, { cache: "no-store", signal: signal ?? null });
-  if (!response.ok) throw new Error("Task read failed");
+async function read<T>(url: string, signal: AbortSignal | null = null, fenced = false): Promise<T> {
+  const response = await fetch(url, { cache: "no-store", signal });
+  if (!response.ok || fenced && response.headers.get("X-Task-Writes-Fenced") !== "1") {
+    throw new Error("Task read failed or older writes can still commit");
+  }
   return response.json();
 }
 
@@ -75,7 +75,7 @@ async function write(client: QueryClient, id: string, name: string): Promise<Res
   if (response?.status === 422) throw new RejectedWrite("The server rejected the change");
 
   try {
-    const task = await read<Task>(taskUrl(id));
+    const task = await read<Task>(taskUrl(id), null, true);
     return {
       task,
       status: task.name === name ? "observed-match" : "observed-different",
@@ -88,7 +88,7 @@ async function write(client: QueryClient, id: string, name: string): Promise<Res
 }
 
 function applyTask(client: QueryClient, task: Task) {
-  const apply = (current: Task) => ({ ...current, name: task.name, patch: undefined });
+  const apply = (current: Task) => current.revision > task.revision ? current : task;
   client.setQueryData<Task | null>(detailKey(task.id), (current) =>
     current === undefined ? task : current && apply(current),
   );
@@ -101,8 +101,8 @@ export async function resolveTaskWrite(client: QueryClient, id: string) {
   const ids = blocked(client);
   const unresolved = ids.get(id);
   if (!unresolved) return;
-  const task = await read<Task>(taskUrl(id));
-  await client.cancelQueries(reads);
+  const task = await read<Task>(taskUrl(id), null, true);
+  await client.cancelQueries(exactDetail(id));
   if (ids.get(id) !== unresolved) return;
   applyTask(client, task);
   ids.delete(id);
@@ -116,7 +116,7 @@ export function usePatchTaskRename(id: string) {
   const client = useQueryClient();
   const resolved = useRef(new WeakSet<Intent>()).current;
   const mutationKey = ["patch-task-name", id] as const;
-  const revalidate = () => client.invalidateQueries(reads, { throwOnError: true })
+  const revalidate = () => client.invalidateQueries(affected(id), { throwOnError: true })
     .catch(console.error);
 
   const mutation = useMutation({
@@ -128,7 +128,7 @@ export function usePatchTaskRename(id: string) {
       return result;
     },
     onMutate: async ({ name, token }) => {
-      await client.cancelQueries(reads);
+      await client.cancelQueries(affected(id));
       const saved = new Map<QueryKey, string>();
       for (const [key, rows] of client.getQueriesData<Task[]>(lists)) {
         const previous = rows?.find((task) => task.id === id);
@@ -160,8 +160,9 @@ export function usePatchTaskRename(id: string) {
     },
     onSuccess: async ({ task }, intent) => {
       try {
-        const confirm = (current: Task) => current.id === id && current.patch === intent.token
-          ? { ...current, name: task.name, patch: undefined }
+        const confirm = (current: Task) => current.id === id &&
+          current.patch === intent.token && current.revision <= task.revision
+          ? task
           : current;
         client.setQueriesData<Task[]>(lists, (rows) => rows?.map(confirm));
         client.setQueryData<Task | null>(detailKey(id), (current) => current && confirm(current));

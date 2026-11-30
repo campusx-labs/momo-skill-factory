@@ -39,3 +39,17 @@ Preserve existing offline persistence, operation identity, retry and conflict
 guarantees. Evidence for delivery after restart requires a durable queue,
 reconnect policy and authoritative deduplication/outcome handling beyond the
 in-memory cache.
+
+## Sources and Version Lookup
+
+Start with installed types/source and local patterns. Use targeted official
+guidance for unresolved API or version questions.
+
+- [Installation](https://tanstack.com/query/latest/docs/framework/react/installation)
+- [Optimistic updates](https://tanstack.com/query/latest/docs/framework/react/guides/optimistic-updates)
+- [Mutations](https://tanstack.com/query/latest/docs/framework/react/guides/mutations)
+- [QueryClient](https://tanstack.com/query/latest/docs/framework/react/reference/classes/QueryClient)
+- [Query cancellation](https://tanstack.com/query/latest/docs/framework/react/guides/query-cancellation)
+- [Native lifecycle](https://tanstack.com/query/latest/docs/framework/react/react-native)
+- [SSR](https://tanstack.com/query/latest/docs/framework/react/guides/advanced-ssr)
+- [Infinite queries](https://tanstack.com/query/latest/docs/framework/react/guides/infinite-queries)

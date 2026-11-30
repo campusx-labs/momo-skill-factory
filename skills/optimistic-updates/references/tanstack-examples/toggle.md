@@ -17,39 +17,31 @@ neither membership nor order. This is the default pattern for explicit field wri
 can predate a queued intent, so read the owner synchronously or gate clicks.
 Use `useFavoriteCount` for the list-derived count.
 
-The fixture has no status endpoint. Prefer one when the app provides it.
-The handler only sets the field. HTTP 200 confirms the write and 422 proves
-rejection. The recovery
-GET is authoritative for the final state after a lost response.
-The recovery GET runs inside the mutation and keeps its scope held.
-A matching GET means display agreement. Only an accepted response gives
-`status: "accepted"`. If recovery fails, the owner blocks further writes to
-that task until `resolveTaskWrite` reads the authoritative task. Surface that
-error and offer an explicit refresh. Use the [repeatability rule](../assessment.md#recover-unknown-outcomes)
-for revision conflicts, retries and side effects. Keep post-commit callbacks
-non-throwing or use the [acceptance rule](../tanstack.md#concurrency-and-lifecycle).
-Keep rejection callbacks free of awaited work.
+Use the [shared recovery rules](../tanstack.md#lost-responses-and-stale-reads).
+Here, 200 confirms, 422 rejects, and a fenced GET proves final state.
 
-Pass the desired value to the mutation. All conflicting writers share its scope. Existing and new readers use the shared projection.
-Render a compatible cached task even if detail is loading. A separate complete
-seed that can arrive later needs a subscription. Apply the projection before
-deriving counts, membership, or order. Preserve authoritative `null`; keep
-missing fields loading. Check [first mount, stale reads and rejection](../verification-examples/pending-readers.md).
+Project every reader, including a compatible cached detail seed. Subscribe
+if that seed can arrive later. Preserve authoritative null and loading fields.
+Check [first mount and stale reads](../verification-examples/pending-readers.md).
 
 ## Copyable Hook
 
 ```ts
-import { useMutation, useMutationState, useQuery, useQueryClient, type QueryClient } from "@tanstack/react-query";
+import { useMutation, useMutationState, useQuery, useQueryClient, type Query, type QueryClient } from "@tanstack/react-query";
 
-type Task = { id: string; name: string; favorite: boolean };
+type Task = { id: string; name: string; favorite: boolean; revision: number };
 type Result = { task: Task; status: "accepted" | "observed-match" | "observed-different" };
 class RejectedWrite extends Error {}
 export class UnresolvedWrite extends Error {}
 
-const reads = { queryKey: ["tasks"] };
 const lists = { queryKey: ["tasks", "list"] };
 const listKey = ["tasks", "list", "all"] as const;
 const detailKey = (id: string) => ["tasks", "detail", id] as const;
+const affected = (id: string) => ({
+  predicate: ({ queryKey: key }: Query) => key[0] === "tasks" &&
+    (key[1] === "list" || key[1] === "detail" && key[2] === id),
+});
+const exactDetail = (id: string) => ({ queryKey: detailKey(id), exact: true });
 const taskUrl = (id: string) => "/api/tasks/" + encodeURIComponent(id);
 
 const blockedTasks = new WeakMap<QueryClient, Map<string, UnresolvedWrite>>();
@@ -59,9 +51,11 @@ function blocked(client: QueryClient) {
   return ids;
 }
 
-async function read<T>(url: string, signal?: AbortSignal): Promise<T> {
-  const response = await fetch(url, { cache: "no-store", signal: signal ?? null });
-  if (!response.ok) throw new Error("Task read failed");
+async function read<T>(url: string, signal: AbortSignal | null = null, fenced = false): Promise<T> {
+  const response = await fetch(url, { cache: "no-store", signal });
+  if (!response.ok || fenced && response.headers.get("X-Task-Writes-Fenced") !== "1") {
+    throw new Error("Task read failed or older writes can still commit");
+  }
   return response.json();
 }
 
@@ -81,8 +75,9 @@ async function write(client: QueryClient, id: string, favorite: boolean): Promis
   }
   if (response?.status === 422) throw new RejectedWrite("The server rejected the change");
 
+  // Use authoritative attempt status here when the API exposes it.
   try {
-    const task = await read<Task>(taskUrl(id));
+    const task = await read<Task>(taskUrl(id), null, true);
     return {
       task,
       status: task.favorite === favorite ? "observed-match" : "observed-different",
@@ -94,13 +89,16 @@ async function write(client: QueryClient, id: string, favorite: boolean): Promis
   }
 }
 
+function newer(task: Task, cached?: Task | null) {
+  return cached && cached.revision > task.revision ? cached : task;
+}
+
 function applyTask(client: QueryClient, task: Task) {
-  const apply = (current: Task) => ({ ...current, favorite: task.favorite });
   client.setQueryData<Task | null>(detailKey(task.id), (current) =>
-    current === undefined ? task : current && apply(current),
+    current === null ? null : newer(task, current),
   );
   client.setQueriesData<Task[]>(lists, (rows) => rows?.map((current) =>
-    current.id === task.id ? apply(current) : current,
+    current.id === task.id ? newer(task, current) : current,
   ));
 }
 
@@ -108,8 +106,8 @@ export async function resolveTaskWrite(client: QueryClient, id: string) {
   const ids = blocked(client);
   const unresolved = ids.get(id);
   if (!unresolved) return;
-  const task = await read<Task>(taskUrl(id));
-  await client.cancelQueries(reads);
+  const task = await read<Task>(taskUrl(id), null, true);
+  await client.cancelQueries(exactDetail(id));
   if (ids.get(id) !== unresolved) return;
   applyTask(client, task);
   ids.delete(id);
@@ -145,6 +143,9 @@ export function useTaskList() {
   const query = useQuery({
     queryKey: listKey,
     queryFn: ({ signal }) => read<Task[]>("/api/tasks", signal),
+    structuralSharing: (old, data) => (data as Task[]).map((task) =>
+      newer(task, (old as Task[] | undefined)?.find((row) => row.id === task.id)),
+    ),
   });
   const project = useTaskProjection();
   return { query, tasks: query.data?.map(project.task) };
@@ -155,6 +156,7 @@ export function useTask(id: string) {
   const query = useQuery({
     queryKey: detailKey(id),
     queryFn: ({ signal }) => read<Task | null>(taskUrl(id), signal),
+    structuralSharing: (old, data) => data && newer(data as Task, old as Task | null),
   });
   const project = useTaskProjection();
   const base = query.data === undefined && project.has(id)
@@ -165,7 +167,7 @@ export function useTask(id: string) {
 
 export function useSetFavorite(id: string) {
   const client = useQueryClient();
-  const revalidate = () => client.invalidateQueries(reads, { throwOnError: true })
+  const revalidate = () => client.invalidateQueries(affected(id), { throwOnError: true })
     .catch(console.error);
   return useMutation({
     mutationKey: [...mutationKey, id],
@@ -177,7 +179,7 @@ export function useSetFavorite(id: string) {
     },
     onSuccess: async ({ task }) => {
       try {
-        await client.cancelQueries(reads);
+        await client.cancelQueries(exactDetail(id));
         applyTask(client, task);
       } catch (error) {
         console.error(error);
