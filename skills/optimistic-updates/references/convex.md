@@ -51,7 +51,8 @@ existing functions and verified contracts before proposing any server change.
 ## Rename
 
 **Use when (Convex 1.51):** `items.get` and `items.list` return complete items,
-and list membership and order are independent of the name.
+and list membership and order are independent of the name. A shared detail
+read path already falls back to the compatible reactive list while detail loads.
 
 **Adapt:** map the actual functions, including summaries or filtered/sorted
 variants affected by the text. Preserve the existing action's error flow.
@@ -81,7 +82,8 @@ export function useRenameItem() {
 
 **Use when (Convex 1.51):** the existing mutation accepts a desired boolean.
 Detail and all shown list variants already use that field, with unchanged
-membership and order.
+membership and order. A shared detail read path already falls back to the
+compatible reactive list while detail loads.
 
 **Adapt:** pass the intended next value at the event boundary. Add any affected
 count, filtered or paginated readers using their own membership rules. Verify
@@ -112,14 +114,22 @@ export function useSetItemDone() {
 
 **Use when (Convex 1.51):** an existing paginated view returns newest-created
 rows first, filtered by project. The API deduplicates by request ID and
-subscriptions expose that correlation. The row view model distinguishes a
-display key from a nullable server ID.
+subscriptions expose that correlation. The row view model uses the request ID
+as its stable display key both before and after confirmation and has a nullable
+server ID.
 
 **Adapt:** match every affected project/filter and other affected functions.
 Keep each group's page metadata. Handle count and membership through the same
 provisional claim. In this example the server puts accepted rows at the
 newest edge, and `usePaginatedQuery` sends a pagination ID per reader group.
 The generated query args come from the standard `paginationOptsValidator`.
+`paginationOpts.id` may be undefined outside `usePaginatedQuery`. Establish
+the actual grouping in that case. Do not group separate readers by an
+undefined ID.
+
+**Adapt for Doc rows:** map them to a client view model in the shared read
+projection, or propose an approved server change to return the row view model.
+Never cast a temporary display key to `Id<"tasks">`.
 
 ```ts
 import { useMutation } from "convex/react";
@@ -133,7 +143,7 @@ export function useCreateTask() {
   const create = useMutation(api.tasks.create);
   return (attempt: CreateAttempt) => {
     const preview: TaskRow = {
-      key: `temp:${attempt.requestId}`,
+      key: attempt.requestId,
       serverId: null,
       requestId: attempt.requestId,
       name: attempt.name,
@@ -221,8 +231,8 @@ Use native Convex mutation optimism for reactive adapter reads. Verify the
 shared `ConvexReactClient`, the installed beta adapter's `ConvexQueryClient`
 connection to the actual `QueryClient`, provider coverage, and the native
 mutation hook (often aliased as `useConvexMutation`). An independent REST
-query is a separate read path. Verify the installed adapter's subscription
-behavior before choosing a policy. Prove pending, success and rejection in
+query is a separate read path. Do not assume a TanStack cache patch survives
+incoming Convex adapter subscriptions. Prove pending, success and rejection in
 each native and adapter reader, including navigation while pending.
 
 ## Sources and Version Lookup

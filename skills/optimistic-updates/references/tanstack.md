@@ -17,8 +17,8 @@
 Verify React Query v5 against the executable app's resolved dependencies,
 React (v5 requires 18+), web/native framework, and transport. Choose a compatible
 release for any proposed install. Trace the actual `QueryClientProvider`,
-client instance, and navigation coverage. Keep a stable
-client across browser/native renders and isolate server clients per SSR request.
+client instance, and navigation coverage. Keep a stable client across
+browser/native renders and isolate server clients per SSR request.
 Expose affected static SSR values through an approved reactive client reader.
 Keep server auth and validation on the server.
 
@@ -35,7 +35,8 @@ Use the [approval and decline rules](../SKILL.md#contract). For affected
 ordinary API records, name provider changes, packages, and every reader/writer
 that must move. List compatibility upgrades separately. Preserve the transport
 (including GraphQL), API, unrelated domains, and dependencies/caches they still use.
-Retire competing ownership for the migrated records.
+Retire competing ownership for the migrated records. Do not claim the current
+client is inherently incapable of optimism.
 
 | Current path | Preserve during cutover |
 | --- | --- |
@@ -55,25 +56,27 @@ in-memory cache.
 
 Pick shared single-flight gating for the entire conflict domain (all callers,
 including rename/delete) or operation-aware overlap. Reconcile and roll back
-only the relevant operation and fields. Whole-query snapshots can erase writes
-to other records even when same-entity writes are gated. Scope IDs serialize
-execution; queued optimistic callbacks can already have run.
+only the relevant operation and fields. Do not restore a whole-query snapshot:
+it can erase writes to other records even with a per-record gate. Scope IDs
+serialize execution. They do not stage optimistic callbacks or order rollback.
 
-Keep shared callbacks on the mutation configuration. Per-call callbacks may
-disappear on unmount or differ for consecutive calls. Preserve existing
-local/global callbacks and their ordering.
+Keep shared callbacks on the mutation configuration. Do not rely on per-call
+callbacks for shared correctness because they can disappear on unmount.
+Preserve existing local/global callbacks and their ordering.
 
 1. `onMutate`: await cancellation of conflicting reads where supported, snapshot
    only what recovery needs, and patch each cached shape immutably or use a
    shared pending projection.
 2. `onError`: remove definitively rejected intent while retaining retry input.
    Reconcile unknown outcomes through the authoritative contract and keep
-   conflicting writes gated while unresolved.
+   conflicting writes gated while unresolved. Do not retry a confirmed write
+   after a client reconciliation failure.
 3. `onSuccess`: apply canonical fields and IDs in operation order. Make
    committed results visible before removing the pending layer. Keep acceptance
    distinct from client reconciliation.
 4. `onSettled`: revalidate at a safe point or protect pending operations during
-   refetch. Await required reads and check errors as well as completion.
+   refetch. Await required reads and check errors as well as completion. A
+   resolved promise alone does not prove a successful refetch.
 
 Record confirmed success per operation at the `mutationFn`/transport boundary.
 An awaited local or global callback can throw after success and enter
@@ -109,7 +112,7 @@ so a snapshot taken under an earlier operation cannot resurrect rejected intent.
 import { useMutation, useQueryClient, type QueryKey } from "@tanstack/react-query";
 import { useRef } from "react";
 
-type Task = { id: string; name: string; renameToken?: string };
+type Task = { id: string; name: string; renameToken?: string | undefined };
 type Rename = { id: string; name: string; operationId: string };
 
 export function usePatchTaskRename(
@@ -193,14 +196,18 @@ export function usePatchTaskRename(
 **Use when (React Query v5):** a GET or first mount can encounter an unconfirmed
 write. Put the overlay in the existing shared per-record read layer. If that
 layer is missing, name a shared read-hook refactor in the proposal and get
-approval for it. Make every affected reader use the projection.
+approval for it. Make every affected reader use the projection. Do not rely on
+a screen-local overlay or `setQueriesData` alone to cover a future key.
 
 **Adapt:** these list/detail queries return compatible complete tasks; a shared
 gate allows one unresolved rename per task. Use the actual compatible keys and
 handle projection before filter, sort, or derivation. Wire the same mutation key
-to the owning mutation; it keeps ambiguity pending until resolved, cancels stale
-reads and reconciles canonical data on success, then clears pending. This is an
-alternative to storing provisional names in raw query results. `setQueriesData`
+to the owning mutation. Keep ambiguity pending until resolved, cancel stale
+reads, reconcile canonical data on success and await reconciliation of mounted
+keys before settling. Use the awaited `invalidateQueries` pattern in the
+[cache patch](#multi-reader-cache-patch) on the affected family, including a
+detail whose first GET was cancelled. Do not leave that reader loading after
+cancellation. This projection keeps provisional names out of raw query results. `setQueriesData`
 patches only existing entries and `useMutationState` supplies variables to readers
 rather than updating cache data itself.
 
@@ -259,28 +266,30 @@ export function useTaskList(getTasks: (signal: AbortSignal) => Promise<Task[]>) 
 ```
 
 Render the projected `task` when available, even while the detail GET loads.
-Keep that GET enabled and project each response. Keep authoritative `null`
-distinct from missing cache data. If a seed arrives through another key after
-mount, subscribe to that key (or use the existing shared record observer).
+Keep that GET enabled and project each response. Do not substitute a list seed
+for authoritative `null` or use a partial list row as a complete detail.
+If a seed arrives through another key after mount, subscribe to that key
+or use the existing shared record observer.
 Use the [first mount and stale GET check](verification.md#manual-pending-reader-script).
 
 ## Overlapping Toggle
 
-**Use when (React Query v5):** users can set a boolean repeatedly while earlier
-writes are pending. The API accepts the desired boolean and reads after
-settlement reflect the accepted result.
+**Use when (React Query v5):** each event supplies an explicit desired boolean,
+even while other writes are pending. The API returns the authoritative task and
+later reads reflect the accepted value.
 
-**Adapt:** every writer of this field shares the scope for the record. Supply
-explicit desired values. For an invert button, calculate each next value from
-the latest intent at click time, including queued operations between renders.
-Use scoped keys and apply the reader helper wherever the field appears.
-`setDoneWithResolvedOutcome` resolves unknown outcomes before the next write
-runs. `reconcileDone` immutably applies the confirmed boolean to the actual
-affected query shapes under the same client.
+**Adapt:** share the scope across writers and use the app's actual keys and
+shapes. This example uses one detail and uniform lists whose membership and
+order are independent of `done`. Apply the projection wherever the field
+appears. Do not use this handler for a blind invert button. The transport
+resolves unknown outcomes before the next write runs. Keep local and global
+error callbacks free of awaited work on definitive rejection so the mutation
+can leave pending promptly. Keep `reportReadError` non-throwing.
 
 ```ts
-import { useMutation, useMutationState, useQueryClient, type QueryClient } from "@tanstack/react-query";
+import { useMutation, useMutationState, useQueryClient } from "@tanstack/react-query";
 
+type Task = { id: string; name: string; done: boolean };
 const toggleKey = (id: string) => ["task", id, "set-done"] as const;
 
 export function usePendingDone(id: string, base: boolean): boolean {
@@ -300,49 +309,57 @@ export function usePendingDone(id: string, base: boolean): boolean {
 
 export function useToggleTask(
   id: string,
-  setDoneWithResolvedOutcome: (id: string, done: boolean) => Promise<boolean>,
-  reconcileDone: (client: QueryClient, id: string, done: boolean) => void,
+  setDoneWithResolvedOutcome: (id: string, done: boolean) => Promise<Task>,
   reportReadError: (error: unknown) => void,
 ) {
   const client = useQueryClient();
+  const reads = { queryKey: ["tasks"] };
+  const revalidate = () => client.invalidateQueries(reads, { throwOnError: true })
+    .catch(reportReadError);
+
   return useMutation({
     mutationKey: toggleKey(id),
     scope: { id: `task:${id}` },
     mutationFn: (done: boolean) => setDoneWithResolvedOutcome(id, done),
     retry: false,
-    onSuccess: async (confirmedDone) => {
-      try {
-        await client.cancelQueries({ queryKey: ["tasks"] });
-        reconcileDone(client, id, confirmedDone);
-      } catch (error) {
-        reportReadError(error);
-      }
+    onError: () => {
+      void revalidate(); // let rejection remove this operation before the GET returns
     },
-    onSettled: async () => {
+    onSuccess: async (saved) => {
       try {
-        await client.invalidateQueries({ queryKey: ["tasks"] }, { throwOnError: true });
+        await client.cancelQueries(reads);
+        client.setQueryData(["tasks", "detail", id], saved);
+        client.setQueriesData<Task[]>({ queryKey: ["tasks", "list"] }, (rows) =>
+          rows?.map((task) => task.id === id ? { ...task, done: saved.done } : task),
+        );
       } catch (error) {
         reportReadError(error);
       }
+      await revalidate();
     },
   });
 }
 ```
 
-Keep authoritative values in the query cache. A rejected update drops only its
-own intent when the mutation settles. A queued newer intent keeps displaying
-its value across revalidation. If a refetch fails, expose the read error and
-repair the read path. Keep the confirmed data applied by `reconcileDone`.
+Keep authoritative values in the query cache. A definitive rejection exits
+pending immediately while its GET runs in the background. A newer queued intent
+stays visible across that GET. Hold revalidation open and verify both cases.
+Report read failures separately from write outcomes.
 
 ## Create with Temporary Identity
 
-**Use when (React Query v5):** an unfiltered newest-first view can show a pending
-row, and the server deduplicates a request ID and returns that ID in reads.
+**Use when (React Query v5):** the canonical newest-first list is loaded before
+submission and stays cached through reconciliation. The server deduplicates
+a request ID and returns it in reads. Enable this pattern only once that list
+is loaded, including a loaded-empty list.
 
 **Adapt:** thread an approved request ID and complete authoritative result
 through the actual API. Reuse one attempt ID on safe retry and keep the draft
 on failure. Give all affected readers the shared projection using their
 membership/count rules. Use the parent's existing route intent/focus guard.
+A known confirmed row does not establish the contents of an unloaded list.
+For creation before list load, keep that row separately by request ID under the
+same owner until an authoritative list includes it.
 This example assumes an authoritative newest-first sequence, read-your-writes
 after acceptance, and a transport resolving ambiguous results before settlement.
 
@@ -372,10 +389,10 @@ export function useTaskRows(saved: SavedTask[]): TaskRow[] {
   for (const attempt of pending) {
     if (seen.has(attempt.requestId)) continue;
     seen.add(attempt.requestId);
-    rows.push({ key: `temp:${attempt.requestId}`, name: attempt.name, serverId: null });
+    rows.push({ key: attempt.requestId, name: attempt.name, serverId: null });
   }
   return rows.concat(saved.map((task) => ({
-    key: task.id, name: task.name, serverId: task.id,
+    key: task.requestId, name: task.name, serverId: task.id,
   })));
 }
 
@@ -427,18 +444,21 @@ action flow, preserving the attempted input.
 **Use when (React Query v5):** existing test tooling can swap in a transport
 for a disposable target and needs a deterministic hold and rejection.
 
-**Adapt:** shown with Vite's `import.meta.env.DEV`. On native, use the target's
-`__DEV__` build guard. Wire the fixture and sandbox checks through existing
-test/dev-only setup. Use the app's definitive rejection type for a write stopped
-before sending, and control stale GET responses separately.
+**Adapt:** select the build guard for the target. Metro does not provide
+`import.meta.env`. Wire the fixture and sandbox checks through existing
+test/dev-only setup. Use the app's definitive rejection type for a write
+stopped before sending, and control stale GET responses separately.
 
 ```ts
+const isDevelopment = import.meta.env.DEV; // Vite
+// Expo and React Native: replace the line above with const isDevelopment = __DEV__;
+
 export function controlledWrite<T, R>(
   realWrite: (input: T) => Promise<R>,
   fixture: { wait: Promise<"send" | "reject">; rejection: Error } | undefined,
   isIsolatedFixture: boolean,
 ): (input: T) => Promise<R> {
-  if (!import.meta.env.DEV || !isIsolatedFixture || !fixture) return realWrite;
+  if (!isDevelopment || !isIsolatedFixture || !fixture) return realWrite;
   return async (input) => {
     const decision = await fixture.wait;
     if (decision === "reject") throw fixture.rejection;

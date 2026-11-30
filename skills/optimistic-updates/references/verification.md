@@ -27,10 +27,12 @@ as separate actions requiring authorization.
 3. Fix local defects and rerun the same check before expanding. If the result
    contradicts ownership or the approach, reassess the controlling boundary.
    Stop after three unsuccessful repairs of the same defect. Report the
-   evidence and blocker. Preserve the assertions, checks, and approved scope.
+   evidence and blocker. Do not weaken assertions or omit checks to claim success.
 
-Use available browser or native tools when permitted. A supplied manual result
-needs platform and source attribution. Runtime claims need runtime evidence.
+Use available browser or native tools when permitted. Do not require a
+specific tool, MCP server, or simulator unless the target check requires it.
+A supplied manual result needs platform and source attribution. Runtime claims
+need runtime evidence.
 
 ## Behavior Matrix
 
@@ -44,7 +46,7 @@ claim.
 | New reader | First mount or navigation sees pending state, including an absent key/argument variant. |
 | Success | Canonical fields and IDs replace the preview; only confirmed IDs drive effects. |
 | Accepted write, reconciliation failure | Recover the failed client read/callback, preserving confirmed acceptance and avoiding a repeated write. |
-| Definitive rejection | Remove the rejected change; preserve newer work, input and safe retry. |
+| Definitive rejection | Remove the rejected intent even if a revalidation GET is held. Preserve newer work, input and safe retry. |
 | Unknown server outcome | Distinguish it from rejection and reconcile/retry under the server contract. |
 | Overlap | Check related writes, out-of-order completion, rename/delete and create/edit as relevant. |
 | Lifecycle | Check focus/refetch, navigation, last-reader unmount/remount and subscriptions. |
