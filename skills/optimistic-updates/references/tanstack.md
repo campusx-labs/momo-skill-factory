@@ -78,10 +78,11 @@ Preserve existing local/global callbacks and their ordering.
 3. `onSuccess`: apply canonical fields and IDs in operation order. Make
    committed results visible before removing the pending layer and await any
    required read reconciliation. Keep acceptance distinct from client reconciliation.
-4. `onSettled`: revalidate at a safe point or protect pending operations during
-   refetch. For a pending-status projection, use awaited revalidation only on
-   success. Check read errors explicitly because a resolved promise alone does
-   not prove a successful refetch.
+4. For a pending-status projection, await revalidation in `onSuccess` and start
+   background revalidation in `onError`. Do not await revalidation in
+   `onSettled`. The overlay stays until settlement, then the canonical value
+   shows unless a newer intent is pending. Check read errors explicitly because
+   a resolved promise alone does not prove a successful refetch.
 
 Record confirmed success per operation at the `mutationFn`/transport boundary.
 An awaited local or global callback can throw after success and enter
@@ -203,22 +204,29 @@ layer is missing, name a shared read-hook refactor in the proposal and get
 approval for it. Make every affected reader use the projection. Do not rely on
 a screen-local overlay or `setQueriesData` alone to cover a future key.
 
-**Adapt:** these list/detail queries return compatible complete tasks. A shared
-gate serializes conflicting writes per task. Use the actual compatible keys and
-handle projection before filter, sort, or derivation. Use the same mutation key
-for the owning mutation and all readers. The transport resolves ambiguity
-before settling. Keep `reportReadError` non-throwing and error/settled callbacks
-free of awaited work on rejection, including global callbacks. On success,
-cancel stale reads, apply canonical data, and await revalidation of mounted
-keys, including detail's first GET if cancelled. Keep provisional names out
-of raw query results. `setQueriesData` patches existing entries and
-`useMutationState` supplies variables for the read overlay.
+**Adapt:** these list/detail queries return compatible complete tasks and reflect
+the accepted write after success (read-your-writes). If reads lag, prove how to
+recognize that they have caught up before clearing the pending layer. A shared
+gate serializes conflicting writes per task. Use the same mutation key for the
+owning mutation and all readers. Apply the projection before filtering, sorting,
+or deriving values. The transport resolves ambiguity before settling.
+
+This example requires non-throwing post-commit callbacks, including global
+`MutationCache` callbacks, and a non-throwing `reportReadError`. With fallible
+callbacks, use the [per-operation acceptance rule](#concurrency-and-lifecycle)
+to recover the read path without repeating the write. Keep error and settled
+callbacks free of awaited work on rejection. On success, cancel stale reads,
+apply canonical data, and await mounted revalidation, including detail's first
+GET if cancelled. Keep provisional names out of raw query results.
+`setQueriesData` patches existing entries and `useMutationState` supplies
+variables for the read overlay.
 
 ```ts
 import { useMutation, useMutationState, useQuery, useQueryClient } from "@tanstack/react-query";
 
 type Task = { id: string; name: string; done: boolean };
 type Rename = { id: string; name: string };
+type PendingRename = Rename & { order: number };
 
 export const projectRenameKey = ["rename-task"] as const;
 const taskListKey = ["tasks", "list", "all"] as const;
@@ -231,14 +239,26 @@ function isRename(value: unknown): value is Rename {
 }
 
 function usePendingRenames() {
-  return useMutationState({
+  const operations = useMutationState({
     filters: { mutationKey: projectRenameKey, exact: true, status: "pending" },
-    select: (mutation) => mutation.state.variables,
-  }).filter(isRename);
+    select: (mutation) => ({
+      order: mutation.mutationId,
+      input: mutation.state.variables,
+    }),
+  });
+  const latestByTask = new Map<string, PendingRename>();
+  for (const { order, input } of operations) {
+    if (!isRename(input)) continue;
+    const current = latestByTask.get(input.id);
+    if (!current || order > current.order) {
+      latestByTask.set(input.id, { ...input, order });
+    }
+  }
+  return latestByTask;
 }
 
-function projectTask(task: Task, pending: Rename[]): Task {
-  const rename = pending.find((operation) => operation.id === task.id);
+function projectTask(task: Task, pending: ReadonlyMap<string, PendingRename>): Task {
+  const rename = pending.get(task.id);
   return rename ? { ...task, name: rename.name } : task;
 }
 
@@ -252,7 +272,7 @@ export function useTask(
     queryFn: ({ signal }) => getTask(id, signal),
   });
   const pending = usePendingRenames();
-  const compatible = pending.some((rename) => rename.id === id)
+  const compatible = pending.has(id)
     ? client.getQueryData<Task[]>(taskListKey)?.find((task) => task.id === id)
     : undefined;
   const base = query.data === undefined ? compatible : query.data;
