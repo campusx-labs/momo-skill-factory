@@ -1618,7 +1618,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 Used in apps/expo/src/components/ui/icons/. Thirty-four icons are imported
 from lucide-react-native@1.72.0 (Home uses house, MoreHorizontal uses ellipsis
-and Trash2 uses trash). Instagram.tsx and Youtube.tsx redraw instagram.svg
+and Trash2 uses trash). instagram.tsx and youtube.tsx redraw instagram.svg
 and youtube.svg from lucide-static@0.577.0, under its own notice below.
   https://registry.npmjs.org/lucide-react-native/-/lucide-react-native-1.72.0.tgz
   https://registry.npmjs.org/lucide-static/-/lucide-static-0.577.0.tgz
