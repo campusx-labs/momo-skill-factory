@@ -2,30 +2,16 @@
 
 ## Plan Before Editing
 
-Identify the executable application and affected packages, then inspect their own
-`package.json` scripts, workspace configuration, CI, and governing instructions.
-Read the invoked script when it may deploy, generate code against a service, or
-target another package. Resolve command working directories and safe dev/test
-targets. Do not use factory/root scripts as a substitute for an app's checks
-unless they demonstrably invoke the relevant checks for that app.
+Inspect affected apps' scripts, workspace, CI, and repo rules. Name each check's
+working directory and safe target. Use root scripts only when they invoke the
+app's check. Inspect side effects before commands that cross package or service
+boundaries. Use the framework's local build for SSR and Expo and distinguish
+Expo export from native build or runtime. Releases, remote builds, deploys,
+signing, and credentialed writes need separate authorization.
 
-Record the proof method and exact lint, typecheck, and relevant build/bundle gates
-in the approval plan. Use existing authorized tests or runtime tooling. Explicitly
-request permission for new test files, fixtures, frameworks, dependencies, or
-tooling where needed; invocation does not authorize installing a test stack.
-Use repository-required guidance when present; a stricter prohibition must be
-resolved or reported, not overridden by this skill.
-
-If a script is missing, inspect documented framework/project alternatives rather
-than inventing `npm run build` or hardcoding Bun. A standard supported command
-may be appropriate when authorized and compatible with the actual app. Missing
-tools or an unavailable target are blockers, not passes. Do not add scripts or
-configuration merely to make a gate appear green without approval.
-
-For Expo, distinguish bundling/export checks from native compilation and runtime
-proof. For web SSR, select the framework's appropriate build. Do not automatically
-run EAS releases, remote build jobs, production deploys, signing, or credentialed
-service writes under the label "build check". Check command side effects first.
+Use existing authorized tests and tooling. Get approval for new tests, fixtures,
+dependencies, or scripts when required by the repo. If a script is absent, use
+a supported authorized alternative or report the blocker. Preserve repo rules.
 
 ## Focused Discriminating Check
 
@@ -48,8 +34,8 @@ failures to manufacture success.
 
 ## Behavior Matrix
 
-Select relevant cases for the action; do not require unrelated cases for every
-change. Required all-reader and recovery claims must have evidence.
+Check relevant reader and recovery claims. In-memory caches provide no offline
+durability guarantee.
 
 | Case | Observable Evidence |
 | --- | --- |
@@ -64,11 +50,8 @@ change. Required all-reader and recovery claims must have evidence.
 | Lifecycle | Refetch, focus, navigation/unmount, and subscription updates do not erase newer pending work |
 | Query shapes | Relevant filters, sort, counts, pages/cursors, IDs, distinct pagination groups, and loaded-empty results remain coherent |
 
-Use available browser automation or native tools when permitted; do not require
-Playwright, a specific MCP, a simulator, or a named host tool unconditionally.
-When a developer supplies manual runtime evidence, record its scope and provenance
-rather than claiming the agent executed it. No runtime access means verification
-blocked for claims requiring runtime proof, even when static checks pass.
+Use authorized runtime tools. Attribute supplied runtime evidence and its scope.
+Missing runtime access blocks claims requiring runtime proof.
 
 ## Final Gates
 

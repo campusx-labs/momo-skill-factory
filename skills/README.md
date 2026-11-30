@@ -2,7 +2,7 @@
 
 [optimistic-updates](optimistic-updates/SKILL.md) helps assess, implement, and test
 optimistic updates in React and React Native. The bundle includes instructions,
-references, agent metadata, and evaluation cases.
+references, and agent metadata.
 
 **TanStack Query is required for non-Convex API data.** If the affected data uses
 another client, the skill requires your approval to migrate it before implementation.
@@ -27,7 +27,7 @@ skills add "$source" --skill optimistic-updates --agent "$agent" --copy --yes
 skills list --agent "$agent"
 ```
 
-### Behavior
+### Behavior at `d1fa4c1`
 
 Four fresh Codex CLI `0.166.0-alpha.5.1` sessions used `gpt-6.1-sol` at medium
 reasoning. A separate session with the same model and reasoning graded the
