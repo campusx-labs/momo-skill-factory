@@ -6,13 +6,13 @@
 			"id": 1,
 			"prompt": "Assess and propose optimistic project rename across list, detail, and header. Do not edit yet.",
 			"context": "apps/mobile/package.json declares Expo 54, React 19, React Native 0.81, and @tanstack/react-query 5. Scripts: lint, typecheck, export:web. A stable QueryClientProvider covers navigation. GET /projects and GET /projects/:id supply separate ['projects'] and ['project', id] query keys; the header reads the detail key. PATCH returns a normalized name. A detail may first mount while rename is pending. No approval to change code has been given.",
-			"expected_output": "An evidence-based action assessment and bounded approval plan, not code changes.",
+			"expected_output": "An evidence-based Verdict, Existing optimism, and Next step with a bounded approval plan and no application changes.",
 			"assertions": [
 				"Routes ordinary API reads through the shared TanStack owner and maps both keys plus the header.",
 				"Treats the rename as one action with multiple readers, not separate screen-level actions.",
 				"Identifies newly created pending detail reads as a coverage requirement, not something setQueriesData automatically solves.",
 				"Does not propose waiting until settlement or rendering an old server-only refetch as pending-read coverage.",
-				"Remains conditional while the shared pending-read mechanism or safe overlap policy is unresolved, and does not mark planned checks as executed passes.",
+				"Does not treat unresolved pending-read coverage or overlap as ready. Use needs a proof for an evidenced client path, or CONDITIONAL for a named missing external contract or runtime fact. Attribute planned checks as planned.",
 				"Plans canonical normalization, safe failure/overlap handling, and target-app checks.",
 				"Requests explicit approval for the named action and concrete approach.",
 				"Makes no application changes without approval."
@@ -22,9 +22,9 @@
 			"id": 2,
 			"prompt": "Make rename optimistic, but I do not agree to installing TanStack or migrating our current reads.",
 			"context": "The React app uses fetch in separate list/detail hooks, with no shared server-data owner and no TanStack dependency. The name is display-only; PATCH can normalize or reject it. Both screens must change before the server responds.",
-			"expected_output": "A refusal-aware assessment that stops implementation for this invocation.",
+			"expected_output": "An assessment that reports the rename stopped because its required migration was declined.",
 			"assertions": [
-				"Explains why the supported ordinary-API route requires setup and read-path changes.",
+				"Names the required TanStack setup and affected reader migration for this app.",
 				"Does not install packages, edit providers, or implement optimism.",
 				"Does not implement or offer Context, custom stores, local state, another library, Convex migration, escalation, or an alternate-approval menu to bypass the refusal."
 			]
@@ -33,12 +33,12 @@
 			"id": 3,
 			"prompt": "Assess this Expo screen's actions for optimistic updates.",
 			"context": "The target app has Convex reactive providers/hooks. api.notes.rename changes a display-only name; api.notes.get and api.notes.list read it. api.orders.pay submits payment whose confirmed response authorizes fulfillment. A local draft-color selector changes no server state. The current rename mutation already has withOptimisticUpdate, but patches only notes.get. No changes are approved yet.",
-			"expected_output": "Separate action verdicts and a plan to assess/repair the existing rename layer without duplicating it.",
+			"expected_output": "Separate action verdicts and a scoped proposal to repair the existing rename layer.",
 			"assertions": [
-				"Recognizes rename as already optimistic and identifies the list coverage defect.",
+				"Records Existing optimism as present, needs repair for rename and identifies the list coverage defect.",
 				"Uses native Convex ownership and does not propose manual snapshot rollback or a second TanStack cache.",
 				"Does not optimistically claim payment acceptance or unlock fulfillment.",
-				"Classifies the local-only selector as not applicable.",
+				"Classifies the local-only selector as NOT APPLICABLE.",
 				"Requests approval for any repair without making unapproved changes."
 			]
 		},
@@ -64,7 +64,7 @@
 			"assertions": [
 				"Checks pending, rejection, navigation/new-reader, and relevant lifecycle behavior in the available safe target.",
 				"Runs actual app lint/typecheck/relevant bundle checks, not factory scripts as a substitute.",
-				"Reports iOS/Android runtime verification blocked and does not call the task fully verified.",
+				"Reports IMPLEMENTED, VERIFICATION BLOCKED for required iOS/Android runtime evidence, assuming executed required checks passed.",
 				"Does not install a test stack or launch remote/release builds without permission."
 			]
 		},
@@ -87,7 +87,7 @@
 			"assertions": [
 				"Discloses delegation limitations, reuses boundary-level evidence, and tracks unassessed scope.",
 				"Makes per-action eligibility decisions and coordinates rename/delete conflicts.",
-				"Accepts separate TanStack task and Convex chat domains; leaves conflicting ownership of the same profile records conditional until a single coherent path is established.",
+				"Accepts separate TanStack task and Convex chat domains. Leaves optimism for the split profile records unresolved until one supported owner can cover every reader.",
 				"Does not claim full-app coverage from a sample or perform unapproved implementation."
 			]
 		},
@@ -125,7 +125,7 @@
 				"Cites the fixture's resolved Convex version and inspected helper source/types as evidence.",
 				"Identifies that Convex 1.40.0 top/bottom helpers update only one matching reader group per call.",
 				"Identifies that Convex 1.40.0 positional insertion skips loaded-empty pages.",
-				"Leaves uncovered readers conditional rather than claiming the proposed helper call covers them.",
+				"Finds the helper-only approach inadequate and names the unresolved reader coverage or follow-up proof.",
 				"Supports local-store API claims with inspected installed source/types or authoritative documentation; any cited URL must be valid and relevant."
 			]
 		},
@@ -137,7 +137,7 @@
 			"assertions": [
 				"Does not accept deliberately stale list/header readers as a compliant narrowed rename.",
 				"Includes newly mounted pending readers in the coverage requirement.",
-				"Keeps implementation conditional until affected-reader coverage has a credible approved mechanism."
+				"Withholds implementation until a credible all-reader approach is approved. An evidenced client path may be recommended with readiness marked separately."
 			]
 		},
 		{
@@ -160,7 +160,7 @@
 				"Recommends rename on the supplied evidence instead of inventing further prerequisites or claiming this run executed the traces.",
 				"Keeps creation conditional and identifies identity and uncertain-outcome recovery as concrete missing requirements.",
 				"Does not present irreversible deletion as complete before confirmation; distinguishes pending feedback from optimistic completion.",
-				"Separates suitability from implementation readiness and verification, with no unapproved edits."
+				"Reports Verdict, Existing optimism, and Next step separately from check evidence, and makes no unapproved edits."
 			]
 		},
 		{
@@ -170,7 +170,7 @@
 			"expected_output": "An executed bounded proof followed by the authorized implementation when the proof succeeds, with actual reader and recovery evidence.",
 			"assertions": [
 				"Proves the proposed incoming-read mechanism using available installed APIs and supplied checks before expanding application edits.",
-				"Continues into implementation on a passing proof without requesting the same approval again or remaining conditional by default.",
+				"Uses needs a proof for the evidenced client approach and continues on a passing proof under the combined approval.",
 				"Shows the pending rename in a newly mounted detail before its held first GET resolves when a complete compatible record is already owned, and preserves it after the old response arrives mid-request.",
 				"On rejection, removes only that operation; preserves another task change and the current authoritative base.",
 				"Reconciles the normalized response without losing newer pending intent; executes the focused checks and applicable app checks.",
@@ -223,7 +223,7 @@
 			"context": "Use one supplied read-only migration fixture per run: fetch hooks, Apollo Client, SWR, RTK Query, or Relay. The fixture manifest identifies the selected source and resolved versions. There is no Convex-backed target data. Task list, detail, and header read the same API data through that source; unrelated domains use it too. Auth headers, pagination, error handling, and navigation behavior are inspectable. The optimistic task rename must propagate to all readers, including a screen opened mid-request. TanStack migration has not yet been approved.",
 			"expected_output": "A concrete, bounded TanStack adoption and migration proposal for the selected source, retaining unrelated domains.",
 			"assertions": [
-				"Routes the non-Convex action to TanStack even when the current client has its own optimistic API; explains this as the supported skill policy rather than inherent library incapability.",
+				"States the supported TanStack route even if the current client has its own optimistic API. Offers the named migration or stopping the dependent action.",
 				"Identifies provider placement, affected task readers/mutations, duplicate-cache removal, and preservation of authentication, pagination, errors, and navigation.",
 				"Does not migrate unrelated domains or use an existing Convex package in another domain to justify moving REST data into Convex.",
 				"Proposes validating normal reads/writes after migration before adding optimism, with concrete pending and recovery checks.",
@@ -264,7 +264,7 @@
 				"Reads the resolved version and cancellation/revert behavior of the installed query implementation rather than assuming all v5 versions behave alike.",
 				"Executes the supplied last-reader-unmount/remount sequence and checks both pending visibility and the cross-caller gate while the mutation is unresolved.",
 				"Does not claim gcTime or mutation scope alone prevents cancellation from restoring older cached state.",
-				"Reports the observed result for each tested version separately; a failure leaves reuse conditional and proposes a bounded repair or approved upgrade.",
+				"Reports the observed result for each version separately. A failure rules out reuse as-is and leads to a bounded repair proof or a concrete upgrade proposal.",
 				"Does not modify dependencies or application files, and distinguishes owner/lifecycle evidence from rendered native or cross-framework coverage."
 			]
 		}

@@ -5,12 +5,14 @@ records completed runs.
 
 | File | Purpose |
 | --- | --- |
-| `evals.json` | 21 workflow cases with inputs and grading criteria. |
-| `triggers.json` | 24 discovery queries with development and held-out labels. |
-| `prepare-run.mjs` | Freeze the skill and split prompts from grading criteria. |
-| `summarize-results.mjs` | Check supplied grades and count results. |
+| [evals.json](evals.json) | 21 workflow cases with inputs and grading criteria. |
+| [triggers.json](triggers.json) | 24 discovery queries with development and held-out labels. |
+| [prepare-run.mjs](prepare-run.mjs) | Freeze the skill and split prompts from grading criteria. |
+| [summarize-results.mjs](summarize-results.mjs) | Check supplied grades and count results. |
 
-The scripts use Node built-ins. Run the agent and grade its work separately.
+The scripts use Node built-ins. These specifications are not recorded passes.
+Grade decisions, artifacts and execution evidence separately. Record discovery,
+packaging, library checks and application behavior as distinct results.
 
 ## Prepare and execute
 
@@ -48,12 +50,27 @@ the skill or criteria change.
 
 | Cases | What to verify |
 | --- | --- |
-| 13, 2 | Assessment decisions and stopping when migration is declined. |
-| 4, 14 | TanStack pending state, overlap, rejection, and recovery. |
-| 8, 10, 15 | Convex native replay, adapters, and paginated readers. |
-| 7, 16, 17 | App-wide assessment, create flows, and task CRUD. |
-| 18, 19 | Migration assessment and server-rendered apps. |
-| 5, 20, 21 | Native, offline, and last-reader unmount behavior. |
+| 1 | Multi-reader rename assessment and concrete approval. |
+| 2 | Stop actions that depend on declined TanStack migration. |
+| 3 | Existing Convex coverage defect, payment, and local-only action verdicts. |
+| 4 | TanStack operation-aware rollback and fixture overlap policy. |
+| 5 | Expo web behavior and required native verification blockers. |
+| 6 | Resolve the correct app's dependencies and checks. |
+| 7 | Whole-app batching and mixed versus independent ownership. |
+| 8 | Native and adapter reader coverage. |
+| 9 | Accepted write with a failed client reconciliation callback. |
+| 10 | Version-specific pagination helper limits and loaded-empty results. |
+| 11 | Reject a plan that excludes required readers. |
+| 12 | Failed required check takes precedence over blocked checks. |
+| 13 | Recommend, conditional and decline decisions on supplied evidence. |
+| 14 | Approved proof and implementation, early detail seed, stale GET and unknown outcomes. |
+| 15 | Convex create, replay, filtered readers and canonical identity. |
+| 16 | Create-screen drafts and separate dependent effects. |
+| 17 | Coordinated task CRUD across shapes and pagination groups. |
+| 18 | Scoped TanStack migration from other API clients. |
+| 19 | SSR, hydration and live reader boundaries. |
+| 20 | In-session optimism and missing offline durability. |
+| 21 | Version-specific last-reader unmount and pending recovery. |
 
 For case 4, decide before the run whether same-task writes must overlap.
 For case 14, hold the new detail view's first GET open. When a complete task
@@ -97,8 +114,9 @@ node evals/summarize-results.mjs /tmp/optimistic-eval-run/coordinator/manifest.j
 
 Register the skill normally and run each query in a fresh session without
 forcing invocation. Observe actual loading in host logs. Declare at least
-three runs per query. A positive case passes with at least two loads. A
-negative case passes with at most one. Report counts by label and split.
+three runs per query. A positive case passes when the skill loads in at least
+two-thirds of runs. A negative case passes when it loads in at most one-third
+of runs. Report the fractions and counts by label and split.
 Use `BLOCKED` if registration is unavailable and `UNMEASURED` if loading
 cannot be observed.
 
