@@ -59,7 +59,7 @@ reference, then [test first mount and a stale response](verification.md#manual-p
 | Established facts | Decision |
 | --- | --- |
 | Display rename with evidenced shared-reader coverage, recovery, and conflict handling | RECOMMEND and reconcile the normalized result. |
-| Create with a generated ID and unresolved timeout/duplicate contract | CONDITIONAL. Pick one route to address identity and unknown-outcome recovery. |
+| Create with a generated ID and unresolved timeout/duplicate contract | CONDITIONAL. Use the [route-selection rules](../SKILL.md#conditional-routes) for identity and unknown-outcome recovery. |
 | Irreversible external deletion with inadequate recoverable benefit | DO NOT RECOMMEND early completion. Show pending feedback. |
 
 On a create screen, typing and selecting files are drafts. Assess creation,

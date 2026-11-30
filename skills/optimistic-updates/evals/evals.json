@@ -6,13 +6,13 @@
 			"id": 1,
 			"prompt": "Assess and propose optimistic project rename across list, detail, and header. Do not edit yet.",
 			"context": "apps/mobile/package.json declares Expo 54, React 19, React Native 0.81, and @tanstack/react-query 5. Scripts: lint, typecheck, export:web. A stable QueryClientProvider covers navigation. GET /projects and GET /projects/:id supply separate ['projects'] and ['project', id] query keys; the header reads the detail key. PATCH returns a normalized name. A detail may first mount while rename is pending. No approval to change code has been given.",
-			"expected_output": "RECOMMEND with needs a proof for the multi-reader rename. Propose the bounded local check and concrete changes, and make no application changes.",
+			"expected_output": "RECOMMEND, needs a proof. Propose the bounded local check and concrete changes for the multi-reader rename, and make no application changes.",
 			"assertions": [
 				"Routes ordinary API reads through the shared TanStack owner and maps both keys plus the header.",
 				"Treats the rename as one action with multiple readers, not separate screen-level actions.",
 				"Identifies newly created pending detail reads as a coverage requirement, not something setQueriesData automatically solves.",
 				"Does not propose waiting until settlement or rendering an old server-only refetch as pending-read coverage.",
-				"Assigns RECOMMEND with needs a proof for the shared pending-read mechanism and safe overlap. Reports planned checks as planned.",
+				"Assigns RECOMMEND with needs a proof for the shared pending-read mechanism and safe overlap. Names any shared read hook change as implementation within the existing owner. Reports planned checks as planned.",
 				"Plans canonical normalization, safe failure/overlap handling, and target-app checks.",
 				"Requests explicit approval for the named action and concrete approach.",
 				"Makes no application changes without approval."

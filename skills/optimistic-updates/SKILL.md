@@ -84,9 +84,20 @@ them. Give each action three fields.
 | Verdict | When to use | Next step |
 | --- | --- | --- |
 | **RECOMMEND** | A useful, predictable claim has credible recovery and an evidenced path to cover every affected reader, with any remaining client mechanism or installed library behavior decidable by a bounded local check. | **ready**, **needs setup or migration** (name each dependency), or **needs a proof** (name the local check). |
-| **CONDITIONAL** | An absent or unknown server or contract guarantee controls suitability and could be obtained or added. | Choose exactly one route: **bounded proof** of the guarantee, **server or contract change** (separate approval), or **fallback** (a narrower display-only claim or pending feedback only). Name the guarantee and route. |
+| **CONDITIONAL** | An absent or unknown server or contract guarantee controls suitability. | Name the guarantee and [choose one route](#conditional-routes). |
 | **DO NOT RECOMMEND** | The claim remains unsafe or costs more than it helps even with feasible changes, or the benefit is unclear. | Explain why and offer pending feedback. |
 | **NOT APPLICABLE** | The action has no server write, including local drafts, placeholders, and unimplemented write paths. | Name the local behavior or missing write. |
+
+### Conditional Routes
+
+- **Bounded proof** when the guarantee may already exist. Verify the actual
+  server behavior or contract.
+- **Server or contract change** when the guarantee is known to be absent and
+  can be added. Obtain separate approval for the change.
+- **Fallback** when the required change is declined or infeasible. Use a
+  narrower display-only claim or pending feedback only.
+
+### Existing Optimism and Next Step
 
 **Existing optimism** describes the current layer independently of the verdict.
 
@@ -100,7 +111,10 @@ optimistic layer for the same write.
 
 **Next step** describes readiness. Use **RECOMMEND** with **needs a proof** when
 a bounded local check can resolve a client mechanism gap or verify the installed
-library's runtime behavior. List steps in order when they depend on each other,
+library's runtime behavior. Setup covers package or provider changes and
+migrating readers to another owner. Adding or refactoring a shared read hook
+within the existing owner belongs to implementation. Name it in the plan.
+List steps in order when they depend on each other,
 for example **needs setup, then a proof**. Name each dependency even when the
 next immediate step is a proof. A simulated guarantee does not establish what
 the server provides. Check results establish verification.
