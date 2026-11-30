@@ -42,11 +42,11 @@ references, table, approval question, and closing status.
    and installed APIs. Check version-specific docs when needed or requested. Attribute
    supplied evidence. Mark source-only or screenshot assessments provisional and avoid
    inferring unobserved behavior.
-2. **Propose.** Use the format below once the verdicts, layout owners, and unknowns
-   are supported. Ask for missing information if it prevents a concrete proposal.
-   For app or module assessments, reconcile the table with the route inventory.
+2. **Propose.** Use the format below when evidence supports verdicts, layout owners,
+   and unknowns. Ask for information needed for a concrete proposal. For apps and
+   modules, reconcile the table with the route inventory.
    Give every in-scope route and user action a row, including NOT APPLICABLE cases.
-   If nothing needs changing, explain why.
+   Explain if changes are unnecessary.
 3. **Get approval.** When proposing edits, put the proposal and approval question
    in your first reply without editing. Imperative or urgent requests (“add,” “fix,”
    “just do it quickly”) do not grant approval. Wait for explicit approval of
@@ -57,25 +57,28 @@ references, table, approval question, and closing status.
    focused behavior checks after each change and required repository checks. Fix
    failures before expanding. Later edits invalidate affected checks. Rerun them.
 5. **Review.** After checks, compare the full diff, including new files, with the
-   approved plan and Core Rules. Check both states share a frame at each changed
-   level, status mounts empty and changes only text, hidden placeholders are
-   unfocusable, approved media reserves space and handles failure, and timers and
-   animations end. Tie placeholders, busy state, and loading status to active reads.
-   Clear them when reads pause, are disabled, or settle empty or failed.
-   Prefer a read-only reviewer on another model, ideally another family. Otherwise
-   use a fresh read-only session or subagent. Give either only the diff, plan,
-   Core Rules, and this checklist. If unavailable, reread the diff from disk against this
-   checklist yourself. Fix findings, reread changed hunks, and rerun invalidated checks.
-6. **Report.** Name findings and review type. Claim a second or independent review
-   only when a separate reviewer ran and returned findings or clearance. Otherwise
-   report self-review and advise independent review. Summarize changes, remaining
-   scope, deviations with reasons, and check evidence, platforms, and outcomes.
-   Name missing runtime evidence. Describe unobserved visual or UX effects as
-   intended. Claim gains only with matched evidence.
+   approved plan and Core Rules. Verify both states share frames at each changed
+   level, an initially empty status with text-only updates, unfocusable hidden placeholders,
+   reserved media and failure handling where approved, and timer and animation cleanup.
+   Busy state and loading status follow active reads. Show placeholders only
+   during active reads without usable content. Clear all three when reads pause,
+   are disabled, or settle empty or failed.
+   Prefer a read-only reviewer on another model, ideally another family, then a
+   fresh read-only session or subagent. Give either only the diff, plan, Core Rules,
+   and checklist. Otherwise reread the diff from disk against the checklist yourself.
+   Fix findings, reread changed hunks, and rerun invalidated checks.
+6. **Report.** Claim a second or independent review only with the separate
+   reviewer's launch method and returned findings or clearance. Self-review after
+   a failed launch or empty wait. Label your reread self-review and advise
+   independent review. Summarize findings, changes, remaining scope, deviations
+   with reasons, and check evidence, platforms, and outcomes. Name missing runtime
+   evidence. Describe unobserved visual or UX effects as intended. Claim gains
+   only with matched evidence.
 7. **Ask to commit.** If there are reviewed changes, ask after reporting whether
    to commit them on the current branch. Implementation approval covers edits only.
-   After an explicit yes, commit only the files you changed. Honor a decline.
-   Stay on the current branch and never push.
+   After an explicit yes to committing, include only files you changed. Ask before
+   including files with pre-existing uncommitted changes. Honor declines, stay on
+   the current branch, and never push.
 
 ## References
 
@@ -122,8 +125,9 @@ Loaded data does not mean loaded images.
 - **Unknowns:** <missing evidence, how to resolve it, and whether any speed or UX benefit was measured>
 ```
 
-If actionable work needs approval, ask which proposed changes to approve. Close
-an in-scope report with one status label.
+Ask which actionable changes to approve when needed. In assess-only reports with
+actionable rows, state that implementation requires approval. Close an in-scope
+report with one status label.
 
 ```text
 ASSESSED, NO CHANGES: No application edits.
