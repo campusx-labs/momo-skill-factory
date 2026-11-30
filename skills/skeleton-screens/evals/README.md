@@ -4,6 +4,17 @@ This is an evaluation specification and local accounting toolkit, not a record o
 passing evaluations. It calls no model/API and adds no application dependencies.
 Do not load this directory during ordinary skeleton implementation.
 
+## Maintaining This Skill
+
+Validate frontmatter and UI metadata, resolve local reference links, and check CLI
+discovery and isolated skill-only installation. Confirm the installed bundle
+includes its references and runs independently of factory and demo files. App
+builds are unnecessary for instruction-only changes. Packaging checks alone leave
+automatic selection, agent decisions, and application behavior unverified.
+
+For behavior and cost evaluation, follow the procedure below. Use fresh disposable
+workspaces and keep expected answers out of executor inputs.
+
 ## What to Evaluate
 
 | Dimension | Measure |

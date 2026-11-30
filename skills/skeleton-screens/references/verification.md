@@ -66,16 +66,3 @@ budgets, and per-run cost; do not infer those results from behavior checks.
 For broad work, carry the inventory forward: inspected regions, intentional
 non-skeleton decisions, repairs, implemented changes, unresolved conditions, and
 unassessed scope. Do not silently reduce an app request to one demonstration.
-
-## Skill Authoring Checks
-
-Validate frontmatter and UI metadata, resolve all local reference links, and run
-the repository's required CLI discovery and isolated skill-only installation.
-Check that the installed bundle contains its references without depending on
-factory/demo files. App builds are not needed for instruction-only changes.
-
-For skill behavior and cost evaluation, follow [the eval protocol](../evals/README.md).
-Use fresh disposable inputs/workspaces and observable outcomes; keep expected
-answers out of executor inputs. Respect the target repository's testing rules.
-Structural validation and package discovery do not demonstrate automatic skill
-selection or agent execution quality.

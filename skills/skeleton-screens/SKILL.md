@@ -32,7 +32,7 @@ its arrival. A valid assessment may recommend no skeleton change.
   skill invocation alone does not authorize edits. Honor explicit user instructions
   about proceeding or stopping at the proposal. If approval is declined, make no
   application changes.
-- Keep the bundle independent of this factory, its demo app, and other skills.
+- Rely only on this skill's files and the target application.
   Use platform references selectively and installed APIs as implementation truth.
 
 ## 1. Inspect the Requested Scope
@@ -203,7 +203,7 @@ Verify relevant fast/slow, cached, refresh, pagination, media, and failure paths
 plus layout, accessibility, motion, and configured platform behavior. Do not add
 production latency switches or a new test stack merely to demonstrate the skill.
 
-For effectiveness/performance requests, read
+For effectiveness, performance, or cost requests, read
 [measurement](references/measurement.md). Separate functioning placeholders,
 rendering overhead, and user-perceived benefit. Capture a comparable baseline
 before edits where possible; a successful build or attractive animation proves
@@ -232,10 +232,9 @@ added display delay) with the reason.
 
 When cost is requested, report available per-run usage and tool counts with their
 source; missing tokens or billing data remain unknown, not zero. Respect supplied
-budgets without skipping required verification and declaring success. For skill
-benchmarking, use [the evaluation protocol](evals/README.md); keep its cases and
-grading material out of ordinary implementation context.
+budgets without skipping required verification and declaring success.
 
-When maintaining this skill, validate frontmatter, reference links, discovery,
-and isolated skill-only installation. These are packaging checks, not evidence
-of automatic selection, agent decisions, or application behavior.
+## Maintaining This Skill
+
+Read the [evaluation procedure](evals/README.md) before changing this skill or
+its evaluations. Do not load `evals/` during ordinary assessment or implementation.
