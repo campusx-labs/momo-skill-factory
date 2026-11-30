@@ -1,7 +1,7 @@
 ---
 name: optimistic-updates
 license: Momo Skill Factory Restricted Use License 1.0 (see skills/LICENSE in the source catalog)
-description: "Assess first and get explicit approval before edits. Assess, implement, repair, and verify optimistic server updates in React web and React Native apps, including Expo. Use for an action, screen, module, whole app, or rollback, reconciliation, and overlapping writes. Supports existing Convex data and TanStack Query for other API data, with approved migration. Excludes local drafts and general fetching setup."
+description: "For optimistic server updates, assess first and get explicit approval before edits. Assess, implement, repair, and verify these updates in React web and React Native apps, including Expo. Use for an action, screen, module, whole app, or rollback, reconciliation, and overlapping writes. Supports existing Convex data and TanStack Query for other API data, with approved migration. Excludes local drafts, general fetching setup, and standalone dependency upgrades."
 ---
 
 # Optimistic Updates
@@ -16,7 +16,7 @@ Reuse existing explicit approval when it covers the same assessed plan.
 
 First give the assessment and a concrete proposal. End with one approval
 question for the proposed next step. An assessment-only request stops there.
-Keep the assessment read only even when you expect a safe change.
+For payment or purchase, propose pending feedback only. Show completion only after server confirmation, even with approval.
 
 ## 1. Assess the requested level
 
@@ -44,7 +44,6 @@ For each action choose **exactly one** verdict:
 
 A provisional result must never claim acceptance, unlock permissions,
 irreversible work, delivery, or real-ID navigation.
-Claim a completed payment or purchase only after server confirmation.
 
 ## 2. Present the plan and wait
 
