@@ -78,7 +78,8 @@
   selection. Shared Text, Input, and TextArea primitives own font-family and emphasis
   behavior; font-loading fallbacks preserve semantic metrics.
 - Preserve the 304px compact drawer, the 64px desktop rail, 240px expansion, and
-  300ms collapse delay. Use shared UI primitives,
+  300ms collapse delay. Compact demo headers open the drawer with the shared
+  `DrawerMenuButton`, which returns focus on web. Use shared UI primitives,
   semantic tokens, accessible controls, and existing blur/fallback behavior.
 - Use one shared TanStack Query client for this REST-backed demo. Preserve
   provisional state, rejection rollback, original-operation retries, revision-conflict

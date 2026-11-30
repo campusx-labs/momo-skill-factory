@@ -1,10 +1,10 @@
 import type { VideoCategory } from "@momo/contracts/skeleton-screens";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { DrawerMenuButton } from "@/components/common/drawer-menu-button";
 import {
 	Compass,
 	Home,
 	ListVideo,
-	Menu,
 	Play,
 	RefreshCw,
 	Search,
@@ -15,6 +15,7 @@ import { Input } from "@/components/ui/input";
 import { Button, ScrollView, View } from "@/components/ui/tailwind-controls";
 import { Text } from "@/components/ui/text";
 import { ToolDrawerTrigger } from "@/components/ui/tool-drawer";
+import type { ToolDrawerTriggerHandle } from "@/components/ui/tool-drawer.types";
 import { categories } from "@/constants/skeleton-screens/demo";
 import { useDesktopLayout } from "@/hooks/use-desktop-layout";
 
@@ -39,7 +40,6 @@ export function VideoHeader({
 	onCloseSearch,
 	onRefresh,
 	onOpenSettings,
-	onOpenDrawer,
 }: {
 	searchOpen: boolean;
 	draft: string;
@@ -50,7 +50,6 @@ export function VideoHeader({
 	onCloseSearch: () => void;
 	onRefresh: () => void;
 	onOpenSettings: () => void;
-	onOpenDrawer: () => void;
 }) {
 	const desktop = useDesktopLayout();
 	const insets = useSafeAreaInsets();
@@ -63,15 +62,7 @@ export function VideoHeader({
 				paddingRight: Math.max(insets.right, desktop ? 24 : 12),
 			}}
 		>
-			{!desktop && (
-				<Button
-					aria-label="Open skill drawer"
-					onPress={onOpenDrawer}
-					className={iconButton}
-				>
-					<Menu size={23} />
-				</Button>
-			)}
+			<DrawerMenuButton />
 			{searchOpen ? (
 				<>
 					<Input
@@ -192,10 +183,12 @@ export function CategoryRail({
 export function VideoNavigation({
 	tab,
 	settingsOpen,
+	settingsTriggerRef,
 	onNavigate,
 }: {
 	tab: VideoTab | undefined;
 	settingsOpen: boolean;
+	settingsTriggerRef: (target: ToolDrawerTriggerHandle | null) => void;
 	onNavigate: (tab: VideoTab) => void;
 }) {
 	const insets = useSafeAreaInsets();
@@ -235,6 +228,7 @@ export function VideoNavigation({
 					</Button>
 				))}
 				<ToolDrawerTrigger
+					ref={settingsTriggerRef}
 					isOpen={settingsOpen}
 					aria-label="Open loading settings"
 					className="h-[62px] min-w-0 flex-1 flex-col gap-1 p-0"
