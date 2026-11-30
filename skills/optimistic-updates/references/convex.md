@@ -43,6 +43,8 @@ counts and pagination. Verify replay on a reader's first result and apply the
 [coverage evidence rules](assessment.md#coverage-evidence) while it loads.
 For a pending detail with compatible complete data in another reactive read,
 use that owner's established shared read path to provide it during loading.
+If that fallback is missing, name a shared detail read path in the plan and
+obtain approval before implementing it.
 Check static snapshots and server-rendered props separately from subscriptions.
 
 The examples import the consuming app's generated `api` and ID types. Adapt to
@@ -55,7 +57,8 @@ and list membership and order are independent of the name. A shared detail
 read path already falls back to the compatible reactive list while detail loads.
 
 **Adapt:** map the actual functions, including summaries or filtered/sorted
-variants affected by the text. Preserve the existing action's error flow.
+variants affected by the text. Apply the [shared read path rule](#read-coverage)
+if detail lacks a compatible fallback. Preserve the existing action's error flow.
 
 ```ts
 import { useMutation } from "convex/react";
@@ -86,8 +89,9 @@ membership and order. A shared detail read path already falls back to the
 compatible reactive list while detail loads.
 
 **Adapt:** pass the intended next value at the event boundary. Add any affected
-count, filtered or paginated readers using their own membership rules. Verify
-overlap against the real ordering contract.
+count, filtered or paginated readers using their own membership rules. Apply
+the [shared read path rule](#read-coverage) if detail lacks a compatible
+fallback. Verify overlap against the real ordering contract.
 
 ```ts
 import { useMutation } from "convex/react";
@@ -232,8 +236,11 @@ shared `ConvexReactClient`, the installed beta adapter's `ConvexQueryClient`
 connection to the actual `QueryClient`, provider coverage, and the native
 mutation hook (often aliased as `useConvexMutation`). An independent REST
 query is a separate read path. Do not assume a TanStack cache patch survives
-incoming Convex adapter subscriptions. Prove pending, success and rejection in
-each native and adapter reader, including navigation while pending.
+incoming Convex adapter subscriptions. Do not assume ordinary TanStack
+invalidation or refetch semantics apply to reactive adapter reads. Verify how
+the installed adapter revalidates and reconcile through Convex subscription
+results. Prove pending, success and rejection in each native and adapter reader,
+including navigation while pending.
 
 ## Sources and Version Lookup
 
