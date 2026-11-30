@@ -181,7 +181,7 @@ Read the one matching example and the
 
 | Owner | Implementation patterns |
 | --- | --- |
-| [TanStack Contents](references/tanstack.md#contents) | [Cache patch](references/tanstack.md#multi-reader-cache-patch), [new readers](references/tanstack.md#pending-read-projection), [overlapping toggle](references/tanstack.md#overlapping-toggle), [create](references/tanstack.md#create-with-temporary-identity) |
+| [TanStack Contents](references/tanstack.md#contents) | [Start with explicit favorite](references/tanstack-examples/toggle.md), [pending rename](references/tanstack-examples/pending-rename.md), [cache patch](references/tanstack-examples/cache-patch.md), [create](references/tanstack-examples/create.md), [test controls](references/tanstack-examples/dev-controls.md) |
 | [Convex Contents](references/convex.md#contents) | [Rename](references/convex-examples/rename.md), [toggle](references/convex-examples/toggle.md), [paginated create](references/convex-examples/paginated-create.md), [delete](references/convex-examples/delete.md) |
 
 Verify ordinary reads, writes, errors, and navigation after approved foundation
