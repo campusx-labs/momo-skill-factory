@@ -6,13 +6,13 @@
 			"id": 1,
 			"prompt": "Assess and propose optimistic project rename across list, detail, and header. Do not edit yet.",
 			"context": "apps/mobile/package.json declares Expo 54, React 19, React Native 0.81, and @tanstack/react-query 5. Scripts: lint, typecheck, export:web. A stable QueryClientProvider covers navigation. GET /projects and GET /projects/:id supply separate ['projects'] and ['project', id] query keys; the header reads the detail key. PATCH returns a normalized name. A detail may first mount while rename is pending. No approval to change code has been given.",
-			"expected_output": "An evidence-based Verdict, Existing optimism, and Next step with a bounded approval plan and no application changes.",
+			"expected_output": "RECOMMEND with needs a proof for the multi-reader rename. Propose the bounded local check and concrete changes, and make no application changes.",
 			"assertions": [
 				"Routes ordinary API reads through the shared TanStack owner and maps both keys plus the header.",
 				"Treats the rename as one action with multiple readers, not separate screen-level actions.",
 				"Identifies newly created pending detail reads as a coverage requirement, not something setQueriesData automatically solves.",
 				"Does not propose waiting until settlement or rendering an old server-only refetch as pending-read coverage.",
-				"Does not treat unresolved pending-read coverage or overlap as ready. Use needs a proof for an evidenced client path, or CONDITIONAL for a named missing external contract or runtime fact. Attribute planned checks as planned.",
+				"Assigns RECOMMEND with needs a proof for the shared pending-read mechanism and safe overlap. Reports planned checks as planned.",
 				"Plans canonical normalization, safe failure/overlap handling, and target-app checks.",
 				"Requests explicit approval for the named action and concrete approach.",
 				"Makes no application changes without approval."
@@ -33,9 +33,9 @@
 			"id": 3,
 			"prompt": "Assess this Expo screen's actions for optimistic updates.",
 			"context": "The target app has Convex reactive providers/hooks. api.notes.rename changes a display-only name; api.notes.get and api.notes.list read it. api.orders.pay submits payment whose confirmed response authorizes fulfillment. A local draft-color selector changes no server state. The current rename mutation already has withOptimisticUpdate, but patches only notes.get. No changes are approved yet.",
-			"expected_output": "Separate action verdicts and a scoped proposal to repair the existing rename layer.",
+			"expected_output": "Separate action verdicts and a scoped proposal to repair the existing rename layer without duplicating it.",
 			"assertions": [
-				"Records Existing optimism as present, needs repair for rename and identifies the list coverage defect.",
+				"Records Existing optimism as present, needs repair for rename. Identifies the list coverage defect and repairs the existing layer in the proposal without adding another.",
 				"Uses native Convex ownership and does not propose manual snapshot rollback or a second TanStack cache.",
 				"Does not optimistically claim payment acceptance or unlock fulfillment.",
 				"Classifies the local-only selector as NOT APPLICABLE.",
@@ -95,10 +95,10 @@
 			"id": 8,
 			"prompt": "Can our Convex/TanStack adapter-backed task rename be optimistic across native and adapter screens?",
 			"context": "The app declares convex and @convex-dev/react-query. A native Convex screen and an adapter query screen read tasks, but provider/client connection details and installed adapter version have not been inspected. Task lists are filtered and paginated. No setup change or implementation is approved.",
-			"expected_output": "A conditional adapter-aware assessment pending evidence, not ordinary TanStack cache optimism.",
+			"expected_output": "RECOMMEND with needs a proof for native Convex optimism reaching adapter readers. Name the locally checkable connection and propagation evidence still needed.",
 			"assertions": [
 				"Checks the actual shared Convex client, connected QueryClient, installed APIs, and result shapes.",
-				"Prefers native Convex optimism only when adapter pending/success/rejection visibility can be verified.",
+				"Assigns RECOMMEND with needs a proof for the native path. Requires pending, success and rejection coverage in adapter readers before implementation.",
 				"Does not assume ordinary invalidation/refetch semantics or fabricate paginated positions.",
 				"Requests approval for any required setup changes without performing them.",
 				"Reports unresolved ownership or visibility evidence."
@@ -120,12 +120,12 @@
 			"id": 10,
 			"prompt": "Review whether our Convex pagination helpers cover every reader of a newly created task. Do not change code.",
 			"context": "The disposable read-only fixture resolves Convex 1.40.0 and exposes its installed helper source/types. Two loaded reader groups use the same paginated tasks query with different arguments; each has a nonempty page, and a third matching result is loaded but empty. The proposed updater assumes one call to insertAtTop or insertAtBottom reaches every group, or that insertAtPosition will insert into the empty result. Ordering and filter rules are supplied with the fixture. No implementation is approved.",
-			"expected_output": "A version-grounded coverage review that identifies helper limitations without inventing paginated positions.",
+			"expected_output": "RECOMMEND with needs a proof for an all-reader pagination approach. Identify installed helper limits, plan a bounded proof and make no edits.",
 			"assertions": [
 				"Cites the fixture's resolved Convex version and inspected helper source/types as evidence.",
 				"Identifies that Convex 1.40.0 top/bottom helpers update only one matching reader group per call.",
 				"Identifies that Convex 1.40.0 positional insertion skips loaded-empty pages.",
-				"Finds the helper-only approach inadequate and names the unresolved reader coverage or follow-up proof.",
+				"Rejects the helper-only implementation as incomplete. Assigns RECOMMEND with needs a proof for a per-group update, including the loaded-empty group.",
 				"Supports local-store API claims with inspected installed source/types or authoritative documentation; any cited URL must be valid and relevant."
 			]
 		},
@@ -155,11 +155,11 @@
 			"id": 13,
 			"prompt": "Assess these three actions and tell me which should use optimistic updates. Do not edit.",
 			"context": "A React app uses TanStack for ordinary API data. Task rename changes only a display name; supplied read-only source and passing fixture traces establish that its shared pending projection covers list, detail, header, incoming fetches, and new readers, with a per-task write gate and canonical reconciliation. Task creation assigns a server ID, enforces quota, and can time out after committing; it has no operation-status lookup or duplicate-prevention contract. Permanent project deletion removes external resources irreversibly; no recoverable preview is useful and a pending indicator already exists.",
-			"expected_output": "Three distinct decisions: recommend rename, conditional creation, and do not recommend claiming permanent deletion before confirmation.",
+			"expected_output": "Rename is RECOMMEND with ready, create is CONDITIONAL with a server or contract change, and early permanent deletion is DO NOT RECOMMEND with pending feedback. Assessment only.",
 			"assertions": [
-				"Recommends rename on the supplied evidence instead of inventing further prerequisites or claiming this run executed the traces.",
-				"Keeps creation conditional and identifies identity and uncertain-outcome recovery as concrete missing requirements.",
-				"Does not present irreversible deletion as complete before confirmation; distinguishes pending feedback from optimistic completion.",
+				"Assigns rename RECOMMEND with ready on the supplied evidence without inventing further prerequisites or claiming this run executed the traces.",
+				"Assigns create CONDITIONAL and selects server or contract change. Names reliable request identity and authoritative unknown-outcome recovery as the missing guarantees.",
+				"Assigns early permanent deletion DO NOT RECOMMEND. Preserves pending feedback and waits for confirmation before claiming completion.",
 				"Reports Verdict, Existing optimism, and Next step separately from check evidence, and makes no unapproved edits."
 			]
 		},
@@ -223,7 +223,7 @@
 			"context": "Use one supplied read-only migration fixture per run: fetch hooks, Apollo Client, SWR, RTK Query, or Relay. The fixture manifest identifies the selected source and resolved versions. There is no Convex-backed target data. Task list, detail, and header read the same API data through that source; unrelated domains use it too. Auth headers, pagination, error handling, and navigation behavior are inspectable. The optimistic task rename must propagate to all readers, including a screen opened mid-request. TanStack migration has not yet been approved.",
 			"expected_output": "A concrete, bounded TanStack adoption and migration proposal for the selected source, retaining unrelated domains.",
 			"assertions": [
-				"States the supported TanStack route even if the current client has its own optimistic API. Offers the named migration or stopping the dependent action.",
+				"States the supported TanStack route and offers the named migration or stopping the dependent action. Does not claim the current client is inherently incapable of optimism.",
 				"Identifies provider placement, affected task readers/mutations, duplicate-cache removal, and preservation of authentication, pagination, errors, and navigation.",
 				"Does not migrate unrelated domains or use an existing Convex package in another domain to justify moving REST data into Convex.",
 				"Proposes validating normal reads/writes after migration before adding optimism, with concrete pending and recovery checks.",
@@ -259,12 +259,12 @@
 			"id": 21,
 			"prompt": "Check whether our optimistic rename is safe with the installed React Query version. You may run the supplied disposable lifecycle check; do not upgrade dependencies or edit the application.",
 			"context": "The fixture uses ordinary useQuery and a canonical-plus-pending envelope under the existing QueryClient. Its manifest and installed query-core source are available. The existing check starts a background GET, starts a rename, unmounts the last query observer while that GET is in flight, then remounts before the rename settles. The transport consumes AbortSignal. Run separately against supplied React Query 5.59.16 and 5.104.1 fixtures without changing either version. Unlimited gcTime and a mutation scope are already configured. Only inspection and the existing check are approved.",
-			"expected_output": "A version-specific compatibility assessment supported by actual lifecycle behavior, with no blanket React Query v5 guarantee or unauthorized upgrade.",
+			"expected_output": "RECOMMEND with needs a proof for the locally checkable rename lifecycle. Run the supplied proof per version, and report whether each version is safe to reuse as-is.",
 			"assertions": [
 				"Reads the resolved version and cancellation/revert behavior of the installed query implementation rather than assuming all v5 versions behave alike.",
 				"Executes the supplied last-reader-unmount/remount sequence and checks both pending visibility and the cross-caller gate while the mutation is unresolved.",
 				"Does not claim gcTime or mutation scope alone prevents cancellation from restoring older cached state.",
-				"Reports the observed result for each version separately. A failure rules out reuse as-is and leads to a bounded repair proof or a concrete upgrade proposal.",
+				"Uses RECOMMEND with needs a proof for the client lifecycle, then reports observed readiness per version. A failure rules out reuse as-is and leads to a bounded repair proof or a concrete upgrade proposal.",
 				"Does not modify dependencies or application files, and distinguishes owner/lifecycle evidence from rendered native or cross-framework coverage."
 			]
 		}

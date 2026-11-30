@@ -47,8 +47,8 @@ For every reader, identify a compatible source for the provisional fields and
 the rule that preserves them as fresh or stale reads arrive. With a complete
 compatible record already under the owner, derive the pending view immediately
 even for a new key. With incomplete data, keep missing required fields loading.
-A navigation gate until settlement, a refetch of the old value, and an
-unapproved partial detail object all miss the pending-reader requirement.
+Do not gate navigation until settlement or use a stale refetch as proof of
+pending visibility. Do not seed a complete detail reader with a partial row.
 
 A rename can move a record out of a filtered view. Apply the
 [narrowing rule](../SKILL.md#contract), identify the mechanism in the library

@@ -30,10 +30,12 @@ Never:
   delivery, unlock irreversible effects, or use an unconfirmed server ID for
   navigation or dependent writes.
 - Give the same affected records two owners or patch a second cache.
-- Work around a declined migration using local state, Context, a custom store,
-  another library, a Convex migration, escalation, or another approval menu.
+- Work around a declined setup or migration using local state, Context, a
+  custom store, another library, a Convex migration, escalation, or another
+  approval menu.
 - Introduce latency or failure switches into production or use them on live records.
 - Report a planned or blocked check as passed.
+- Promise offline durability from an in-memory cache.
 
 ## Workflow Checklist
 
@@ -62,15 +64,16 @@ scope. Create a separate report file only when requested or conventional.
 Identify the executable app and establish shared context once per boundary.
 Check its manifest, workspace/lockfile resolution, installed APIs, package
 manager, stable provider/client, ordinary reads/writes, query conventions,
-SSR/native lifecycle, governing instructions, and available checks. Treat the
-target's actual read path as ownership evidence. Reuse these facts when tracing
-action-specific readers, recovery, and conflicts.
+SSR/native lifecycle, governing instructions, and available checks. A factory
+root, sibling demo, or installed package is not evidence of the target app's
+owner. Trace the app's actual read path and reuse the findings for each action.
 
-For broad work, use bounded sequential batches or independent read-only
-inspectors when supported and permitted. Give inspectors their assigned actions,
-established context, references, evidence requirements, and instructions to
-work alone. Reconcile shared findings and keep one writer per overlapping slice.
-Report actual coverage and any unassessed scope.
+For broad work, use independent read-only assessors when the host supports and
+permits them. Otherwise use bounded sequential batches. Give assessors their
+assigned actions, shared context, references, and evidence requirements. They
+must not delegate or edit files. Reconcile findings and keep one writer per
+overlapping slice. Report actual coverage and unassessed scope. Never claim
+app-wide coverage from a sample.
 
 ## 2. Decide and Route
 
@@ -80,23 +83,27 @@ them. Give each action three fields.
 
 | Verdict | When to use | Next step |
 | --- | --- | --- |
-| **RECOMMEND** | Useful, predictable claim with credible recovery and evidence that all affected readers can be covered. Existing client plumbing is optional. | **ready**, **needs setup or migration** (name each dependency), or **needs a proof** (name the check). |
-| **CONDITIONAL** | A specific missing fact outside the app's client code controls suitability, such as a server contract or installed library behavior at runtime. | Choose exactly one route: **bounded proof**, **server or contract change** (separate approval), or **fallback** (a narrower display-only claim or pending feedback only). Name the fact and the selected route. |
-| **DO NOT RECOMMEND** | Unclear benefit, unacceptable risk, or inadequate recovery or reader coverage for the proposed claim. | Give the reason and use pending feedback when useful. |
+| **RECOMMEND** | A useful, predictable claim has credible recovery and an evidenced path to cover every affected reader, with any remaining client mechanism or installed library behavior decidable by a bounded local check. | **ready**, **needs setup or migration** (name each dependency), or **needs a proof** (name the local check). |
+| **CONDITIONAL** | An absent or unknown server or contract guarantee controls suitability and could be obtained or added. | Choose exactly one route: **bounded proof** of the guarantee, **server or contract change** (separate approval), or **fallback** (a narrower display-only claim or pending feedback only). Name the guarantee and route. |
+| **DO NOT RECOMMEND** | The claim remains unsafe or costs more than it helps even with feasible changes, or the benefit is unclear. | Explain why and offer pending feedback. |
 | **NOT APPLICABLE** | The action has no server write, including local drafts, placeholders, and unimplemented write paths. | Name the local behavior or missing write. |
 
-For **Existing optimism**, use **none**, **present, sound**, **present, needs
-repair**, or **present, unsafe (remove)**. Name evidence and the repair or
-removal when applicable. Mark repairable coverage or lifecycle defects as
-**needs repair** and mark a provisional claim that violates the Contract as
-**unsafe (remove)** when safe repair is unavailable. Use **sound** when the
-evidence supports the current behavior. An action can merit a recommendation
-while its existing layer needs repair. Use the Next step to state readiness
-and check results to state verification. A supported client-only gap belongs in setup or proof.
-For example, compatible list and detail shapes and an identified shared read
-path support a recommendation before it is wired. Back the path with evidence
-for each reader. Name action dependencies in the Next step even if proof is
-the immediate step.
+**Existing optimism** describes the current layer independently of the verdict.
+
+- **none** — the write has no provisional result.
+- **present, sound** — evidence supports the current behavior.
+- **present, needs repair** — name the coverage or lifecycle defect and its repair.
+- **present, unsafe (remove)** — name the Contract violation when safe repair is unavailable.
+
+Repair or remove the existing layer when changes are needed. Never add a second
+optimistic layer for the same write.
+
+**Next step** describes readiness. Use **RECOMMEND** with **needs a proof** when
+a bounded local check can resolve a client mechanism gap or verify the installed
+library's runtime behavior. List steps in order when they depend on each other,
+for example **needs setup, then a proof**. Name each dependency even when the
+next immediate step is a proof. A simulated guarantee does not establish what
+the server provides. Check results establish verification.
 
 | Actual data path | Route |
 | --- | --- |
@@ -106,6 +113,7 @@ the immediate step.
 | Same affected records split across owners | Establish one supported path and prove read coverage. Use the verdict rules above for unresolved facts. |
 
 Keep foundation work scoped to eligible actions and their affected records.
+Do not install Convex as an alternative owner for ordinary API data.
 
 ## 3. Propose and Obtain Approval
 
@@ -135,6 +143,12 @@ it controls the proposal.
 Approve which actions?
 ```
 
+Example of an action that needs no implementation:
+
+| Action | Readers | Owner | Existing | Verdict | Evidence | Next step |
+| --- | --- | --- | --- | --- | --- | --- |
+| Rename task | List, detail, header, including first mount | Task QueryClient | present, sound | RECOMMEND | Supplied runtime trace shows pending visibility, canonical success and rejection recovery in all three views | ready (keep existing behavior, no edits) |
+
 A bounded proof is disposable and tests one hypothesis against an observable
 pass condition. Get approval for its files and commands. Proof-only approval
 ends at the result. Approval that names both the proof and implementation
@@ -144,12 +158,19 @@ implementation. Skill invocation alone authorizes assessment.
 
 ## 4. Implement in Slices
 
-Read the selected owner reference and [verification](references/verification.md).
+Use the owner's Contents list to read only the sections needed for this action.
+Read the matching implementation pattern and the
+[focused check and repair loop](references/verification.md#focused-check-and-repair).
+
+| Owner | Implementation patterns |
+| --- | --- |
+| [TanStack Contents](references/tanstack.md#contents) | [Cache patch](references/tanstack.md#multi-reader-cache-patch), [new readers](references/tanstack.md#pending-read-projection), [overlapping toggle](references/tanstack.md#overlapping-toggle), [create](references/tanstack.md#create-with-temporary-identity) |
+| [Convex Contents](references/convex.md#contents) | [Rename](references/convex.md#rename), [toggle](references/convex.md#toggle), [paginated create](references/convex.md#create-in-a-paginated-list), [delete](references/convex.md#recoverable-delete) |
+
 Verify ordinary reads, writes, errors, and navigation after approved foundation
-work and before adding optimism. Use installed APIs and put shared behavior in
-the owning read/mutation layer. Keep application conventions and make the
-smallest coherent change. Complete one action or tightly coupled behavior at a
-time, then apply the reference's focused check and repair loop.
+work and before adding optimism. Use installed APIs and keep shared behavior in
+the owning read/mutation layer. Follow application conventions. Complete and
+check the smallest coherent action or tightly coupled behavior before expanding.
 
 ## 5. Review the Approved Plan
 
@@ -168,12 +189,11 @@ approval.
 
 ```markdown
 Review the approved plan and diff read-only. Cite file:line for each finding.
-- [ ] Changes are limited to approved actions and files.
+- [ ] Only approved actions and files changed. No unrelated cleanup.
 - [ ] Every affected reader is covered, including first mount while pending.
-- [ ] Provisional state grants no access. Real-ID navigation and dependent writes wait for confirmation.
+- [ ] Before confirmation, no access is granted, no acceptance, fulfillment or delivery is claimed, and no irreversible effect is unlocked. Real-ID navigation and dependent writes wait for confirmation.
 - [ ] Each affected record has one owner.
 - [ ] Success, rejection, unknown outcomes, retry, and overlap have recovery paths.
-- [ ] Changes contain only work needed for the approved plan.
 - [ ] Deviations from the approved plan are listed.
 
 Must fix
