@@ -7,6 +7,7 @@
 
 /* Shared dark palette. */
 @theme static {
+	/* Keep copied colors in sync with components/skeleton-screens/renderers/native/scene.tsx. */
 	--color-surface-primary: #000000;
 	--color-surface-grouped-primary: #1c1c1e;
 	--color-surface-sidebar: #1c1c1e;
