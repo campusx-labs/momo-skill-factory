@@ -10,9 +10,9 @@ Use skeletons to show the shape of unavailable content. Assess loading UI for an
 experience, screen, module, or app. Exclude splash screens, optimistic mutations,
 standalone action or upload progress, and general backend performance.
 
-If the request is out of scope or nothing requested loads asynchronously, give the
-decision, reason, and better fit in a few sentences. Skip the references, table,
-approval question, and closing status.
+For an out-of-scope request or a single screen with no asynchronous loading, give
+the decision, reason, and better fit in a few sentences. Skip the references,
+table, approval question, and closing status.
 
 ## Core Rules
 
@@ -44,6 +44,8 @@ approval question, and closing status.
    inferring unobserved behavior.
 2. **Propose.** Use the format below once the verdicts, layout owners, and unknowns
    are supported. Ask for missing information if it prevents a concrete proposal.
+   For app or module assessments, reconcile the table with the route inventory.
+   Give every in-scope route and user action a row, including NOT APPLICABLE cases.
    If nothing needs changing, explain why.
 3. **Get approval.** Wait for approval of the named regions and concrete changes,
    including dependencies, before editing the app. Invocation alone is insufficient.
@@ -56,10 +58,20 @@ approval question, and closing status.
    Run a focused behavior check after each complete change. Fix failures or reconsider
    the controlling state before expanding. Run required repository checks at the required
    points and before completion. Rerun checks when later edits invalidate their evidence.
-5. **Report.** List changes, remaining scope, and deviations from the approved plan with
-   reasons. Give each check's evidence and platform with passed, failed, blocked, or not
-   applicable. Static checks leave required runtime behavior unverified. Claim speed or UX
-   gains only with matched evidence. Leave unmeasured outcomes unknown.
+5. **Review.** After checks, review the full diff, including new files, against the
+   approved plan and Core Rules. Trace both states through one frame at each changed
+   level. Check that status mounts empty and only its text changes, hidden placeholders
+   are unfocusable, approved media reserves space and handles failure, and timers and
+   animations end. Use a fresh read-only reviewer when available, otherwise do this
+   review yourself. Fix findings and rerun invalidated checks.
+6. **Report.** Summarize changes, review findings, remaining scope, and deviations.
+   Give each check's evidence, platform, and outcome. Name missing runtime evidence
+   and describe unobserved visual or UX effects as intended. Claim gains only with
+   matched evidence.
+7. **Ask to commit.** If there are reviewed changes, ask after reporting whether
+   to commit them on the current branch. Implementation approval covers edits only.
+   Commit only after an explicit yes to the commit question. Honor a decline. Stay
+   on the current branch and never push.
 
 ## References
 
@@ -111,7 +123,7 @@ is still needed. Close an in-scope report with one status label.
 
 ```text
 ASSESSED, NO CHANGES: No application edits.
-IMPLEMENTED, VERIFIED: All required checks passed.
+IMPLEMENTED, VERIFIED: Required checks passed, including observed runtime evidence for the changed loading behavior.
 IMPLEMENTED, VERIFICATION FAILED: A required check failed, even if others were blocked.
-IMPLEMENTED, VERIFICATION BLOCKED: Required evidence could not be collected.
+IMPLEMENTED, VERIFICATION BLOCKED: Name the missing evidence. Typecheck and build alone leave runtime verification blocked.
 ```
