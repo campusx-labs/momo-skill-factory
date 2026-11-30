@@ -143,8 +143,14 @@ web and native need not share identical rendering code. Verify them separately.
 
 ## 3. Propose the Concrete Change and Obtain Approval
 
-Use the verdict labels from §2 exactly, one row per region and lifecycle. Present
-one proposal for the requested scope:
+If the request is outside this skill's scope, or nothing requested loads
+asynchronously, answer in a few sentences: the decision, the reason, and any
+better-fitting feedback. Skip the table, the approval question, and the status line.
+
+Otherwise use the verdict labels from §2 exactly, one row per region and lifecycle.
+When a region shows images or other media, give the media its own row: the frame
+reserved while it loads and what replaces it if it fails. Data readiness does not
+settle image readiness. Present one proposal for the requested scope:
 
 ```markdown
 ## Skeleton assessment: <experience/screen/module/app>
@@ -198,7 +204,10 @@ Share layout constraints between loading and loaded states. Preserve image
 ratios, typography space, responsive rules, scroll position, and focus. Use
 explicit state rather than truthiness; zero, empty strings, and empty collections
 can be valid loaded data. Boundaries should reveal useful groups, not individual
-decorative details. End placeholders on empty, error, or offline outcomes.
+decorative details. Wrap the placeholders that reveal together in one group that
+owns their hidden state and their single animation; do not animate each section
+or shape separately. Mount the region's status element before loading starts and
+change only its text. End placeholders on empty, error, or offline outcomes.
 
 Verify relevant fast/slow, cached, refresh, pagination, media, and failure paths,
 plus layout, accessibility, motion, and configured platform behavior. Do not add
@@ -220,7 +229,8 @@ verified; missing runtime access leaves runtime claims blocked even if static
 checks pass. Do not equate a web build with native behavior or a scaffold with a
 working loading experience.
 
-After the region table and any approval question, end with one overall status:
+Apart from the short answers in §3, end with one overall status after the region
+table and any approval question:
 
 - **ASSESSED, NO CHANGES**: no application changes made: proposal awaiting approval, approval declined, or no change suitable.
 - **IMPLEMENTED, VERIFIED**: every required check passed.
