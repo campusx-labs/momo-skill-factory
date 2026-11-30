@@ -142,11 +142,3 @@ For implemented work, any required executed failure means **IMPLEMENTED,
 VERIFICATION FAILED**; list blocked checks separately. Otherwise missing required
 evidence means **IMPLEMENTED, VERIFICATION BLOCKED**. Neither is fully verified.
 For ineligible or declined work, report the assessment/refusal and no implementation.
-
-## Maintaining This Skill
-
-Read the [evaluation procedure](./evals/README.md) before changing evaluations.
-The [workflow cases](./evals/evals.json) and [trigger cases](./evals/triggers.json)
-are specifications, not recorded passes. Give executors only raw inputs and
-fixtures, not grading answers. Grade decisions, artifacts, and execution evidence;
-keep discovery, packaging, library checks, and application behavior separate.

@@ -225,7 +225,6 @@ Each skill lives in its own folder:
 | `skills/<skill-name>/SKILL.md` | The instructions the agent follows. |
 | `skills/<skill-name>/references/` | Detailed guides the skill reads when it needs them. |
 | `skills/<skill-name>/agents/openai.yaml` | Display details for agents that support them. |
-| `skills/<skill-name>/evals/` | Test cases for checking the skill's behavior. |
 
 - Keep every skill self-contained. It must work when installed on its own,
   without the demo apps or this repository's dependencies.
@@ -236,8 +235,8 @@ Each skill lives in its own folder:
 - Check that the skill still installs on its own, using the steps in the
   [skills guide](skills/README.md#packaging-and-behavior-validation).
 - If you change how the skill behaves, run its evaluations in a fresh agent
-  session. See the [optimistic-updates evaluation guide](skills/optimistic-updates/evals/README.md)
-  for an example. A successful install doesn't show that the skill behaves correctly.
+  session with test fixtures outside the installable folder. Record behavior
+  and packaging checks separately.
 
 **Adding a new skill:** use the same folder layout, add a row to the skill table
 in the [README](README.md#install-a-skill), and describe the skill in

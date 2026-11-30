@@ -15,6 +15,7 @@ has its own section. New changes go in **Unreleased** until the next release.
 
 | Type | Affects | Change |
 | --- | --- | --- |
+| Removed | `optimistic-updates` | Remove maintainer evaluation files from skill installs. |
 | Added | `optimistic-updates` | Add the `optimistic-updates` skill for React and React Native. Install it independently of the demo. |
 | Added | `optimistic-updates` | The skill uses existing Convex data and requires TanStack Query for other API data. Migration from another client requires approval before implementation. |
 | Added | License | The [Restricted Use License](LICENSE) permits skill use and private adaptation for app development. You may share credited screenshots or recordings to explain the demo. Redistributing the skill or demo files requires written permission. |

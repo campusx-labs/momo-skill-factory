@@ -45,5 +45,4 @@ Happy DOM 21.0.4. Focused tests, lint, typecheck, and builds passed. Each case r
 once. Automatic skill selection, other agent hosts, Convex, real browser and
 device behavior, and recovery when server status stays unknown remain untested.
 
-See the [evaluation guide](optimistic-updates/evals/README.md) and
-[catalog changelog](../CHANGELOG.md).
+See the [catalog changelog](../CHANGELOG.md).
