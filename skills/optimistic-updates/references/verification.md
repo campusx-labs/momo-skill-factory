@@ -65,7 +65,7 @@ Use existing authorized controls or an approved [development transport](tanstack
 | 1. Open a list with a complete task named “Old”, leaving its detail key unvisited. Hold the rename request and submit “New”. | The list and other mounted readers show “New” before confirmation. |
 | 2. Open detail as a second reader. Hold its first GET unresolved. | Detail immediately shows “New” from the compatible record. In a separate incomplete-record case, missing required fields stay loading. |
 | 3. Release the first GET with “Old” while the write is still held. | Detail and list still show “New”. |
-| 4. Reject the write definitively. | Both readers show the authoritative name. Newer/unrelated work stays intact and the failed input is available for retry. |
+| 4. Reject the write definitively and hold the revalidation GET. Check both readers before releasing it. | Both readers remove the rejected name and show the authoritative name while the GET is still held. Newer/unrelated work stays intact and the failed input is available for retry. |
 | 5. Repeat and release a successful response with a normalized name. | Both readers show the canonical name after settlement. |
 
 ## Final Gates
