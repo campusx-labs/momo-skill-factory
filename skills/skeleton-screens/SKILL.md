@@ -1,7 +1,7 @@
 ---
 name: skeleton-screens
 license: Momo Skill Factory Restricted Use License 1.0 (see skills/LICENSE in the source catalog)
-description: "Assess, implement, repair, and verify skeleton loading in React web and React Native apps, including Expo. Use for an experience, screen, module, or whole app, including blank initial loads, mismatched placeholders, flicker, and skeletons that persist incorrectly. Not for optimistic mutations, splash screens, or general backend performance work. Propose concrete changes first; implementation requires approval."
+description: "Assess, implement, repair, and verify skeleton screens (loading placeholders, shimmer, content loaders) in React web and React Native apps, including Expo. Use when an experience, screen, module, or whole app shows a spinner or blank area while content loads, when placeholders mismatch the real layout, flicker, or never disappear, or to decide whether skeletons would help. Not for optimistic mutations, splash screens, submit or upload progress, or general backend performance work. Propose concrete changes first; implementation requires approval."
 ---
 
 # Skeleton Screens

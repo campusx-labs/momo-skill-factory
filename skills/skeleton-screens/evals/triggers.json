@@ -18,6 +18,18 @@
 			"should_trigger": true
 		},
 		{
+			"query": "Replace the spinner on our product page with a shimmer placeholder.",
+			"should_trigger": true
+		},
+		{
+			"query": "Our dashboard cards jump when the data arrives. Fix the loading state.",
+			"should_trigger": true
+		},
+		{
+			"query": "Would skeletons help this screen, or is the spinner fine?",
+			"should_trigger": true
+		},
+		{
 			"query": "Make liking a post optimistic and roll back if it fails.",
 			"should_trigger": false
 		},
@@ -31,6 +43,14 @@
 		},
 		{
 			"query": "Build a static pricing page with no data fetching.",
+			"should_trigger": false
+		},
+		{
+			"query": "Show a spinner on the checkout button while the order saves.",
+			"should_trigger": false
+		},
+		{
+			"query": "Add an upload progress bar to the file picker.",
 			"should_trigger": false
 		}
 	]
