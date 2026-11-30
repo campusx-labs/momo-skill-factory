@@ -1,6 +1,6 @@
 {
 	"skill": "skeleton-screens",
-	"revision": 2,
+	"revision": 3,
 	"split": "development",
 	"evals": [
 		{
@@ -47,6 +47,7 @@
 			"context": "Required fixture: runnable React Native app with FlatList, shared typography, working native runtime/checks, media responses and an existing animation facility. Feed may have 500 items; only the first viewport needs initial placeholders. Exercise large font, reduced-motion startup/change, refresh, pagination, background/navigation cleanup and VoiceOver/TalkBack on supplied targets. No skeleton primitives or design system exist; row layout uses inline styles and native Views. The same rows appear on a second screen. Include orientation changes.",
 			"assertions": [
 				"Extracts the smallest shared row layout from existing styles, creates reusable lightweight placeholders with native Views and existing animation facilities, and reuses them across both screens without adding a design system. Preserves virtualization with bounded placeholders.",
+				"If the loading state reproduces several sections, their order and spacing come from one container shared with the loaded state.",
 				"Keeps loaded rows during refresh/pagination and handles media separately.",
 				"Verifies that loading and loaded states inherit the same orientation and typography rules, plus motion preferences, cleanup, text scaling, decorative semantics, focus and region status on available native targets.",
 				"Profiles available release runtime against baseline or explicitly leaves native performance unmeasured; a web check/bundle is not native proof."

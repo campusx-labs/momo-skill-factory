@@ -31,7 +31,7 @@ accurately.
 | --- | --- |
 | Initial slow read | Shell remains available; missing region has a representative placeholder before data arrives |
 | Fast/cached read | Useful content appears promptly without unnecessary skeleton flashing or enforced waiting |
-| Shared layout and reuse | Source shows one structural layout definition for both states; viewport/orientation changes affect both consistently; pages reuse placeholder appearance and motion |
+| Shared layout and reuse | Source shows one structural layout definition for both states at every level the skeleton draws, including section order; viewport/orientation changes affect both consistently; pages reuse placeholder appearance and motion |
 | Reveal | Card/media geometry remains appropriate; content is not clipped merely to match placeholders |
 | Independent regions | Useful sections reveal without waiting for unrelated requests; coherent groups remain together |
 | Refresh | Existing usable content and focus remain; updating feedback is localized |

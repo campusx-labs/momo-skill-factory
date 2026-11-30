@@ -7,7 +7,8 @@ font scaling, animation system, and configured targets. Reuse compatible native
 primitives and theme tokens. A shared web/native API may use different renderers;
 do not assume DOM styles, SVG imports, accessibility, or dependencies transfer.
 
-Place reusable placeholders inside the real content's shared native layout.
+Place reusable placeholders inside the real content's shared native layout
+([examples](shared-frame.md#react-native-row)).
 Reuse suitable installed skeleton components. If none exist, create lightweight
 shapes with native Views or the existing UI components, using the installed
 animation facilities when motion is appropriate. Keep appearance, animation, and

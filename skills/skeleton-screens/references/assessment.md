@@ -41,6 +41,7 @@ Separate data readiness from image readiness and code loading where they differ.
 Give loading and loaded states one shared layout definition, as required by
 SKILL.md. A separate fallback, including an existing Suspense fallback, must use
 the same shared frame as the content. Identify this owner before proposing edits.
+See [shared frame](shared-frame.md) for examples.
 
 Keep placeholder shapes, colors, and optional animation in reusable components,
 not page-specific copies. Pages with the same content layout reuse that layout;

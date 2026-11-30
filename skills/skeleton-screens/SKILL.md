@@ -115,6 +115,19 @@ states. Replace unavailable content inside that layout with reusable placeholder
 Sharing colors or spacing tokens alone does not satisfy this requirement if the
 structural layout is still copied.
 
+This applies at each level the skeleton draws. If it reproduces several sections,
+such as a header strip above a list, their order and spacing also come from one
+shared container. Do not write a second arrangement for the loading branch.
+
+```tsx
+// One frame owns containers, spacing, media ratio, and text sizing.
+<CardFrame media={<Image source={item.image} />} title={<Text>{item.title}</Text>} />; // loaded
+<CardFrame media={<Placeholder />} title={<PlaceholderLine />} />; // loading
+```
+
+Read [shared frame](references/shared-frame.md) for web, native, list, fallback,
+and repair examples before naming the layout owner in a proposal.
+
 If layout is embedded in the content component, keep both states there or extract
 the smallest shared frame. A separate loading fallback must use that same frame.
 Existing skeletons are reusable only when they meet this rule; propose a scoped

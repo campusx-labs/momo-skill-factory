@@ -10,7 +10,7 @@ another client, the skill requires your approval to migrate it before implementa
 [skeleton-screens](skeleton-screens/SKILL.md) helps assess, implement, repair, and
 verify skeleton loading in React and React Native. Loading and loaded states share
 one layout, and the skill keeps the app's existing data client and UI kit where
-practical. The bundle includes web, native, assessment, verification, and
+practical. The bundle includes web, native, assessment, verification, shared-frame, and
 measurement references, agent metadata, and an [evaluation protocol](skeleton-screens/evals/README.md).
 It proposes concrete changes and waits for approval before implementation.
 
