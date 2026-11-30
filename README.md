@@ -47,7 +47,7 @@ your agent:
 
 On Windows, use `npx.cmd` if PowerShell blocks `npx`. To install from a local
 checkout, replace `campusx-labs/momo-skill-factory` with the path to that
-checkout. See the [validation record](skills/README.md#packaging-and-behavior-validation).
+checkout.
 
 ---
 
@@ -128,7 +128,7 @@ pull request.
 
 Useful references while you work:
 
-- [Skills and evaluation results](skills/README.md)
+- [Skill catalog](skills/README.md)
 - [Expo assets](apps/expo/assets/README.md)
 - [Express backend](apps/express/README.md)
 - [Shared API types](packages/contracts/src)
