@@ -22,5 +22,5 @@ deployed service.
 Dependency audits and ignore patterns are useful checks, but do not establish that
 source or applications are safe. Maintain dependency and Action updates through
 reviewed pull requests. Do not automatically apply audit fixes or merge updates
-without checking their impact. When releases exist, document supported versions,
-remediation, and advisories here.
+without checking their impact. There are no releases yet, so no version is
+marked as supported.
