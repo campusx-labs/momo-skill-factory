@@ -31,8 +31,9 @@ first. The installer may omit that file when it copies a skill.
 | Skill | Use it to | Before you install | Install command |
 | --- | --- | --- | --- |
 | [optimistic-updates](skills/optimistic-updates/SKILL.md) | Assess, implement, and test optimistic updates in React and React Native, including Expo. | Non-Convex API data must use TanStack Query. If it uses another client, the skill proposes a migration and stops if you decline. Existing Convex data stays on Convex. | `npx skills@1.7.4 add campusx-labs/momo-skill-factory --skill optimistic-updates --agent codex --copy` |
+| [skeleton-screens](skills/skeleton-screens/SKILL.md) | Assess, implement, repair, and verify skeleton loading in React and React Native, including Expo. | Loading and loaded states must share one layout. The skill keeps your existing data client and UI kit where practical. | `npx skills@1.7.4 add campusx-labs/momo-skill-factory --skill skeleton-screens --agent codex --copy` |
 
-The skill asks for your approval before making changes.
+Each skill asks for your approval before making changes.
 
 The install commands use `--agent codex`. Replace `codex` with the value for
 your agent:
@@ -46,18 +47,18 @@ your agent:
 
 On Windows, use `npx.cmd` if PowerShell blocks `npx`. To install from a local
 checkout, replace `campusx-labs/momo-skill-factory` with the path to that
-checkout. See the [validation record](skills/README.md#packaging-and-behavior-validation).
+checkout.
 
 ---
 
 ## Try the demo
 
-The demo is optional. You don't need it to use a skill, and it runs without
-installing one.
+The demos are optional and run without installing a skill.
 
 | Demo | Skill | What it shows |
 | --- | --- | --- |
 | Optimistic Updates | [optimistic-updates](skills/optimistic-updates/SKILL.md) | Instagram-style post likes in two modes: **Before** waits for the server, and **After** updates immediately and rolls back if the server rejects the change. |
+| Skeleton Screens | [skeleton-screens](skills/skeleton-screens/SKILL.md) | A fictional video feed with **Before** spinners and **After** skeletons. Compare independent thumbnail, feed, and section loading across three renderers on web. |
 
 ### 1. Set up
 
@@ -88,7 +89,9 @@ and rejects `http://127.0.0.1:3000`. If you already have an
 `apps/express/.env`, make sure it sets `PORT=8080` and
 `CORS_ORIGINS=http://localhost:3000`.
 
-### 3. Try it
+### 3. Try the demos
+
+**Optimistic Updates**
 
 1. In **Before**, like a post. The heart and count update after the server
    confirms.
@@ -97,6 +100,15 @@ and rejects `http://127.0.0.1:3000`. If you already have an
 3. Close settings and like a post again. The heart and count update
    immediately, then roll back when the server rejects the change.
 4. You'll see a **Like undone** notice with a **Retry** action.
+
+**Skeleton Screens**
+
+1. Open **Skeleton Screens** from the drawer or visit [the demo route](http://localhost:3000/skeleton-screens).
+2. Choose **You** to open loading settings. Pick **Before** or **After**,
+   set the feed speed and image scenario, then select **Replay first load**.
+3. Try **Show more** and open a video to see its description and comments load
+   independently. **Application setup** switches between Uniwind and React
+   Native. The web app also offers React + CSS.
 
 ### Run on iOS or Android
 
@@ -116,10 +128,10 @@ pull request.
 
 Useful references while you work:
 
-- [Skills and evaluation results](skills/README.md)
+- [Skill catalog](skills/README.md)
 - [Expo assets](apps/expo/assets/README.md)
 - [Express backend](apps/express/README.md)
-- [Shared API types](packages/contracts/src/optimistic-updates.ts)
+- [Shared API types](packages/contracts/src)
 - [Changelog](CHANGELOG.md)
 
 To report a vulnerability, follow [SECURITY.md](SECURITY.md) instead of opening
@@ -132,10 +144,10 @@ a public issue.
 This is a source-available project. Mohini Chauhan licenses it under the
 custom [Restricted Use License](LICENSE).
 CampusX is the project affiliation. You may use and privately adapt the skills
-to build and sell your own apps. You may run the demo locally for evaluation
-or demonstration and share screenshots or recordings to explain it. Credit
+to build and sell your own apps. You may run the demos locally for evaluation
+or demonstration and share screenshots or recordings to explain them. Credit
 Momo Skill Factory and Mohini Chauhan and respect third-party rights.
-Redistributing the skills or demo files, or using the demo in a product,
+Redistributing the skills or demo files, or using a demo in a product,
 requires separate written permission.
 
 See [THIRD-PARTY-LICENSES](THIRD-PARTY-LICENSES) for upstream terms, artwork sources,

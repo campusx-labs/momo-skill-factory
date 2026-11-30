@@ -50,12 +50,19 @@ jimp-compact@0.16.1:
 MEDIA, FONTS, AND BRANDING
 
 Instagram wordmark:
-  apps/expo/assets/optimistic-updates/branding/
+  apps/expo/assets/branding/instagram/
   https://commons.wikimedia.org/wiki/File:Instagram_logo.svg
   Wikimedia Commons classifies the SVG as public domain under its originality
   assessment and flags trademark restrictions. The PNG is a white rasterization.
   Instagram and Meta retain their trademark rights. Review brand use before
   release.
+
+YouTube name and logo:
+  The Skeleton Screens demo uses a Lucide rendition of the logo in the drawer.
+  Its header pairs a red play-button badge with “YouTube” wordmark text.
+  The marks belong to Google LLC. Momo Skill Factory is unaffiliated with
+  YouTube or Google. Review brand use before release.
+  https://brand.youtube/
 
 Momo Skill Factory logo:
   apps/expo/assets/branding/momo-with-glasses-transparent.png
@@ -72,27 +79,67 @@ Momo Skill Factory banner:
   are not yet recorded. Review their licenses before release.
 
 Demo artwork:
-  apps/expo/assets/optimistic-updates/provenance.json records seven generated or
-  edited images. posts/notes-02.png and posts/notes-03.png are existing typography
+  apps/expo/assets/provenance.json records twenty-five generated,
+  edited, or supplied images. quote-cards/notes-02.png and quote-cards/notes-03.png are existing typography
   cards with their ocean-photo avatars replaced by the violet DP monogram from
-  posts/notes-01.png. The versions in commit b5bd285 still contain the ocean
+  quote-cards/notes-01.png. The versions in commit b5bd285 still contain the ocean
   photograph, whose source and rights remain unverified.
+  The Skeleton Screens demo uses its video-thumbnails/ and channel-avatars/
+  images, reuses the travel and entertainment images as later video thumbnails,
+  and adds the generated travel/kashmir-shikara.png. Its Shorts shelf mixes
+  those images with shorts/, three memes from memes/ padded to 9:16, so the
+  meme notices below apply to them.
   First-party rights follow the demo and evaluation terms in LICENSE.
   Generation does not establish exclusive rights or clearance of third-party
   claims.
 
+Meme sources (apps/expo/assets/memes/):
+  returning-to-work.png is the user-supplied doll photograph with its original
+  caption. The original photographer, caption author, and licenses are unverified.
+  before-after-chatgpt.png uses generated doodles and adapts the coding and
+  debugging joke and timings from a user-supplied reference marked Tech Marcos.
+  mouse-at-a-point.png is cropped from an OpenAI-generated preview and retains
+  the caption from a user-supplied reference. Caption authorship is unverified.
+  programmer-at-the-movies.png retains the supplied film still, corner mark,
+  and caption wording. OpenAI image generation supplied replacement lettering.
+  Rights to the third-party source material have not been verified.
+
+Product names in demo video titles:
+  apps/express/src/features/skeleton-screens/data.ts names Grand Theft Auto VI
+  (Take-Two Interactive and Rockstar Games), Claude Code (Anthropic), iPhone
+  (Apple), and Netflix (Netflix, Inc.) in fictional video titles, and the
+  five-levels-ai-coding.png thumbnail letters "Claude". Momo Skill Factory is
+  unaffiliated with these companies. Review the titles and lettering before
+  release.
+
+Grand Theft Auto VI cover:
+  apps/expo/assets/video-thumbnails/gta-vi-cover.png is a user-supplied copy
+  of the Grand Theft Auto VI cover art, including its logo and characters,
+  cropped to 16:9 to remove a news-site watermark. The artwork and marks
+  belong to Rockstar Games and Take-Two Interactive. It is included at the
+  maintainer's direction without a license. Replace it if a rights holder
+  objects.
+
+iPhone thumbnail:
+  apps/expo/assets/video-thumbnails/iphone-18-pro.png is a user-supplied
+  phone product render, center-cropped to 16:9 and resized. Its creator and
+  license are unverified; it may be Apple marketing imagery. It is included at
+  the maintainer's direction. Replace it if a rights holder objects.
+
 Incredible India campaign name:
-  apps/expo/assets/optimistic-updates/posts/heritage-india.png and the demo
+  apps/expo/assets/travel/heritage-india.png and the demo
   seed text in apps/express/src/features/optimistic-updates/data.ts use
   “Incredible India”, a campaign name used by India's Ministry of Tourism.
+  Skeleton Screens reuses heritage-india.png in landscape thumbnails.
   Review use of the phrase before release.
   https://www.pib.gov.in/PressReleasePage.aspx?PRID=1579228&lang=2&reg=48
 
 Fonts and icons:
   Inter uses SIL Open Font License 1.1. Lucide and Feather notices appear
-  below. Twenty-four icons come from lucide-react-native@1.72.0. The
-  Instagram icon is lucide-static@0.577.0's instagram.svg, the last Lucide
-  release with brand icons. Verify the notices for the actual release files.
+  below. Thirty-four icons come from lucide-react-native@1.72.0. The
+  Instagram and YouTube icons use instagram.svg and youtube.svg from
+  lucide-static@0.577.0, the last Lucide release with brand icons. Verify the
+  notices for the actual release files.
 
 Before public release, review the custom terms, licensing authority, brand
 use, and the materials and artifacts being published.
@@ -1569,10 +1616,10 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 ===============================================================================
 
-Used in apps/expo/src/components/ui/icons/. Twenty-four icons are imported
+Used in apps/expo/src/components/ui/icons/. Thirty-four icons are imported
 from lucide-react-native@1.72.0 (Home uses house, MoreHorizontal uses ellipsis
-and Trash2 uses trash). Instagram.tsx redraws instagram.svg from
-lucide-static@0.577.0, under its own notice below.
+and Trash2 uses trash). instagram.tsx and youtube.tsx redraw instagram.svg
+and youtube.svg from lucide-static@0.577.0, under its own notice below.
   https://registry.npmjs.org/lucide-react-native/-/lucide-react-native-1.72.0.tgz
   https://registry.npmjs.org/lucide-static/-/lucide-static-0.577.0.tgz
 
@@ -1626,7 +1673,7 @@ SOFTWARE.
 
 ===============================================================================
 
-lucide-static@0.577.0 / LICENSE (Instagram icon)
+lucide-static@0.577.0 / LICENSE (Instagram and YouTube icons)
 
 -------------------------------------------------------------------------------
 

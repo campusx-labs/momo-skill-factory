@@ -17,7 +17,8 @@ has its own section. New changes go in **Unreleased** until the next release.
 | --- | --- | --- |
 | Added | `optimistic-updates` | Add the `optimistic-updates` skill for React and React Native. Install it independently of the demo. |
 | Added | `optimistic-updates` | The skill uses existing Convex data and requires TanStack Query for other API data. Migration from another client requires approval before implementation. |
+| Added | `skeleton-screens` | Add the `skeleton-screens` skill for React and React Native. It assesses, implements, repairs, and verifies skeleton loading that shares a layout with loaded content. Install it independently of the demos. |
+| Added | `skeleton-screens` | The skill proposes concrete changes first and requires approval before implementation. It keeps the app's existing data client and UI kit where practical. |
 | Added | License | The [Restricted Use License](LICENSE) permits skill use and private adaptation for app development. You may share credited screenshots or recordings to explain the demo. Redistributing the skill or demo files requires written permission. |
 
-See the [validation record](skills/README.md#packaging-and-behavior-validation)
-and [release policy](MAINTAINING.md#catalog-changes-and-releases).
+See the [release policy](MAINTAINING.md#catalog-changes-and-releases).

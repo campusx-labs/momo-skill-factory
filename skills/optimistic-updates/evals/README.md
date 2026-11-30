@@ -1,7 +1,7 @@
 # Evaluating optimistic updates
 
-These are maintainer tools. The [catalog](../../README.md#packaging-and-behavior-validation)
-records completed runs.
+These are maintainer tools. Report completed runs in the description of the
+pull request that changes the skill.
 
 | File | Purpose |
 | --- | --- |
