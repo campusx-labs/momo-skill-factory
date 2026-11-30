@@ -10,9 +10,9 @@ Use skeletons to show the shape of unavailable content. Assess loading UI for an
 experience, screen, module, or app. Exclude splash screens, optimistic mutations,
 standalone action or upload progress, and general backend performance.
 
-For an out-of-scope request or a single screen with no asynchronous loading, give
-the decision, reason, and better fit in a few sentences. Skip the references,
-table, approval question, and closing status.
+For an out-of-scope request or a screen or smaller target with no asynchronous
+loading, give the decision, reason, and better fit in a few sentences. Skip the
+references, table, approval question, and closing status.
 
 ## Core Rules
 
@@ -47,31 +47,35 @@ table, approval question, and closing status.
    For app or module assessments, reconcile the table with the route inventory.
    Give every in-scope route and user action a row, including NOT APPLICABLE cases.
    If nothing needs changing, explain why.
-3. **Get approval.** First reply with a proposal and approval question, without
-   edits. Imperative or urgent requests (“add,” “fix,” “just do it quickly”) do not
-   approve a plan. Wait for approval of the named regions, changes, and dependencies
-   before editing. Honor “assess only” and declines.
+3. **Get approval.** When proposing edits, put the proposal and approval question
+   in your first reply without editing. Imperative or urgent requests (“add,” “fix,”
+   “just do it quickly”) do not grant approval. Wait for explicit approval of
+   concrete regions, changes, and dependencies. Honor “assess only” and declines.
 4. **Implement and verify.** Finish one loading behavior at a time, covering layout,
    state, arrival, recovery, and accessibility. Group components with shared behavior.
    Check representative consumers of changed shared components within scope. Run
    focused behavior checks after each change and required repository checks. Fix
-   failures before expanding.
+   failures before expanding. Later edits invalidate affected checks. Rerun them.
 5. **Review.** After checks, compare the full diff, including new files, with the
    approved plan and Core Rules. Check both states share a frame at each changed
    level, status mounts empty and changes only text, hidden placeholders are
    unfocusable, approved media reserves space and handles failure, and timers and
-   animations end. Prefer a read-only reviewer on another model, ideally another
-   family, when available. Otherwise give a fresh read-only session or subagent only
-   the diff, plan, and Core Rules. If unavailable, reread the diff from disk against
-   this checklist yourself. Fix findings and rerun invalidated checks.
-6. **Report.** Name the review type and findings. After self-review, advise an
-   independent review. Summarize changes, remaining scope, deviations, and each check's
-   evidence, platform, and outcome. Name missing runtime evidence. Describe unobserved
-   visual or UX effects as intended. Claim gains only with matched evidence.
+   animations end. Tie placeholders, busy state, and loading status to active reads.
+   Clear them when reads pause, are disabled, or settle empty or failed.
+   Prefer a read-only reviewer on another model, ideally another family. Otherwise
+   use a fresh read-only session or subagent. Give either only the diff, plan,
+   Core Rules, and this checklist. If unavailable, reread the diff from disk against this
+   checklist yourself. Fix findings, reread changed hunks, and rerun invalidated checks.
+6. **Report.** Name findings and review type. Claim a second or independent review
+   only when a separate reviewer ran and returned findings or clearance. Otherwise
+   report self-review and advise independent review. Summarize changes, remaining
+   scope, deviations with reasons, and check evidence, platforms, and outcomes.
+   Name missing runtime evidence. Describe unobserved visual or UX effects as
+   intended. Claim gains only with matched evidence.
 7. **Ask to commit.** If there are reviewed changes, ask after reporting whether
    to commit them on the current branch. Implementation approval covers edits only.
-   Commit only after an explicit yes to the commit question. Honor a decline. Stay
-   on the current branch and never push.
+   After an explicit yes, commit only the files you changed. Honor a decline.
+   Stay on the current branch and never push.
 
 ## References
 
@@ -118,8 +122,8 @@ Loaded data does not mean loaded images.
 - **Unknowns:** <missing evidence, how to resolve it, and whether any speed or UX benefit was measured>
 ```
 
-Ask which concrete changes to approve only when proposing actionable work and approval
-is still needed. Close an in-scope report with one status label.
+If actionable work needs approval, ask which proposed changes to approve. Close
+an in-scope report with one status label.
 
 ```text
 ASSESSED, NO CHANGES: No application edits.
