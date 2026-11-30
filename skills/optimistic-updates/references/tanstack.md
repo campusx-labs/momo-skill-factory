@@ -176,3 +176,10 @@ whatever documentation capability the host provides, not a required MCP.
 - [Native lifecycle](https://tanstack.com/query/latest/docs/framework/react/react-native)
 - [SSR boundaries](https://tanstack.com/query/latest/docs/framework/react/guides/advanced-ssr)
 - [Infinite queries](https://tanstack.com/query/latest/docs/framework/react/guides/infinite-queries)
+
+## Implementation example
+
+After approval, read the one example that matches the write.
+
+- [Set-to-value favorite](./patterns/tanstack-favorite.md)
+- [Rename with a newly mounted reader](./patterns/tanstack-rename.md)

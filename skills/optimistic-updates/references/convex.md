@@ -143,3 +143,9 @@ guidance if signatures or behavior are uncertain; no particular MCP is required.
 - [React pagination helpers](https://docs.convex.dev/api/modules/react)
 - [Pagination](https://docs.convex.dev/database/pagination)
 - [TanStack adapter](https://docs.convex.dev/client/tanstack/tanstack-query)
+
+## Implementation example
+
+After approval, read the one example that matches the write.
+
+- [Set-to-value favorite across query variants](./patterns/convex-favorite.md)
