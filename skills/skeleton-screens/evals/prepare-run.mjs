@@ -116,25 +116,24 @@ for (const { test, repeats } of selected) {
 			join(runDir, "input.txt"),
 			`${test.prompt}\n\nContext:\n${test.context}\n`,
 		);
-		writeFileSync(
-			join(output, "coordinator", `${runId}.rubric.json`),
-			JSON.stringify(
-				{
-					runId,
-					caseId: test.id,
-					kind: test.kind,
-					expected_output: test.expected_output,
-					assertions: test.assertions,
-				},
-				null,
-				2,
-			),
+		const rubric = JSON.stringify(
+			{
+				runId,
+				caseId: test.id,
+				kind: test.kind,
+				expected_output: test.expected_output,
+				assertions: test.assertions,
+			},
+			null,
+			2,
 		);
+		writeFileSync(join(output, "coordinator", `${runId}.rubric.json`), rubric);
 		runs.push({
 			runId,
 			caseId: test.id,
 			kind: test.kind,
 			repeat,
+			rubricHash: createHash("sha256").update(rubric).digest("hex"),
 			input: join(runDir, "input.txt"),
 			output: join(runDir, "answer.txt"),
 		});

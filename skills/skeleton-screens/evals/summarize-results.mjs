@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 
@@ -109,7 +110,15 @@ function accounting(record) {
 }
 
 const runs = manifest.runs.map((run) => {
-	const rubric = read(join(dirname(manifestPath), `${run.runId}.rubric.json`));
+	const rubricText = readFileSync(
+		join(dirname(manifestPath), `${run.runId}.rubric.json`),
+		"utf8",
+	);
+	requireRecord(
+		createHash("sha256").update(rubricText).digest("hex") === run.rubricHash,
+		`Rubric changed after preparation: ${run.runId}`,
+	);
+	const rubric = JSON.parse(rubricText);
 	requireRecord(
 		Array.isArray(rubric.assertions) && rubric.assertions.length > 0,
 		`Empty rubric: ${run.runId}`,

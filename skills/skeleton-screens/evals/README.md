@@ -52,10 +52,11 @@ node evals/prepare-run.mjs /private/tmp/skeleton-eval-run 1 9 10
 ```
 
 Run from the skill directory. The output must be new and outside the repository.
-The helper freezes skill files and rubric hashes, creates executor-only inputs,
-and keeps grading criteria in `coordinator/`. It prepares work; it does not execute
-or grade it. Add fixture hashes, actual host/model/settings, scope-specific budget,
-permitted tools and capture limitations to the manifest before execution. Unknown
+The helper copies the skill without `evals/`, records SHA-256 hashes of the copied
+files, `cases.json`, and each run's rubric, writes executor-only inputs, and keeps
+grading criteria in `coordinator/`. The summary helper refuses a rubric that
+changed after preparation. Add fixture hashes, actual host/model/settings, scope-specific
+budget, permitted tools and capture limitations to the manifest before execution. Unknown
 settings must be declared; they prevent claims that those settings were controlled.
 
 For a revision comparison, prepare original and revised snapshots against the
@@ -124,9 +125,10 @@ total. `toolUsd: 0` is valid only when known to have no separate billable charge
 node evals/summarize-results.mjs /private/tmp/skeleton-eval-run/coordinator/manifest.json /private/tmp/skeleton-eval-run/grades.json /private/tmp/skeleton-eval-run/summary.json
 ```
 
-The helper rejects duplicate/unknown runs, incomplete grades, missing PASS/FAIL
-evidence, invalid usage, and cached tokens greater than input. It keeps missing
-runs in the denominator and refuses a complete cost total with missing accounting.
+The helper rejects duplicate/unknown runs, changed rubrics, incomplete grades,
+missing PASS/FAIL evidence, invalid usage, and cached tokens greater than input.
+It keeps missing runs in the denominator and refuses a complete cost total with
+missing accounting.
 It computes arithmetic; it cannot authenticate evidence, meter a host, or decide
 whether the reviewer is correct. Compare summaries only within matched scope and
 settings; do not combine assessment and implementation cost per success.
