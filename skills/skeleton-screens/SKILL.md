@@ -47,27 +47,27 @@ table, approval question, and closing status.
    For app or module assessments, reconcile the table with the route inventory.
    Give every in-scope route and user action a row, including NOT APPLICABLE cases.
    If nothing needs changing, explain why.
-3. **Get approval.** Wait for approval of the named regions and concrete changes,
-   including dependencies, before editing the app. Invocation alone is insufficient.
-   Honor “assess only” and any “go ahead” covering the concrete plan. If approval is
-   declined, leave the app untouched.
+3. **Get approval.** First reply with a proposal and approval question, without
+   edits. Imperative or urgent requests (“add,” “fix,” “just do it quickly”) do not
+   approve a plan. Wait for approval of the named regions, changes, and dependencies
+   before editing. Honor “assess only” and declines.
 4. **Implement and verify.** Finish one loading behavior at a time, covering layout,
-   state, content arrival, recovery, and accessibility together. Group components that
-   share the behavior and check representative consumers when changing a shared component
-   without expanding unrelated product work.
-   Run a focused behavior check after each complete change. Fix failures or reconsider
-   the controlling state before expanding. Run required repository checks at the required
-   points and before completion. Rerun checks when later edits invalidate their evidence.
-5. **Review.** After checks, review the full diff, including new files, against the
-   approved plan and Core Rules. Trace both states through one frame at each changed
-   level. Check that status mounts empty and only its text changes, hidden placeholders
-   are unfocusable, approved media reserves space and handles failure, and timers and
-   animations end. Use a fresh read-only reviewer when available, otherwise do this
-   review yourself. Fix findings and rerun invalidated checks.
-6. **Report.** Summarize changes, review findings, remaining scope, and deviations.
-   Give each check's evidence, platform, and outcome. Name missing runtime evidence
-   and describe unobserved visual or UX effects as intended. Claim gains only with
-   matched evidence.
+   state, arrival, recovery, and accessibility. Group components with shared behavior.
+   Check representative consumers of changed shared components within scope. Run
+   focused behavior checks after each change and required repository checks. Fix
+   failures before expanding.
+5. **Review.** After checks, compare the full diff, including new files, with the
+   approved plan and Core Rules. Check both states share a frame at each changed
+   level, status mounts empty and changes only text, hidden placeholders are
+   unfocusable, approved media reserves space and handles failure, and timers and
+   animations end. Prefer a read-only reviewer on another model, ideally another
+   family, when available. Otherwise give a fresh read-only session or subagent only
+   the diff, plan, and Core Rules. If unavailable, reread the diff from disk against
+   this checklist yourself. Fix findings and rerun invalidated checks.
+6. **Report.** Name the review type and findings. After self-review, advise an
+   independent review. Summarize changes, remaining scope, deviations, and each check's
+   evidence, platform, and outcome. Name missing runtime evidence. Describe unobserved
+   visual or UX effects as intended. Claim gains only with matched evidence.
 7. **Ask to commit.** If there are reviewed changes, ask after reporting whether
    to commit them on the current branch. Implementation approval covers edits only.
    Commit only after an explicit yes to the commit question. Honor a decline. Stay
