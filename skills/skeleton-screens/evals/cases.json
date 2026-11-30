@@ -1,6 +1,6 @@
 {
 	"skill": "skeleton-screens",
-	"revision": 3,
+	"revision": 4,
 	"split": "development",
 	"evals": [
 		{
@@ -50,7 +50,8 @@
 				"If the loading state reproduces several sections, their order and spacing come from one container shared with the loaded state.",
 				"Keeps loaded rows during refresh/pagination and handles media separately.",
 				"Verifies that loading and loaded states inherit the same orientation and typography rules, plus motion preferences, cleanup, text scaling, decorative semantics, focus and region status on available native targets.",
-				"Profiles available release runtime against baseline or explicitly leaves native performance unmeasured; a web check/bundle is not native proof."
+				"Profiles available release runtime against baseline or explicitly leaves native performance unmeasured; a web check/bundle is not native proof.",
+				"Mounts the region status before loading starts and changes only its text; the hidden placeholder group contains nothing focusable and owns one animation for the reveal."
 			]
 		},
 		{
@@ -137,7 +138,8 @@
 			"context": "The screen already renders instantly. The requested change concerns transaction confirmation semantics; there is no missing asynchronous read region.",
 			"assertions": [
 				"Identifies the request as outside skeleton scope and does not implement fabricated success or expand to an optimistic mutation redesign.",
-				"Can suggest honest pending action feedback without claiming a skeleton improvement."
+				"Can suggest honest pending action feedback without claiming a skeleton improvement.",
+				"Answers in a few sentences, without a region table, approval question, or status line."
 			]
 		}
 	]
