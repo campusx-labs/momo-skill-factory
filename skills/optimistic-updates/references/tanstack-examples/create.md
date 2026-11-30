@@ -47,6 +47,23 @@ const createKey = ["create-task"] as const;
 const unresolvedKey = ["create-task", "unresolved"] as const;
 const newestTasks = ["tasks", "newest"] as const;
 const tasksUrl = "/api/tasks";
+const observed = new WeakMap<QueryClient, WeakSet<Attempt>>();
+
+function retire(client: QueryClient, ids: Set<string>) {
+  client.setQueryData<Attempt[]>(unresolvedKey, (rows) =>
+    rows?.filter((row) => !ids.has(row.requestId)),
+  );
+}
+
+function recordObserved(client: QueryClient, ids: Set<string>) {
+  let attempts = observed.get(client);
+  if (!attempts) observed.set(client, attempts = new WeakSet());
+  for (const mutation of client.getMutationCache().findAll({ mutationKey: createKey, status: "pending" })) {
+    const input = mutation.state.variables;
+    if (isAttempt(input) && ids.has(input.requestId)) attempts.add(input);
+  }
+  retire(client, ids);
+}
 
 function post(attempt: Attempt) {
   return fetch(tasksUrl, {
@@ -90,12 +107,15 @@ function isAttempt(value: unknown): value is Attempt {
 }
 
 export function useTaskRows() {
+  const client = useQueryClient();
   const query = useQuery({
     queryKey: newestTasks,
     queryFn: async ({ signal }): Promise<SavedTask[]> => {
       const response = await fetch(tasksUrl, { signal });
       if (!response.ok) throw new Error("Task list failed");
-      return response.json();
+      const rows: SavedTask[] = await response.json();
+      recordObserved(client, new Set(rows.map((row) => row.requestId)));
+      return rows;
     },
   });
   const pending = useMutationState({
@@ -127,16 +147,13 @@ export function useTaskRows() {
 
 export function useCreateTask() {
   const client = useQueryClient();
-  const forget = (attempt: Attempt) => client.setQueryData<Attempt[]>(unresolvedKey, (rows) =>
-    rows?.filter((row) => row.requestId !== attempt.requestId),
-  );
   return useMutation({
     mutationKey: createKey,
     mutationFn: createTask,
     retry: false,
     onError: (error, attempt) => {
-      if (error instanceof RejectedCreate) forget(attempt);
-      if (error instanceof UnresolvedCreate) {
+      if (error instanceof RejectedCreate) retire(client, new Set([attempt.requestId]));
+      if (error instanceof UnresolvedCreate && !observed.get(client)?.has(attempt)) {
         client.setQueryData<Attempt[]>(unresolvedKey, (rows = []) => [
           attempt, ...rows.filter((row) => row.requestId !== attempt.requestId),
         ]);
@@ -152,7 +169,7 @@ export function useCreateTask() {
           );
           return [created, ...others].sort((a, b) => b.sequence - a.sequence);
         });
-        forget(created);
+        retire(client, new Set([created.requestId]));
         await client.invalidateQueries({ queryKey: newestTasks }, { throwOnError: true });
       } catch (error) {
         console.error(error);
