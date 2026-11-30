@@ -2,56 +2,44 @@
 
 ## Plan Before Editing
 
-Use the target's own scripts, package manager, workspace configuration, CI and
-governing instructions. Resolve command working directories and inspect scripts
-that might deploy, reach a service, generate code, or test another package.
-Use root commands only when they cover the actual target. If a script is absent,
-look for an authorized, compatible framework/project command. Adding scripts,
-configuration, fixtures, test files or tooling needs approval and must respect
-repository restrictions.
-
-Choose an authorized isolated dev/test target, an existing proof method and
-exact lint, typecheck, and build/bundle gates. For Expo, distinguish export,
-native compilation and runtime. For SSR, choose the framework build. Treat
-remote builds, EAS releases, deploys, signing, and credentialed service writes
-as separate actions requiring authorization.
+Use the target scripts, package manager, workspaces, CI and repo rules. Check
+working directories, actual targets and side effects. Root commands qualify if
+they cover the target. Find compatible supported alternatives to missing scripts.
+New tools, tests, fixtures or configuration require approval and must respect
+repo restrictions. Use an authorized isolated target. Distinguish Expo export,
+native compilation and runtime. Use the framework build for SSR. Remote builds,
+releases, deploys, signing and credentialed writes need separate authorization.
 
 ## Focused Check and Repair
 
-1. Establish a baseline that exposes the defect using controlled latency,
-   rejection or completion order. Fast success can mask absent optimism. Apply
-   the [Contract](../SKILL.md#contract) to test controls.
-2. After each substantive slice, run the cheapest behavior check that could
-   falsify it. If unavailable, use the narrowest meaningful existing test or
-   static check and carry forward the runtime blocker.
-3. Fix local defects and rerun the same check before expanding. If the result
-   contradicts ownership or the approach, reassess the controlling boundary.
-   Stop after three unsuccessful repairs of the same defect. Report the
-   evidence and blocker. Do not weaken assertions or omit checks to claim success.
+1. Establish a baseline with controlled latency, rejection or completion order.
+   Fast success can hide the defect. Follow the [test boundary](../SKILL.md#contract).
+2. After each slice, run the cheapest falsifying check. If unavailable, use a
+   narrow test or static check and carry the runtime blocker.
+3. Fix local defects and rerun the same check. Reassess ownership/approach when
+   contradicted. Stop that defect after three unsuccessful repairs. Preserve
+   assertions and checks. Report the evidence and blocker.
 
-Use available browser or native tools when permitted. Do not require a
-specific tool, MCP server, or simulator unless the target check requires it.
-A supplied manual result needs platform and source attribution. Runtime claims
-need runtime evidence.
+Use available browser/native tools as permitted. Specific tools, MCP servers
+or simulators depend on the target. Runtime claims require runtime evidence.
+Attribute supplied results by platform and source.
 
 ## Behavior Matrix
 
-Select relevant cases. Collect evidence for every required reader and recovery
-claim.
+Select relevant cases and cover every required reader and outcome.
 
-| Case | Observable evidence |
+| Case | Evidence |
 | --- | --- |
-| Pending | Shared provisional state appears before the response. |
-| Existing readers | Every affected reader preserves membership, order, shape, and counts. |
-| New reader | First mount or navigation sees pending state, including an absent key/argument variant. |
-| Success | Canonical fields and IDs replace the preview; only confirmed IDs drive effects. |
-| Accepted write, reconciliation failure | Recover the failed client read/callback, preserving confirmed acceptance and avoiding a repeated write. |
-| Definitive rejection | Remove the rejected intent even if a revalidation GET is held. Preserve newer work, input and safe retry. |
-| Unknown server outcome | Distinguish it from rejection and reconcile/retry under the server contract. |
-| Overlap | Check related writes, out-of-order completion, rename/delete and create/edit as relevant. |
-| Lifecycle | Check focus/refetch, navigation, last-reader unmount/remount and subscriptions. |
-| Query shapes | Exercise relevant filters, order, counts, cursors, distinct pagination groups and loaded-empty results. |
-| Durable offline, if claimed | Restart and reconnect on the target, then verify delivery, deduplication and conflict handling. |
+| Pending | Visible before response across affected readers. |
+| First mount | New key/variant sees pending. Compatible seeds show during loading. |
+| Shapes | Preserve membership, order, counts, cursors, groups and loaded-empty cases. |
+| Success | Canonical fields/IDs replace previews. Confirm before dependent effects. |
+| Reconciliation failure | Preserve confirmed acceptance and repair reads without replay. |
+| Rejection | Drop rejected intent with revalidation held. Preserve newer work and retry input. |
+| Unknown | Test lost response and safe recovery, including ordered release. |
+| Overlap | Exercise out-of-order replies, rename/delete and create/edit as relevant. |
+| Lifecycle | Test focus/refetch, navigation, last-observer remount and subscriptions. |
+| Durable offline if claimed | Restart and reconnect. Check delivery, deduplication and conflicts. |
 
 ## Manual Pending-Reader Script
 
@@ -59,15 +47,9 @@ Follow the [held-read script](verification-examples/pending-readers.md).
 
 ## Final Gates
 
-Run the focused/regression checks, required target lint/format and typecheck,
-and build/bundle for affected configured targets. One command can cover
-multiple gates when its output supports the claim. Check shared packages as
-required by actual dependents and repository policy. Report pre-existing
-unrelated failures separately and keep their repairs outside the approved scope.
-
-A missing build script calls for checking supported alternatives. For
-Markdown-only skill changes, validate frontmatter, resources, applicable
-packaging and evaluations, and repository checks in place of app builds.
-An export is bundle evidence for its named platform. It does not substitute for
-native compilation or rendered behavior. Apply the [report statuses and
-handoff](../SKILL.md#6-verify-and-report) to the actual evidence.
+Run focused/regression, target lint/format, typecheck and configured
+build/bundle checks. Combined commands count with evidence. Check shared
+dependents as required. Report unrelated failures and respect scope.
+For Markdown-only skill changes, validate frontmatter, links, applicable
+packaging/evals and repo checks. Exports prove bundling on their own platform.
+Apply the [report rules](../SKILL.md#6-verify-and-report) to actual evidence.

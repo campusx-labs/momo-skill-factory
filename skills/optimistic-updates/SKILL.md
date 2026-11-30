@@ -3,215 +3,185 @@ name: optimistic-updates
 license: Momo Skill Factory Restricted Use License 1.0 (see skills/LICENSE in the source catalog)
 description: "Assess, implement, repair, and verify optimistic server updates in React web and React Native apps, including Expo. Use when a server action should feel instant, when optimistic UI disappears during navigation, or when rollback, reconciliation, onMutate, or overlapping writes need repair. Assess an action, screen, module, or whole app, including requests for optimism in SWR, Apollo, or RTK Query. Use existing Convex for Convex data and TanStack Query for other API data. Assess first and obtain approval for concrete changes. Use other workflows for local drafts, loading indicators, or general fetching setup."
 ---
-
 # Optimistic Updates
 
-Show a useful provisional result and reconcile it with authoritative data.
+A valid assessment may recommend no optimistic change.
 
 ## Contract
 
-Follow the consuming repository's instructions. Use native Convex for existing
-Convex-backed records and TanStack Query for other API records. Separate domains
-may have separate supported owners. Bring every affected reader under the
-record's owner, including readers first mounted during the write. Preserve each
-view's shape, membership, and order. Narrow the provisional fields or effects
-when needed and cover all readers of what remains.
+Follow the consuming repo. Use native Convex for existing Convex data and
+TanStack Query for other API data. Separate domains may use separate owners.
+Cover every affected reader, including first mounts. Preserve shape, membership
+and order. Narrow fields or effects while covering all readers of the claim.
 
-After a setup or migration decline, stop every action that depends on it,
-continue independently approved actions, and report what stopped. Resume the
-stopped actions only if the user explicitly reopens the supported approach.
+If setup or migration is declined, stop dependent actions, continue
+independently approved actions, and report what stopped. Resume only if the
+user reopens the supported approach.
 
 Never:
 
-- Edit application code, repair setup, install packages, or migrate readers
-  before approval of the named actions and concrete changes.
-- Use provisional state to claim acceptance (**submitted**, **sent**, or
-  **booked**), mark an invoice **paid**, grant access, claim delivery or fulfillment, or
-  unlock irreversible effects. Wait for confirmation before shipping or
-  fulfilling an order, navigating with a server ID, or starting dependent writes.
-- Give the same affected records two owners or patch a second cache.
-- Work around a declined setup or migration using local state, Context, a
-  custom store, another library, a Convex migration, escalation, or another
-  approval menu.
-- Introduce latency or failure switches into production or use them on live records.
+- Edit app code, repair setup, install packages, or migrate readers before
+  approval of the named actions and changes.
+- Use provisional state to claim acceptance (**paid**, **submitted**, **sent**,
+  **booked**), grant access, confirm delivery or fulfillment, or unlock
+  irreversible effects. Wait for confirmation before shipping, fulfilling,
+  real-ID navigation, or dependent writes.
+- Give the same records two owners or patch a second cache.
+- Bypass declined setup or migration with local state, Context, a store,
+  another library, Convex migration, escalation, or another approval menu.
+- Use latency or failure switches in production or on live records.
 - Report a planned or blocked check as passed.
-- Promise offline durability from an in-memory cache.
+- Promise offline durability from in-memory state.
 
 ## Workflow Checklist
 
 ```markdown
-- [ ] Inspect the target, its data boundaries, and each real write.
-- [ ] Map actions, affected readers, dependencies, and remaining scope in the ledger.
-- [ ] Decide Verdict, Existing optimism, and Next step for each action.
-- [ ] Present the concrete proposal and wait for approval where needed.
-- [ ] Establish the approved foundation and complete any required bounded proof.
-- [ ] Implement one coherent slice and run its focused check. Repeat for approved slices.
-- [ ] Review the diff against the approved plan and resolve in-scope findings.
-- [ ] Run the required final gates on affected targets.
-- [ ] Report outcomes, check evidence, deviations, and how to try the result.
+- [ ] Inspect the executable target and real writes.
+- [ ] Log actions, readers, owners, dependencies, and remaining scope.
+- [ ] Set Verdict, Existing optimism, and Next step for each action.
+- [ ] Present the concrete plan and wait for required approval.
+- [ ] Verify the approved foundation and run any named proof.
+- [ ] Implement each slice and run its focused check.
+- [ ] Review against the approved plan and fix in-scope findings.
+- [ ] Run the required final checks.
+- [ ] Report evidence, deviations, and how to try the result.
 ```
 
 ## 1. Inspect the Scope
 
-Trace event → hook → real write → affected readers. Inventory screen writes.
-Batch modules or apps by data boundary, then rank recommendations. Count a
-write once across list, detail, and header. Use the [dependent-action examples](references/dependent-actions.md)
-for CRUD. Keep a conversation ledger of actions, readers/owner, verdicts,
-dependencies, approval, checks, and remaining scope. Write a separate report
-file only when requested or conventional.
+Trace event → hook → write → readers. Count each write once. Inventory screen
+writes and batch larger scopes by data boundary. Rank actions. See [dependent
+actions](references/dependent-actions.md) for CRUD. Keep a conversation ledger
+with owners/readers, verdicts, dependencies, approval, checks and remaining
+scope. Create a report file only by request or convention.
 
-For each executable app, check its manifest, workspace/lockfile, installed APIs,
-package manager, stable provider/client, ordinary reads/writes, query conventions,
-SSR/native lifecycle, governing instructions, and checks once. Verify ownership
-from actual reads. A factory root, sibling demo, or installed package alone
-cannot establish it.
+Inspect each app's manifest, lockfile/workspace, resolved APIs, package manager,
+client/provider, ordinary reads/writes, keys, SSR/native lifecycle, repo rules
+and checks once. Establish ownership from actual reads. Root packages, sibling
+demos and installed dependencies alone cannot establish it.
 
-For broad work, use independent read-only assessors when the host supports and
-permits them. Otherwise use bounded sequential batches. Give assessors their
-assigned actions, shared context, references, and evidence requirements. They
-must not delegate or edit files. Reconcile findings and keep one writer per
-overlapping slice. Report actual coverage and unassessed scope. Never claim
-app-wide coverage from a sample.
+For broad work use independent read-only assessors if supported and permitted,
+else bounded sequential batches. Share assigned actions, context, references
+and evidence requirements. Assessors neither edit nor delegate. Reconcile
+findings, keep one writer per overlapping slice, and disclose unassessed scope.
+Never claim app-wide coverage from a sample.
 
 ## 2. Decide and Route
 
 Use [assessment](references/assessment.md). Attribute supplied facts and retain
-them unless stronger evidence contradicts them. Give each action three fields.
+them unless stronger evidence contradicts them. Decide three fields per action.
 
 | Verdict | When to use | Next step |
 | --- | --- | --- |
-| **RECOMMEND** | A useful, predictable claim has credible recovery and an evidenced path to cover every affected reader, with any remaining client mechanism or installed library behavior decidable by a bounded local check. | **ready**, **needs setup or migration** (name each dependency), or **needs a proof** (name the local check). |
-| **CONDITIONAL** | An absent or unknown server or contract guarantee controls suitability. | Name the guarantee and [choose one route](#conditional-routes). |
-| **DO NOT RECOMMEND** | The claim remains unsafe or costs more than it helps even with feasible changes, or the benefit is unclear. | Explain why and offer pending feedback. |
-| **NOT APPLICABLE** | The action has no server write, including local drafts, placeholders, and unimplemented write paths. | Name the local behavior or missing write. |
+| **RECOMMEND** | Useful predictable claim, credible recovery, and an evidenced path for every reader. | **ready**, **needs setup or migration**, or **needs a proof**. |
+| **CONDITIONAL** | An absent or unknown server or contract guarantee decides suitability. | Name it and select [one route](#conditional-routes). |
+| **DO NOT RECOMMEND** | Unsafe despite feasible changes, excessive cost, or unclear benefit. | Explain and offer pending feedback. |
+| **NOT APPLICABLE** | No server write, e.g. drafts, placeholders or unimplemented paths. | Name the local behavior or missing write. |
 
-Use **DO NOT RECOMMEND** for an optimistic “Paid” label or fulfillment based
-on a pending payment. Show “Paying…” or “Payment pending” and disable duplicate
-submission until the outcome is known. Show “Paid” or enable fulfillment only
-when the server confirms the corresponding effect.
+Lookup or refetch-and-compare recovers display regardless of the write's
+effect. Inspect the handler or contract. A request body alone does not prove
+the effect. An unknown
+effect controls whether resend is allowed. For an otherwise suitable action,
+use **RECOMMEND, needs a proof** for the effect, client mechanism or installed
+library behavior. A simulated guarantee cannot prove server behavior.
+
+Payment pending warrants “Paying…” or “Payment pending” and a disabled submit
+button. **DO NOT RECOMMEND** optimistic payment confirmation or fulfillment.
 
 ### Conditional Routes
 
-- **Bounded proof** when the guarantee may already exist. Verify the actual
-  server behavior or contract.
-- **Server or contract change** when the guarantee is known to be absent and
-  can be added. Obtain separate approval for the change.
-- **Fallback** when the user declines the change or an infeasible change
-  leaves a useful narrower display-only claim. Use the narrower claim or
-  pending feedback only.
-
-At assessment time, use **DO NOT RECOMMEND** when the change is infeasible
-and no narrower claim is useful.
+- **Bounded proof** when the guarantee may exist. Verify the server behavior.
+- **Server or contract change** when the missing guarantee can be added.
+  Obtain separate approval.
+- **Fallback** after a decline or when a useful narrower display-only claim
+  remains. Use it or pending feedback. If change is infeasible and no narrower
+  claim is useful at assessment time, use **DO NOT RECOMMEND**.
 
 ### Existing Optimism and Next Step
 
-**Existing optimism** describes the current layer independently of the verdict.
+Choose **none**, **present, sound** (supported by evidence), **present, needs
+repair** (name defect/fix), or **present, unsafe (remove)** (contract violation
+without safe repair). Repair or remove existing layers. Never add a second
+optimistic layer for a write.
 
-- **none** — the write has no provisional result.
-- **present, sound** — evidence supports the current behavior.
-- **present, needs repair** — name the coverage or lifecycle defect and its repair.
-- **present, unsafe (remove)** — name the Contract violation when safe repair is unavailable.
+Order readiness dependencies, e.g. **needs setup, then a proof**. Name each.
+Setup covers packages, providers or owner migration. Name same-owner read
+hooks as implementation. Check results establish verification.
 
-Repair or remove the existing layer when changes are needed. Never add a second
-optimistic layer for the same write.
-
-**Next step** describes readiness. Use **RECOMMEND** with **needs a proof** when
-a bounded local check can resolve a client mechanism gap or verify the installed
-library's runtime behavior. Setup covers package or provider changes and
-migrating readers to another owner. Adding or refactoring a shared read hook
-within the existing owner belongs to implementation. Name it in the plan.
-List steps in order when they depend on each other,
-for example **needs setup, then a proof**. Name each dependency even when the
-next immediate step is a proof. A simulated guarantee does not establish what
-the server provides. Check results establish verification.
-
-| Actual data path | Route |
+| Read path | Route |
 | --- | --- |
-| Native Convex, Convex adapter, or broken Convex setup | [Convex](references/convex.md). Use native optimism and establish adapter propagation where relevant. |
-| Ordinary API data with a working TanStack owner | [TanStack](references/tanstack.md). Reuse the verified client and shared readers. |
-| Ordinary API data in fetch hooks, another client, framework loaders, or broken setup | [TanStack foundation](references/tanstack.md#required-migration). Plan adoption or repair and migrate the affected readers as needed. |
-| Same affected records split across owners | Establish one supported path and prove read coverage. Use the verdict rules above for unresolved facts. |
+| Convex, adapter, or broken Convex setup | [Native Convex](references/convex.md). Verify adapter propagation. |
+| Ordinary API with working TanStack | [TanStack](references/tanstack.md) on the verified owner. |
+| Other ordinary API owner, loaders, or broken setup | [TanStack foundation](references/tanstack-setup.md) for repair or affected-reader migration. |
+| Same records split across owners | Establish one supported owner and prove coverage. Apply the verdict rules. |
 
-Keep foundation work scoped to eligible actions and their affected records.
-Do not install Convex as an alternative owner for ordinary API data.
+Scope foundation work to eligible records. Do not move ordinary API data to Convex.
 
 ## 3. Propose and Obtain Approval
 
-Rank recommendations and suggest a first set. Offer required TanStack migration
-or stopping dependent actions. Reuse approval for the concrete plan. Report
-and stop for assessment-only requests or when no change is suitable. Ask for
-evidence or access if it controls the proposal.
+Rank recommendations and suggest a first set. Offer required migration or
+stopping dependent actions. Reuse existing approval that covers the concrete
+plan. Report and stop for assessment only or no suitable change. Ask for
+missing evidence or access if it controls the plan. Select the
+[review mode](references/review.md) before approval.
 
 ```markdown
 ## Optimistic update assessment
 
 | Action | Readers | Owner | Existing | Verdict | Evidence | Next step |
 | --- | --- | --- | --- | --- | --- | --- |
-| <write> | <including new readers> | <actual client> | <state> | <label> | <file:line or supplied evidence> | <readiness or one route; dependencies> |
+| <write> | <including first mounts> | <client> | <state> | <label> | <file:line or supplied fact> | <readiness or one route and dependencies> |
 
-- **Recommended order and first set** — <ranked actions and why this set comes first>
-- **Provisional claim and effects that wait** — <what appears early and what needs confirmation>
-- **Keys/functions and files** — <shapes, argument variants, affected paths and approved edit boundaries>
-- **Packages and migration** — <compatibility, providers, migration size, preserved behavior, and migrate-or-stop choice if needed>
-- **Recovery and overlap** — <canonical result and ID, rejection, unknown outcome, retry input, refetch, overlap and dependent actions>
-- **Verification plan** — <baseline, proof if needed, focused checks, exact target commands and platforms. For needs a proof, name files, commands and the pass condition>
-- **Unknowns** — <missing evidence, hypothesis, approved files/commands and pass condition for a proof>
-- **Review mode and token cost** — <selected mode, estimated token cost or unknown, optional second reviewer if justified>
+- **Recommended order and first set** — <rank and reason>
+- **Claims and effects that wait** — <early result and confirmation requirements>
+- **Keys, functions and files** — <shapes, variants, change boundaries>
+- **Setup and migration** — <packages, compatibility, providers, preserved behavior, migrate or stop>
+- **Recovery** — <canonical result/ID, rejection, unknown outcome, retry, refetch, overlap and dependent actions>
+- **Verification** — <baseline, focused/final commands and platforms>
+- **Unknowns and proof** — <hypothesis, files, commands and pass condition>
+- **Review mode and token cost** — <mode, estimate or unknown, optional second reviewer>
 
 Approve which actions?
 ```
 
-Example of an action that needs no implementation:
+Example row: Rename | list, detail, header | Task QueryClient | present, sound |
+RECOMMEND | supplied trace covers first mount and recovery | ready, no edits.
 
-| Action | Readers | Owner | Existing | Verdict | Evidence | Next step |
-| --- | --- | --- | --- | --- | --- | --- |
-| Rename task | List, detail, header, including first mount | Task QueryClient | present, sound | RECOMMEND | Supplied runtime trace shows pending visibility, canonical success and rejection recovery in all three views | ready (keep existing behavior, no edits) |
-
-For **needs a proof**, name the disposable proof's files, commands, and observable
-pass condition in the action's proposal. Approval of that action authorizes
-the proof and the named implementation if it passes. Continue on a pass without
-asking again. If the user limits approval to the proof, stop at its result.
-On a failed or blocked proof, report and reassess. Reassess a narrower claim
-before proposing it. Skill invocation alone authorizes assessment.
+For **needs a proof**, name disposable proof files, commands and pass condition.
+Approval of the action covers proof and named implementation on a pass.
+Continue without asking again. Respect proof-only approval. On failure or
+blockage, report and reassess. Reassess a narrower claim before proposing it.
+Invocation authorizes assessment alone.
 
 ## 4. Implement in Slices
 
-Read the one matching example and the
-[focused check and repair loop](references/verification.md#focused-check-and-repair).
+Read the matching example for each action and [focused checks](references/verification.md#focused-check-and-repair).
 
-| Owner | Implementation patterns |
+| Owner | Worked examples |
 | --- | --- |
-| [TanStack Contents](references/tanstack.md#contents) | [Start with explicit favorite](references/tanstack-examples/toggle.md), [pending rename](references/tanstack-examples/pending-rename.md), [cache patch](references/tanstack-examples/cache-patch.md), [create](references/tanstack-examples/create.md), [test controls](references/tanstack-examples/dev-controls.md) |
-| [Convex Contents](references/convex.md#contents) | [Rename](references/convex-examples/rename.md), [toggle](references/convex-examples/toggle.md), [paginated create](references/convex-examples/paginated-create.md), [delete](references/convex-examples/delete.md) |
+| [TanStack](references/tanstack.md#contents) | [Favorite first](references/tanstack-examples/toggle.md), [pending rename](references/tanstack-examples/pending-rename.md), [cache patch](references/tanstack-examples/cache-patch.md), [create](references/tanstack-examples/create.md), [test controls](references/tanstack-examples/dev-controls.md) |
+| [Convex](references/convex.md#contents) | [Rename](references/convex-examples/rename.md), [toggle](references/convex-examples/toggle.md), [paginated create](references/convex-examples/paginated-create.md), [delete](references/convex-examples/delete.md) |
 
-Verify ordinary reads, writes, errors, and navigation after approved foundation
-work and before adding optimism. Use installed APIs and keep shared behavior in
-the owning read/mutation layer. Follow application conventions. Complete and
-check the smallest coherent action or tightly coupled behavior before expanding.
+Verify normal reads, writes, errors and navigation after foundation work.
+Use installed APIs and app conventions. Keep shared behavior with its owner.
+Complete and check one action or coupled slice before expanding.
 
 ## 5. Review the Approved Plan
 
-Use the [approved-plan review](references/review.md) after implementation,
-within the approved mode and token cost.
+Use the [review checklist](references/review.md) within the approved mode and cost.
 
 ## 6. Verify and Report
 
-Apply the [final gates](references/verification.md#final-gates). Report any
-unresolved and unassessed scope. Attribute provided evidence to its source.
+Run [final gates](references/verification.md#final-gates). Attribute evidence and
+report remaining scope with the [report template](references/report.md).
 
-- **ASSESSED, NO CHANGES** — assessment only, awaiting or declined approval, or
-  no change suitable.
-- **IMPLEMENTED, VERIFIED** — all required checks passed for the stated
-  platform coverage.
-- **IMPLEMENTED, VERIFICATION FAILED** — at least one required check ran and
-  failed. This takes precedence over blocked checks.
-- **IMPLEMENTED, VERIFICATION BLOCKED** — required evidence is missing and
-  executed required checks passed. A required unchecked platform is blocked.
+- **ASSESSED, NO CHANGES** — assessment only, awaiting/declined approval, or no suitable change.
+- **IMPLEMENTED, VERIFIED** — all required checks passed for the stated platforms.
+- **IMPLEMENTED, VERIFICATION FAILED** — a required check failed. Takes precedence over blocked.
+- **IMPLEMENTED, VERIFICATION BLOCKED** — missing required evidence without an executed failure. Includes unchecked required platforms.
 
-Use the [report template](references/report.md) for deviations, review, checks,
-and manual handoff. Attribute a user's report when it verifies a blocked check.
+Attribute manual results, e.g. “iOS: verified by user report.”
 
 ## Maintaining This Skill
 
-Read the [evaluation procedure](evals/README.md) before changing the skill or
-its evaluations. Load those resources only for maintenance.
+Use the [evaluation procedure](evals/README.md) only for maintenance.
