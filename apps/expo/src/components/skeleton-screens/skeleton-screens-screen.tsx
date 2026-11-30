@@ -4,13 +4,12 @@ import type {
 	VideoCategory,
 } from "@momo/contracts/skeleton-screens";
 import { useIsFetching, useQueryClient } from "@tanstack/react-query";
-import { useNavigation } from "expo-router";
-import { DrawerActions } from "expo-router/react-navigation";
 import { type ComponentRef, useRef, useState } from "react";
 import { Platform, useWindowDimensions } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Button, ScrollView, View } from "@/components/ui/tailwind-controls";
 import { Text } from "@/components/ui/text";
+import type { ToolDrawerTriggerHandle } from "@/components/ui/tool-drawer.types";
 import {
 	defaultLoadingSettings,
 	type LoadingSettings,
@@ -18,6 +17,7 @@ import {
 import { videoKeys } from "@/constants/skeleton-screens/query-keys";
 import { useVideoFeed } from "@/hooks/skeleton-screens/use-video-feed";
 import { useVideoOnline } from "@/hooks/skeleton-screens/use-video-online";
+import { useDrawerOpener } from "@/hooks/use-drawer-opener";
 import { createSimulationRun } from "@/lib/skeleton-screens/simulation-run";
 import { DemoControls } from "./demo-controls";
 import { FeedState } from "./feed-state";
@@ -48,7 +48,8 @@ export default function SkeletonScreensScreen() {
 	const [settingsOpen, setSettingsOpen] = useState(false);
 	const [selectedVideo, setSelectedVideo] = useState<Video | null>(null);
 
-	const navigation = useNavigation();
+	const openSkillDrawer = useDrawerOpener();
+	const settingsTrigger = useRef<ToolDrawerTriggerHandle | null>(null);
 	const client = useQueryClient();
 	const insets = useSafeAreaInsets();
 	const { width } = useWindowDimensions();
@@ -102,8 +103,9 @@ export default function SkeletonScreensScreen() {
 		setSettings((current) => ({ ...current, [key]: value }));
 	}
 
-	function openDrawer() {
-		navigation.dispatch(DrawerActions.openDrawer());
+	function openDrawerFromSettings() {
+		// The settings sheet has closed; return focus to its trigger afterwards.
+		openSkillDrawer(() => settingsTrigger.current);
 	}
 
 	function replay() {
@@ -211,7 +213,6 @@ export default function SkeletonScreensScreen() {
 				onCloseSearch={clearSearch}
 				onRefresh={refresh}
 				onOpenSettings={() => setSettingsOpen(true)}
-				onOpenDrawer={openDrawer}
 			/>
 			{feedVisible && !profile && (
 				<CategoryRail
@@ -315,13 +316,16 @@ export default function SkeletonScreensScreen() {
 				settings={settings}
 				onChange={updateSetting}
 				onReplay={replay}
-				onOpenDrawer={openDrawer}
+				onOpenDrawer={openDrawerFromSettings}
 				trigger={
 					<VideoNavigation
 						tab={
 							tab === "home" && (settingsOpen || searchOpen) ? undefined : tab
 						}
 						settingsOpen={settingsOpen}
+						settingsTriggerRef={(target) => {
+							settingsTrigger.current = target;
+						}}
 						onNavigate={(next) =>
 							next === "home" ? showHome() : navigate(next)
 						}

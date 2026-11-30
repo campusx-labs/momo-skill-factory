@@ -13,6 +13,7 @@ import {
 	setups,
 	speeds,
 } from "@/constants/skeleton-screens/demo";
+import { useDesktopLayout } from "@/hooks/use-desktop-layout";
 
 type Props = {
 	open: boolean;
@@ -37,6 +38,8 @@ export function DemoControls({
 	trigger,
 }: Props) {
 	const openDrawerAfterClose = useRef(false);
+	// Desktop keeps the skill drawer visible as a rail.
+	const isDesktop = useDesktopLayout();
 
 	function handleOpenChange(next: boolean) {
 		if (next) openDrawerAfterClose.current = false;
@@ -78,13 +81,17 @@ export function DemoControls({
 					>
 						Loading experience
 					</Text>
-					<Button
-						aria-label="Open drawer"
-						onPress={handleDrawerRequest}
-						className="w-11 p-0"
-					>
-						<PanelLeft size={22} />
-					</Button>
+					{isDesktop ? (
+						<View className="w-11" />
+					) : (
+						<Button
+							aria-label="Open drawer"
+							onPress={handleDrawerRequest}
+							className="w-11 p-0"
+						>
+							<PanelLeft size={22} />
+						</Button>
+					)}
 				</View>
 			}
 		>
