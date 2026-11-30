@@ -1,13 +1,14 @@
 # TanStack rename and pending readers
 
-Reuse the scoped mutation key across every reader. This overlay leaves query
-data authoritative. Adapt the ID, canonical title, error UI and refresh behavior.
+Share the pending overlay across readers. Adapt keys and error UI.
 
 ```ts
 import { useMutation, useMutationState, useQuery, useQueryClient } from "@tanstack/react-query";
 
 type Task = { id: string; title: string };
 const listKey = ["tasks"] as const;
+const summaryKey = ["tasks", "summary"] as const;
+const detailKey = (id: string) => ["task", id] as const;
 const renameKey = ["tasks", "rename"] as const;
 
 export function useRename(write: (input: Task) => Promise<Task>) {
@@ -16,10 +17,16 @@ export function useRename(write: (input: Task) => Promise<Task>) {
     mutationKey: renameKey,
     mutationFn: write,
     onSuccess: saved => {
-      client.setQueryData<Task[]>(listKey, rows =>
-        rows?.map(task => task.id === saved.id ? {...task, title: saved.title} : task));
+      const patch = (task: Task) => task.id === saved.id ? {...task, title: saved.title} : task;
+      for (const key of [listKey, summaryKey]) {
+        client.setQueryData<Task[]>(key, rows => rows?.map(patch));
+      }
+      client.setQueryData<Task>(detailKey(saved.id), task => task && patch(task));
     },
-    onSettled: () => client.invalidateQueries({queryKey: ["tasks"]}),
+    onSettled: (_saved, _error, {id}) => {
+      void client.invalidateQueries({queryKey: listKey});
+      void client.invalidateQueries({queryKey: detailKey(id)});
+    },
   });
   function rename(input: Task) {
     if (client.isMutating({
@@ -44,7 +51,7 @@ export function useSummary(load: () => Promise<Task[]>) {
   const client = useQueryClient();
   const previewTitle = usePreviewTitles();
   const summary = useQuery({
-    queryKey: ["tasks", "summary"], queryFn: load,
+    queryKey: summaryKey, queryFn: load,
     initialData: () => client.getQueryData<Task[]>(listKey),
     initialDataUpdatedAt: () => client.getQueryState(listKey)?.dataUpdatedAt,
   });
@@ -52,10 +59,6 @@ export function useSummary(load: () => Promise<Task[]>) {
 }
 ```
 
-The initial seed is for a compatible complete Summary only. In other cases,
-preserve loading until the query resolves and apply the pending overlay to the
-result. Reuse the projection in the ordinary list and detail hooks also.
-Update canonical title fields in all other existing caches if their query keys
-are outside the invalidation boundary. Enable concurrent writes across IDs and
-remove only the rejected ID’s draft overlay. Observe a newly mounted reader while
-its stale request is held open.
+Seed only a compatible complete Summary. Keep other query shapes and project
+titles in all readers. While refetch is held open, check immediate rejection and
+canonical titles in reopened cached readers after success.

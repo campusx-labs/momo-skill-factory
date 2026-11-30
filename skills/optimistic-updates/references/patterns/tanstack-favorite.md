@@ -1,8 +1,7 @@
 # TanStack set-to-value favorite
 
-Use for complete lists and canonical set-to-value responses. Project the
-QueryClient's pending operations across list, detail, and count. Remove any
-superseded optimism.
+Use with canonical set-to-value responses and known aggregate membership.
+Replace superseded optimism.
 
 ```ts
 import { useMutation, useMutationState, useQueryClient } from "@tanstack/react-query";
@@ -12,6 +11,7 @@ type SetFavorite = Pick<Task, "id" | "favorite">;
 const key = ["tasks", "set-favorite"] as const;
 const listKey = ["tasks"] as const;
 const detailKey = (id: string) => ["task", id] as const;
+const countKey = ["favorite-count"] as const;
 
 export function usePendingFavorites() {
   const writes = useMutationState({
@@ -25,8 +25,9 @@ export function previewFavorite(task: Task, pending: ReadonlyMap<string, boolean
   return { ...task, favorite: pending.get(task.id) ?? task.favorite };
 }
 
-export function previewCount(list: readonly Task[], pending: ReadonlyMap<string, boolean>) {
-  return list.filter(task => previewFavorite(task, pending).favorite).length;
+export function previewCount(count: number, rows: readonly Task[], pending: ReadonlyMap<string, boolean>) {
+  return rows.reduce((n, task) => n + Number(previewFavorite(task, pending).favorite)
+    - Number(task.favorite), count);
 }
 
 export function useFavorite(write: (input: SetFavorite) => Promise<SetFavorite>) {
@@ -35,14 +36,18 @@ export function useFavorite(write: (input: SetFavorite) => Promise<SetFavorite>)
     mutationKey: key,
     mutationFn: write,
     onSuccess: ({id, favorite}) => {
+      const before = client.getQueryData<Task[]>(listKey)?.find(task => task.id === id);
+      if (before) client.setQueryData<number>(countKey, count =>
+        count === undefined ? undefined : count + Number(favorite) - Number(before.favorite));
       const patch = (task: Task) => task.id === id ? {...task, favorite} : task;
       client.setQueryData<Task[]>(listKey, list => list?.map(patch));
       client.setQueryData<Task>(detailKey(id), task => task && patch(task));
     },
-    onSettled: () => Promise.all([
-      client.invalidateQueries({queryKey: listKey}),
-      client.invalidateQueries({queryKey: ["task"]}),
-    ]),
+    onSettled: () => {
+      void client.invalidateQueries({queryKey: listKey});
+      void client.invalidateQueries({queryKey: ["task"]});
+      void client.invalidateQueries({queryKey: countKey});
+    },
   });
   function setFavorite(input: SetFavorite) {
     if (client.isMutating({
@@ -55,11 +60,9 @@ export function useFavorite(write: (input: SetFavorite) => Promise<SetFavorite>)
 }
 ```
 
-Every write entry uses the same per-ID gate. Feed list and detail reads through
-`previewFavorite`; the count reader subscribes to the same complete list and
-pending operations. Preserve filtered membership and order when projecting.
-The failed operation drops from pending state without restoring a shared snapshot.
-Do not derive an aggregate from incomplete pages. If the transport cannot
-distinguish rejection from an unknown result, use authoritative reconciliation
-before enabling another write of that record. Check two different IDs overlap
-and one rejection moves a count of two back to one.
+Use the same per-ID gate and `previewFavorite` in every favorite reader. Keep
+each query, including stats. Add pending deltas for matching rows to the reader's
+confirmed count. Derive a count from the list only if it owns the aggregate.
+Patch confirmed counts only with known membership and prior values.
+Hold refetch open: one rejected write must disappear immediately while another
+ID stays pending. Reconcile unknown outcomes before another write of that ID.
