@@ -18,13 +18,28 @@ evidence below.
    actors. Treat a uniqueness precheck as a prediction. Only a server
    reservation or accepted write establishes the claimed guarantee.
 5. Establish success, definitive rejection, unknown-outcome reconciliation, and
-   safe retry. Retain the original retry input. A timeout may follow a committed
-   write. Use authoritative lookup or evidenced idempotency before replaying.
-   Normalizing a display name is compatible with previewing it. Idempotency
-   concerns repeated server effects after an uncertain outcome.
+   safe retry using [write repeatability](#recover-unknown-outcomes). Retain the
+   original retry input. Normalizing a display name is compatible with previewing it.
 6. Reuse boundary-level evidence for owners, versions and tools. Establish
    eligibility, recovery, and a conflict policy per write. An approved,
    attributed runtime trace can establish suitability alongside source evidence.
+
+## Recover Unknown Outcomes
+
+A timeout may follow a committed write. Choose recovery by what the write does.
+
+- **Repeatable set-to-value.** Sending the complete desired field value, such
+  as `PUT {favorite: true}` or `PATCH {title: "X"}`, is safe to repeat when
+  setting the field is the whole effect. Refetch the authoritative record and
+  reconcile to its current value, or resend the same desired value under the
+  existing conflict policy. Keep newer intent intact. This client-side
+  recovery needs no operation ID or server or contract change. A refetch
+  establishes current state. Reserve acceptance claims for confirmed writes.
+- **Non-repeatable effect.** For creates without a request ID, increments,
+  invert-style updates, or payments, use authoritative outcome lookup or replay
+  only with evidenced deduplication. If neither is available, use the
+  [CONDITIONAL server or contract change route](../SKILL.md#conditional-routes)
+  when a guarantee can be added.
 
 ## Ownership and Readers
 

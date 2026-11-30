@@ -72,9 +72,9 @@ Preserve existing local/global callbacks and their ordering.
    If the projection selects pending mutations, start revalidation in the
    background and keep local and global callbacks on rejection free of awaited
    work. v5 leaves the mutation pending until the error and settled callbacks finish.
-   Reconcile unknown outcomes through the authoritative contract and keep
-   conflicting writes gated while unresolved. Do not retry a confirmed write
-   after a client reconciliation failure.
+   Use [write repeatability](assessment.md#recover-unknown-outcomes) to
+   reconcile unknown outcomes. Keep conflicting writes gated while unresolved.
+   Do not retry a confirmed write after a client reconciliation failure.
 3. `onSuccess`: apply canonical fields and IDs in operation order. Make
    committed results visible before removing the pending layer and await any
    required read reconciliation. Keep acceptance distinct from client reconciliation.
@@ -104,10 +104,11 @@ record. An approved read policy covers first mounts and protects in-flight
 patches from refetches. Names affect neither membership nor order.
 
 **Adapt:** use the app's scoped keys, shared per-record gate and transport.
-`renameWithResolvedOutcome` confirms acceptance (returning canonical name) or
-rejects definitively, resolving ambiguity inside the operation. Mark the cached
-field with the operation's unique token. Other writers of that field replace
-the marker with their own update. Use a fresh input object for each attempt.
+`renameTask` sends the desired name and returns the canonical name. For a lost
+response, [refetch the task or resend that name](assessment.md#recover-unknown-outcomes)
+under the same gate. Use rollback for definitive rejection. Mark the cached
+field with a client-only patch token. Other writers of that field replace the
+marker with their own update. Use a fresh input object for each attempt.
 Keep `reportReadError` non-throwing. Where
 incoming reads can overwrite pending values, use the
 [pending projection](#pending-read-projection) as the owner-level solution.
@@ -119,14 +120,15 @@ import { useMutation, useQueryClient, type QueryKey } from "@tanstack/react-quer
 import { useRef } from "react";
 
 type Task = { id: string; name: string; renameToken?: string | undefined };
-type Rename = { id: string; name: string; operationId: string };
+type Rename = { id: string; name: string };
+type RenameOperation = Rename & { patchToken: string };
 
 export function usePatchTaskRename(
-  renameWithResolvedOutcome: (input: Rename) => Promise<{ name: string }>,
+  renameTask: (input: Rename) => Promise<{ name: string }>,
   reportReadError: (error: unknown) => void,
 ) {
   const client = useQueryClient();
-  const accepted = useRef(new WeakSet<Rename>()).current;
+  const accepted = useRef(new WeakSet<RenameOperation>()).current;
   const reads = { queryKey: ["tasks"] };
   const lists = { queryKey: ["tasks", "list"] };
   const detail = (id: string) => ["tasks", "detail", id] as const;
@@ -135,13 +137,13 @@ export function usePatchTaskRename(
 
   return useMutation({
     mutationKey: ["rename-task"],
-    mutationFn: async (input: Rename) => {
-      const saved = await renameWithResolvedOutcome(input);
+    mutationFn: async (input: RenameOperation) => {
+      const saved = await renameTask({ id: input.id, name: input.name });
       accepted.add(input);
       return saved;
     },
     retry: false,
-    onMutate: async ({ id, name, operationId }) => {
+    onMutate: async ({ id, name, patchToken }) => {
       await client.cancelQueries(reads);
       const saved = new Map<QueryKey, string>();
       for (const [key, rows] of client.getQueriesData<Task[]>(lists)) {
@@ -150,7 +152,7 @@ export function usePatchTaskRename(
       }
       const detailName = client.getQueryData<Task>(detail(id))?.name;
       const patch = (task: Task) =>
-        task.id === id ? { ...task, name, renameToken: operationId } : task;
+        task.id === id ? { ...task, name, renameToken: patchToken } : task;
       client.setQueriesData<Task[]>(lists, (rows) => rows?.map(patch));
       client.setQueryData<Task>(detail(id), (task) => task && patch(task));
       return { saved, detailName };
@@ -163,7 +165,7 @@ export function usePatchTaskRename(
       }
       if (!snapshot) return;
       const restore = (task: Task, previousName: string) =>
-        task.id === input.id && task.renameToken === input.operationId
+        task.id === input.id && task.renameToken === input.patchToken
           ? { ...task, name: previousName, renameToken: undefined }
           : task;
       for (const [key, previousName] of snapshot.saved) {
@@ -179,10 +181,10 @@ export function usePatchTaskRename(
       }
       void revalidate();
     },
-    onSuccess: async ({ name }, { id, operationId }) => {
+    onSuccess: async ({ name }, { id, patchToken }) => {
       try {
         const confirm = (task: Task) =>
-          task.id === id && task.renameToken === operationId
+          task.id === id && task.renameToken === patchToken
             ? { ...task, name, renameToken: undefined }
             : task;
         client.setQueriesData<Task[]>(lists, (rows) => rows?.map(confirm));
@@ -209,7 +211,9 @@ the accepted write after success (read-your-writes). If reads lag, prove how to
 recognize that they have caught up before clearing the pending layer. A shared
 gate serializes conflicting writes per task. Use the same mutation key for the
 owning mutation and all readers. Apply the projection before filtering, sorting,
-or deriving values. The transport resolves ambiguity before settling.
+or deriving values. If `renameTask` loses a response, [refetch the authoritative
+task or resend the same name](assessment.md#recover-unknown-outcomes) within
+the current conflict policy.
 
 This example requires non-throwing post-commit callbacks, including global
 `MutationCache` callbacks, and a non-throwing `reportReadError`. With fallible
@@ -289,7 +293,7 @@ export function useTaskList(getTasks: (signal: AbortSignal) => Promise<Task[]>) 
 }
 
 export function useProjectTaskRename(
-  renameWithResolvedOutcome: (input: Rename) => Promise<Task>,
+  renameTask: (input: Rename) => Promise<Task>,
   reportReadError: (error: unknown) => void,
 ) {
   const client = useQueryClient();
@@ -299,7 +303,7 @@ export function useProjectTaskRename(
 
   return useMutation({
     mutationKey: projectRenameKey,
-    mutationFn: renameWithResolvedOutcome,
+    mutationFn: renameTask,
     retry: false,
     onError: () => {
       void revalidate();
@@ -341,9 +345,10 @@ order are independent of `done`. Apply the projection wherever the field
 appears. For an invert button, derive the explicit next value from the latest
 projection at click time. A value captured from the last render can miss an
 intent queued between renders. Read the shared latest intent synchronously or
-gate clicks if that can happen. The transport resolves unknown outcomes before
-the next write runs. Keep local and global rejection callbacks free of awaited
-work. Keep `reportReadError` non-throwing.
+gate clicks if that can happen. If `setDone` loses a response, [refetch the task
+or resend the same boolean](assessment.md#recover-unknown-outcomes) under the
+same scope. Keep local and global rejection callbacks free of awaited work.
+Keep `reportReadError` non-throwing.
 
 ```ts
 import { useMutation, useMutationState, useQueryClient } from "@tanstack/react-query";
@@ -368,7 +373,7 @@ export function usePendingDone(id: string, base: boolean): boolean {
 
 export function useToggleTask(
   id: string,
-  setDoneWithResolvedOutcome: (id: string, done: boolean) => Promise<Task>,
+  setDone: (id: string, done: boolean) => Promise<Task>,
   reportReadError: (error: unknown) => void,
 ) {
   const client = useQueryClient();
@@ -379,7 +384,7 @@ export function useToggleTask(
   return useMutation({
     mutationKey: toggleKey(id),
     scope: { id: `task:${id}` },
-    mutationFn: (done: boolean) => setDoneWithResolvedOutcome(id, done),
+    mutationFn: (done: boolean) => setDone(id, done),
     retry: false,
     onError: () => {
       void revalidate(); // let rejection remove this operation before the GET returns
@@ -420,8 +425,11 @@ membership/count rules. Use the parent's existing route intent/focus guard.
 A known confirmed row does not establish the contents of an unloaded list.
 For creation before list load, keep that row separately by request ID under the
 same owner until an authoritative list includes it.
-This example assumes an authoritative newest-first sequence, read-your-writes
-after acceptance, and a transport resolving ambiguous results before settlement.
+This example assumes an authoritative newest-first sequence and read-your-writes
+after acceptance. For a lost create response, `createTask` looks up the outcome
+if supported or [resends the same request ID under the server's deduplication
+contract](assessment.md#recover-unknown-outcomes). Keep unresolved outcomes
+distinct from rejection.
 
 ```ts
 import { useMutation, useMutationState, useQueryClient, type QueryClient } from "@tanstack/react-query";
@@ -457,13 +465,13 @@ export function useTaskRows(saved: SavedTask[]): TaskRow[] {
 }
 
 export function useCreateTask(
-  createWithResolvedOutcome: (attempt: Attempt) => Promise<SavedTask>,
+  createTask: (attempt: Attempt) => Promise<SavedTask>,
   reportReadError: (error: unknown) => void,
 ) {
   const client = useQueryClient();
   return useMutation({
     mutationKey: createKey,
-    mutationFn: createWithResolvedOutcome,
+    mutationFn: createTask,
     retry: false,
     onSuccess: async (created) => {
       try {
