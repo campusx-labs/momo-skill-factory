@@ -94,8 +94,12 @@ them. Give each action three fields.
   server behavior or contract.
 - **Server or contract change** when the guarantee is known to be absent and
   can be added. Obtain separate approval for the change.
-- **Fallback** when the required change is declined or infeasible. Use a
-  narrower display-only claim or pending feedback only.
+- **Fallback** when the user declines the change or an infeasible change
+  leaves a useful narrower display-only claim. Use the narrower claim or
+  pending feedback only.
+
+At assessment time, use **DO NOT RECOMMEND** when the change is infeasible
+and no narrower claim is useful.
 
 ### Existing Optimism and Next Step
 
