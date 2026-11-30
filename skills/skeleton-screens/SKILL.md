@@ -143,10 +143,29 @@ web and native need not share identical rendering code. Verify them separately.
 
 ## 3. Propose the Concrete Change and Obtain Approval
 
-Briefly name the regions/states, affected components and consumers, shared layout
-owner, placeholder reuse or additions, data-state mapping, and focused verification.
-Include any dependencies or structural changes and their compatibility evidence. Consolidate
-related recommendations into one reviewable proposal for the requested scope.
+Use the verdict labels from §2 exactly, one row per region and lifecycle. Present
+one proposal for the requested scope:
+
+```markdown
+## Skeleton assessment: <experience/screen/module/app>
+
+| Region | Lifecycle | Verdict | Evidence | Proposed change |
+| --- | --- | --- | --- | --- |
+| <region> | <initial / refresh / pagination / media / …> | <label> | <file:line or supplied fact> | <change, or "none: reason"> |
+
+- **Shared layout owner:** <component or frame to extract>
+- **Placeholders:** <reused / new lightweight components>
+- **State mapping:** <which states show, keep, or end placeholders>
+- **Affected consumers:** <other screens using changed components>
+- **Dependencies or structural changes:** <none, or package and compatibility evidence>
+- **Verification plan:** <behavior cases and repository checks>
+- **Unknowns:** <missing evidence and how to resolve it>
+
+Approve which rows to implement?
+```
+Omit rows the user did not ask about. A source-only or screenshot assessment marks
+evidence as provisional.
+
 Ask for approval and wait before application changes unless existing authorization
 covers the concrete plan. Implement only approved regions; a declined proposal
 ends with no application changes. If no change is suitable, explain why and stop.
@@ -199,6 +218,17 @@ platform attribution. A failed required check means implementation is not fully
 verified; missing runtime access leaves runtime claims blocked even if static
 checks pass. Do not equate a web build with native behavior or a scaffold with a
 working loading experience.
+
+End with one overall status, as in the region table plus:
+
+- **ASSESSED, NO CHANGES**: proposal only, or approval declined.
+- **IMPLEMENTED, VERIFIED**: every required check passed.
+- **IMPLEMENTED, VERIFICATION FAILED**: a required check ran and failed.
+- **IMPLEMENTED, VERIFICATION BLOCKED**: required evidence could not be collected.
+
+For implemented work, list each check as passed, failed, blocked, or not applicable
+with its platform, and list **deviations from the approved plan** (for example, an
+added display delay) with the reason.
 
 When cost is requested, report available per-run usage and tool counts with their
 source; missing tokens or billing data remain unknown, not zero. Respect supplied

@@ -51,7 +51,7 @@ coverage separate; a web export does not prove native behavior.
 
 ## Reporting
 
-Report suitability, implementation status, and verification separately. For each
+Use the report format and status labels in SKILL.md §5. For each
 required check record passed, failed, blocked, or not applicable, with its command
 or observed evidence and platform. Attribute user-supplied observations. Missing
 runtime tooling blocks runtime claims, not useful code inspection or scoped fixes.
