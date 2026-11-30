@@ -1,0 +1,4 @@
+interface:
+  display_name: "Skeleton Screens"
+  short_description: "Assess, implement, and repair skeleton loading with approval"
+  default_prompt: "Use $skeleton-screens to assess this spinner, blank area, or broken loading placeholder. Propose changes for my approval before implementing and verifying them."
