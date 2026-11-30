@@ -54,6 +54,32 @@ focus, expose busy state where appropriate, and provide one concise region statu
 Avoid competing announcements from every list item or animation loop. Verify
 VoiceOver/TalkBack behavior for the platforms actually exercised.
 
+Mount the status element before loading starts and change only its text.
+Android announces changes to a mounted `accessibilityLiveRegion` (or `aria-live`); iOS has no live
+regions, so announce the start and end with `AccessibilityInfo.announceForAccessibility`
+when that wait needs announcing. On React Native Web the same element renders as
+an ARIA live region, so the web rules also apply.
+
+Lay placeholder rows out in plain `View`s. Do not render a placeholder strip in a
+`ScrollView` or `FlatList`: on web it becomes a focusable scroll container inside
+the hidden group.
+
+```tsx
+// One group owns hidden state and the only animation for this reveal.
+<View style={styles.feed}>
+  <Text accessibilityLiveRegion="polite" style={styles.visuallyHidden}>
+    {isInitialLoading ? "Loading posts" : ""}
+  </Text>
+  {isInitialLoading ? (
+    <PlaceholderGroup>
+      <FeedLayout header={<StripSkeleton />} items={placeholderKeys.map((k) => <PostSkeleton key={k} />)} />
+    </PlaceholderGroup>
+  ) : (
+    <FeedLayout header={<Strip entries={data.strip} />} items={data.posts.map((p) => <Post key={p.id} post={p} />)} />
+  )}
+</View>
+```
+
 Prefer the installed animation system's efficient path for opacity/transform
 effects when supported. Avoid per-frame React updates and layout animations for
 large placeholder lists. Profile on an available representative device; do not

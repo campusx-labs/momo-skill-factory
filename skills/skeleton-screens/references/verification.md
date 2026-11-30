@@ -39,7 +39,7 @@ accurately.
 | Pagination | Existing items, keys, and scroll remain stable; loading is at the correct edge |
 | Media | Available text can render; reserved media frame handles load and failure without indefinite shimmer |
 | Empty/error/offline | Placeholder ends according to actual state; empty differs from error; recovery is usable |
-| Accessibility | Shapes are skipped, status is concise, busy clears, and focus remains useful |
+| Accessibility | Shapes are skipped and nothing in the hidden group takes focus; the status element exists before loading and announces concise text; busy clears; focus remains useful |
 | Reduced motion | Static presentation respects the initial preference and changes during the session |
 | Responsive/native layout | Relevant viewport, orientation, long text, font scaling, themes, and RTL remain usable |
 | Cleanup/performance | No stale timers, unnecessary mounted trees, unbounded placeholders, or animation after replacement |

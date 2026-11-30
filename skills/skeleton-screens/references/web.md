@@ -44,11 +44,33 @@ ensure IDs are unique per instance as well as stable across hydration.
 
 - Hide decorative shapes from assistive technology and keep them unfocusable.
   Do not hide still-useful content or controls with the skeleton wrapper.
+- Nothing inside a hidden placeholder group may take keyboard focus. Browsers can
+  make a scroll container focusable even under `aria-hidden`, so lay placeholder
+  rows out without overflow scrolling. If a scroll container is unavoidable, mark
+  the whole group `inert`.
 - Mark the appropriate updating region busy where useful; clear busy state on
   completion, failure, or cancellation. It is not a substitute for status text.
 - Use a concise status for the region rather than an announcement per shape or
-  card. Keep the live announcer outside a busy subtree when needed to avoid
-  deferral; verify actual announcements, including completion when appropriate.
+  card. Mount the status element with the region before loading starts and keep
+  it mounted; change only its text. A live region inserted already populated is
+  often not announced. Keep it outside the busy subtree and outside any keyed
+  remount; verify actual announcements, including completion when appropriate.
+
+```tsx
+// The status stays mounted; only its text changes. One group hides and animates the placeholders.
+<section>
+  <p role="status" className="visually-hidden">{isInitialLoading ? "Loading posts" : ""}</p>
+  <div aria-busy={isInitialLoading}>
+    {isInitialLoading ? (
+      <PlaceholderGroup>{/* aria-hidden, one animation, no scroll containers */}
+        <FeedLayout header={<StripSkeleton />} items={placeholderKeys.map((k) => <PostSkeleton key={k} />)} />
+      </PlaceholderGroup>
+    ) : (
+      <FeedLayout header={<Strip entries={data.strip} />} items={data.posts.map((p) => <Post key={p.id} post={p} />)} />
+    )}
+  </div>
+</section>
+```
 - Preserve focus; skeleton replacement must not move focus to content arbitrarily.
 - Honor `prefers-reduced-motion`, including changes during the session. Use
   theme tokens for visible but unobtrusive placeholders in supported themes.

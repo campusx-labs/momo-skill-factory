@@ -79,9 +79,15 @@ function FeedLayout({ header, items }: { header: ReactNode; items: ReactNode }) 
 }
 const loaded = <FeedLayout header={<FeaturedStrip entries={data.featured} />}
   items={data.articles.map((article) => <ArticleRow key={article.id} article={article} />)} />;
-// Keep placeholderKeys bounded to a representative viewport.
-const loading = <FeedLayout header={<FeaturedStripSkeleton />}
-  items={placeholderKeys.map((key) => <ArticleRowSkeleton key={key} />)} />;
+// Keep placeholderKeys bounded to a representative viewport. One group hides and
+// animates every placeholder in this reveal; FeaturedStripSkeleton uses a plain
+// row, not a scroll container.
+const loading = (
+  <PlaceholderGroup>
+    <FeedLayout header={<FeaturedStripSkeleton />}
+      items={placeholderKeys.map((key) => <ArticleRowSkeleton key={key} />)} />
+  </PlaceholderGroup>
+);
 ```
 
 Apply this only to the levels the skeleton actually draws. A skeleton for one card
@@ -124,3 +130,5 @@ resource loads.
 | A placeholder reads loading state or fetches. | It couples a reusable shape to a request. | Choose the slot content at the loading boundary. |
 | SSR generates random widths or SVG IDs. | Server and client output can differ. | Use stable widths and hydration-safe IDs. |
 | A loading branch rearranges the screen sections. | The branches can diverge in order and spacing. | Share the composition that places the sections. |
+| Each section has its own animated placeholder group. | Several pulses run out of step and cost more. | Wrap everything that reveals together in one group. |
+| A hidden placeholder strip scrolls. | Its scroll container can take keyboard focus. | Use a plain row, or make the group `inert`. |
