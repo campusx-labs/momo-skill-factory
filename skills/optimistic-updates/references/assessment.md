@@ -1,146 +1,82 @@
 # Action Assessment
 
+Use the [verdict rules](../SKILL.md#2-decide-and-route) after gathering the
+evidence below.
+
 ## Eligibility
 
-For each action, establish these facts from the implementation and server
-contract, not the label on the button:
-
-1. Trace the event, owning hook, write, authoritative data, validation, and
-   permissions. Distinguish implemented writes, placeholders, local drafts, and
-   existing optimism. If already optimistic, identify the requested defect rather
-   than adding another layer.
-2. Name the smallest useful early result. Separate a pending attempt from an
-   accepted server change, and acceptance from verified/delivered/fulfilled
-   downstream results. A provisional display identity is not a real server ID.
-3. Establish a meaningful interaction benefit. Direct, repeated manipulation can
-   justify reconciliation work that a rare submission may not. If the benefit
-   is unclear, do not default to implementation.
-4. Check predictability: validation, uniqueness, authorization, third-party
-   outcomes, failure frequency, generated values, and concurrent actors. A
-   uniqueness constraint is not automatically a veto, but a successful precheck
-   does not guarantee acceptance.
-5. Establish safe success, rejection, unknown-outcome, and retry behavior.
-   Preserve input needed to retry. A timeout or transport error may leave the
-   server outcome unknown; consider authoritative reconciliation and idempotency
-   before replaying effects. Do not invent backend guarantees.
-6. Check consequences: provisional state must not unlock identity, access,
-   fulfillment, delivery claims, irreversible work, or navigation requiring a
-   confirmed server identity. Assess a narrower display-only result if possible.
-7. Include concurrent edits and the cost of preserving membership, ordering,
-   counts, search results, and paginated windows. If correctness costs outweigh
-   the interaction benefit, do not recommend optimism.
-
-Use RECOMMEND only when useful provisional state and proportionate recovery are
-supported. Use CONDITIONAL for a resolvable missing boundary or fact. Use DO NOT
-RECOMMEND when benefit or recovery is inadequate. ALREADY PRESENT and NOT
-APPLICABLE / NOT IMPLEMENTED must include evidence and any requested repair scope.
-
-Give one verdict per write/action, with reader-specific gaps underneath it. Do
-not split the same rename into list, detail, and header actions. Carry supplied
-facts with their provenance; do not turn an established owner or reader into a
-new unknown without contradictory evidence. Canonical name normalization alone
-does not make a display-only preview unsafe or require normalization idempotency;
-idempotency concerns retries of server effects and unknown outcomes.
+1. Trace the event, owning hook, real write, authoritative result, validation,
+   and permissions. Check what existing optimism covers and where it fails.
+2. Name the smallest useful early result. Distinguish an attempt, server
+   acceptance, and verified delivery or fulfillment. Apply the
+   [contract](../SKILL.md#contract) to identity and dependent effects.
+3. Establish interaction benefit. Frequent direct manipulation often benefits
+   more than rare submissions. Recommend optimism when that benefit outweighs
+   the cost of recovery, concurrency and keeping views coherent.
+4. Check predictability against validation, authorization, uniqueness,
+   third-party outcomes, failure frequency, generated values, and concurrent
+   actors. Treat a uniqueness precheck as a prediction. Only a server
+   reservation or accepted write establishes the claimed guarantee.
+5. Establish success, definitive rejection, unknown-outcome reconciliation, and
+   safe retry. Retain the original retry input. A timeout may follow a committed
+   write. Use authoritative lookup or evidenced idempotency before replaying.
+   Normalizing a display name is compatible with previewing it. Idempotency
+   concerns repeated server effects after an uncertain outcome.
+6. Reuse boundary-level evidence for owners, versions and tools. Establish
+   eligibility, recovery, and a conflict policy per write. An approved,
+   attributed runtime trace can establish suitability alongside source evidence.
 
 ## Ownership and Readers
 
-Map each affected rendered value to its actual data owner. Include:
+Map each affected rendered value to its actual data path:
 
-- The event/write path and the mutation's authoritative response.
-- Shared hooks and the provider/client instance supplying their data.
-- List, detail, header, selector, summary, and count readers of the changed fields.
-- Query keys or Convex query functions plus argument variants.
-- Filters, sort keys, search, pagination, normalization, derived values, and IDs.
-- Readers mounted during pending work and refetch/focus/navigation paths.
-- Web server-rendered values, hydration boundaries, and independent data clients.
+- Event, write, authoritative response, shared hooks and their provider/client.
+- Lists, detail, headers, selectors, summaries, counts, and derived values.
+- Exact keys or Convex functions, argument variants, and response shapes.
+- Filters, sort, search, normalization, pagination and IDs.
+- First mount during the write, refetch/focus/navigation, and SSR/hydration.
 
-Reading the same entity does not imply sharing one cached result. Record enough
-nearby evidence to distinguish query shapes without surveying unrelated modules.
-An installed library can coexist with API reads it does not own.
+Follow each representation within the requested boundary. Library presence or
+the same entity ID may coexist with independent clients, cache entries, or
+static snapshots.
+Use the [routing table](../SKILL.md#2-decide-and-route) for owner selection.
 
-| Actual Read Owner | Supported Approach | Boundary to Establish |
-| --- | --- | --- |
-| Convex reactive hooks | Native `withOptimisticUpdate` | Loaded query functions, argument variants, and replay/reconciliation |
-| TanStack ordinary API queries | `useMutation` with shared cache updates | Stable client, affected keys/shapes, refetch and future-reader behavior |
-| Convex/TanStack adapter | Prefer native Convex optimism | Same Convex client and observable pending/success/rejection in adapter reads |
-| Other API client/store/framework loader | Approved TanStack migration | Provider changes, complete affected-reader migration, and preserved ordinary behavior |
-| Same affected records across independent owners | CONDITIONAL | Resolve to one supported owner and prove every affected read shares it |
+## Coverage Evidence
 
-Independent domains may use Convex and TanStack side by side. Only conflicting
-ownership of the same affected records needs resolution. For adoption, read
-[TanStack migration](./tanstack.md#required-migration) before proposing files or packages.
+For every reader, identify a compatible source for the provisional fields and
+the rule that preserves them as fresh or stale reads arrive. With a complete
+compatible record already under the owner, derive the pending view immediately
+even for a new key. With incomplete data, keep missing required fields loading.
+A navigation gate until settlement, a refetch of the old value, and an
+unapproved partial detail object all miss the pending-reader requirement.
 
-Do not use two independent caches to simulate shared ownership. TanStack
-adoption may be small in a plain API app and substantial in a framework-loader
-app; approval must reflect that actual change size. Do not migrate unrelated
-data just because one action was approved.
-
-## Cross-Reader Contract
-
-The provisional entity change must be visible wherever its affected data is read
-in the same running app, including a newly mounted reader while pending. Each
-view retains its own membership and ordering semantics. A renamed item can
-leave one filtered list without appearing in every other list.
-
-Neither client discovers all representations of an entity automatically:
-
-- TanStack updates only the keys you target. `setQueriesData` updates matching
-  existing entries, not queries that will be created later.
-- Convex `getAllQueries` enumerates argument variants of the specified function,
-  not every function reading the table.
-
-If an absent or newly fetched read needs complete authoritative data, do not
-seed it with a partial entity solely to make the screen look optimistic. Define
-how the owning data layer preserves a shared pending result when that read
-arrives. If this cannot be established, keep the recommendation CONDITIONAL.
-Distinguish an absent query entry from absent entity data: when the shared owner
-already has a complete record compatible with the new reader, derive its pending
-view immediately instead of waiting for another GET. If the shapes differ, keep
-missing fields loading rather than inventing them. Test the first read held open
-as well as its eventual response; those are different visibility checks.
-An explicitly approved narrower claim may omit provisional fields or effects,
-not readers of those fields. Every affected reader of the retained provisional
-claim still needs pending visibility; dropping a detail/header/list reader is
-not a compliant way to narrow scope.
-
-## Evidence to Reuse
-
-Reference the shared app/provider context for package versions, ordinary setup,
-rules, and tooling. Per action, still establish the provisional claim, actual
-write and readers, recovery, overlapping-operation policy, eligibility, and
-proof. Rename and delete of the same record may share a context but require
-coordinated implementation and separate verdicts.
+A rename can move a record out of a filtered view. Apply the
+[narrowing rule](../SKILL.md#contract), identify the mechanism in the library
+reference, then [test first mount and a stale response](verification.md#manual-pending-reader-script).
 
 ## Screens and Dependent Actions
 
-Use the action's contract rather than its button label:
-
 | Established facts | Decision |
 | --- | --- |
-| Display rename with proven shared readers, recovery and concurrency handling | RECOMMEND; reconcile the normalized name |
-| Create with generated ID and unresolved timeout/duplicate handling | CONDITIONAL; establish identity and safe outcome recovery |
-| Irreversible external deletion with no useful recoverable preview | DO NOT RECOMMEND optimistic completion; show pending feedback |
+| Display rename with evidenced shared-reader coverage, recovery, and conflict handling | RECOMMEND and reconcile the normalized result. |
+| Create with a generated ID and unresolved timeout/duplicate contract | CONDITIONAL. Pick one route to address identity and unknown-outcome recovery. |
+| Irreversible external deletion with inadequate recoverable benefit | DO NOT RECOMMEND early completion. Show pending feedback. |
 
-On a create screen, typing and file selection are local drafts. Treat creation,
-upload and notification as distinct writes or stages according to the actual API.
-A confirmed create followed by upload failure remains a created task: preserve the
-failed input and retry only that effect under its own duplicate-prevention contract.
-Do not claim upload or delivery merely because creation succeeded.
+On a create screen, typing and selecting files are drafts. Assess creation,
+upload, and notification as separate writes or stages according to the API. When
+creation succeeds and a later stage fails, retain the created record and failed
+input. Retry only the failed effect under its own duplicate-prevention contract.
+Show upload or delivery as confirmed only on evidence for that effect.
 
-For a create preview, allocate stable display identity once per attempt, replace
-it with the canonical ID on acceptance, and deduplicate a committed record arriving
-through a read before the mutation response. Send a client request ID only when
-the server accepts it. Real-ID navigation and dependent writes wait for acceptance;
-an uncertain outcome must not trigger blind creation again.
+Allocate a stable display identity once per create attempt. Use client request
+correlation when the API accepts it. Replace the provisional row with the
+canonical ID, deduplicating committed reads that arrive before the response.
+Keep dependent edits as drafts or approved intent until a real ID exists.
 
-At module scope, preserve these dependencies:
-
-- Create → edit: retain edits as draft/approved intent until the canonical ID exists.
-- Rename → delete: coordinate all callers; late results must not resurrect a row.
-- Different tasks: rejection must preserve the other's pending or accepted change.
-- Create/delete/status changes: derive membership, order and counts consistently;
-  distinguish loaded-empty from unloaded pages without inventing cursor positions.
-
-Choose the smallest supported policy that meets the actual interaction. Do not
-introduce a queue, request-status endpoint, revision scheme, or new owner merely
-to fit an example; missing required server guarantees keep the action conditional.
+For a module, coordinate rename and delete across callers so late results
+preserve deletions. Rejection leaves other tasks' pending and accepted changes
+intact. Derive membership, order and counts from the same claim. Distinguish
+loaded-empty from unloaded pages and use only cursor positions the contract
+supports. Reuse the smallest policy that fits the interaction. A queue, status
+endpoint, or revisions are options when the action needs those guarantees and
+the user approves the change.

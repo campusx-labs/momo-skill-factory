@@ -2,99 +2,81 @@
 
 ## Plan Before Editing
 
-Identify the executable application and affected packages, then inspect their own
-`package.json` scripts, workspace configuration, CI, and governing instructions.
-Read the invoked script when it may deploy, generate code against a service, or
-target another package. Resolve command working directories and safe dev/test
-targets. Do not use factory/root scripts as a substitute for an app's checks
-unless they demonstrably invoke the relevant checks for that app.
+Use the target's own scripts, package manager, workspace configuration, CI and
+governing instructions. Resolve command working directories and inspect scripts
+that might deploy, reach a service, generate code, or test another package.
+Use root commands only when they cover the actual target. If a script is absent,
+look for an authorized, compatible framework/project command. Adding scripts,
+configuration, fixtures, test files or tooling needs approval and must respect
+repository restrictions.
 
-Record the proof method and exact lint, typecheck, and relevant build/bundle gates
-in the approval plan. Use existing authorized tests or runtime tooling. Explicitly
-request permission for new test files, fixtures, frameworks, dependencies, or
-tooling where needed; invocation does not authorize installing a test stack.
-Use repository-required guidance when present; a stricter prohibition must be
-resolved or reported, not overridden by this skill.
+Choose an authorized isolated dev/test target, an existing proof method and
+exact lint, typecheck, and build/bundle gates. For Expo, distinguish export,
+native compilation and runtime. For SSR, choose the framework build. Treat
+remote builds, EAS releases, deploys, signing, and credentialed service writes
+as separate actions requiring authorization.
 
-If a script is missing, inspect documented framework/project alternatives rather
-than inventing `npm run build` or hardcoding Bun. A standard supported command
-may be appropriate when authorized and compatible with the actual app. Missing
-tools or an unavailable target are blockers, not passes. Do not add scripts or
-configuration merely to make a gate appear green without approval.
+## Focused Check and Repair
 
-For Expo, distinguish bundling/export checks from native compilation and runtime
-proof. For web SSR, select the framework's appropriate build. Do not automatically
-run EAS releases, remote build jobs, production deploys, signing, or credentialed
-service writes under the label "build check". Check command side effects first.
+1. Establish a baseline that exposes the defect using controlled latency,
+   rejection or completion order. Fast success can mask absent optimism. Apply
+   the [Contract](../SKILL.md#contract) to test controls.
+2. After each substantive slice, run the cheapest behavior check that could
+   falsify it. If unavailable, use the narrowest meaningful existing test or
+   static check and carry forward the runtime blocker.
+3. Fix local defects and rerun the same check before expanding. If the result
+   contradicts ownership or the approach, reassess the controlling boundary.
+   Stop after three unsuccessful repairs of the same defect. Report the
+   evidence and blocker. Preserve the assertions, checks, and approved scope.
 
-## Focused Discriminating Check
-
-Before implementing, establish a baseline that can expose the missing/incorrect
-behavior. A request completing too quickly can mask absent optimism. Use controlled
-latency, rejection, and outcome order in an isolated authorized dev/test target.
-Do not introduce latency/failure toggles into production or manipulate live records.
-
-Immediately after a substantive edit, run the cheapest focused behavior check
-that could falsify the current hypothesis. If unavailable, run the narrowest
-meaningful existing test or static check and retain the runtime blocker. A diff
-alone is not enough when an executable check exists. Do not widen scope before
-this first check.
-
-If it fails with a local defect, repair that slice and rerun the same check. If
-it contradicts the ownership/approach, inspect the nearest controlling boundary
-and reassess. Use at most three unsuccessful repairs of the same defect before
-reporting a blocker. Do not lower assertions, remove checks, or fix unrelated
-failures to manufacture success.
+Use available browser or native tools when permitted. A supplied manual result
+needs platform and source attribution. Runtime claims need runtime evidence.
 
 ## Behavior Matrix
 
-Select relevant cases for the action; do not require unrelated cases for every
-change. Required all-reader and recovery claims must have evidence.
+Select relevant cases. Collect evidence for every required reader and recovery
+claim.
 
-| Case | Observable Evidence |
+| Case | Observable evidence |
 | --- | --- |
-| Pending | The provisional change is visible before the authoritative response, not only after a successful write |
-| Existing readers | Every affected list/detail/header/selector/count updates under its own membership/order semantics |
-| New reader | Mount or navigate to an affected reader while pending, including a previously absent query key/argument variant |
-| Success | Canonical fields replace provisional values; no duplicate temporary entity or invalid dependent navigation |
-| Committed write, reconciliation failure | A client callback/refetch error after acceptance does not trigger snapshot rollback, claim server rejection, or automatically repeat the write |
-| Definitive rejection | Safe state recovery does not erase newer work; input needed to retry is preserved and rejection is handled |
-| Unknown server outcome | Transport failure is not falsely reported as authoritative rejection; reconciliation/retry respects server guarantees |
-| Overlap | Related writes, out-of-order completion, and rename/delete or create/edit conflicts preserve the chosen policy |
-| Lifecycle | Refetch, focus, navigation/unmount, and subscription updates do not erase newer pending work |
-| Query shapes | Relevant filters, sort, counts, pages/cursors, IDs, distinct pagination groups, and loaded-empty results remain coherent |
+| Pending | Shared provisional state appears before the response. |
+| Existing readers | Every affected reader preserves membership, order, shape, and counts. |
+| New reader | First mount or navigation sees pending state, including an absent key/argument variant. |
+| Success | Canonical fields and IDs replace the preview; only confirmed IDs drive effects. |
+| Accepted write, reconciliation failure | Recover the failed client read/callback, preserving confirmed acceptance and avoiding a repeated write. |
+| Definitive rejection | Remove the rejected change; preserve newer work, input and safe retry. |
+| Unknown server outcome | Distinguish it from rejection and reconcile/retry under the server contract. |
+| Overlap | Check related writes, out-of-order completion, rename/delete and create/edit as relevant. |
+| Lifecycle | Check focus/refetch, navigation, last-reader unmount/remount and subscriptions. |
+| Query shapes | Exercise relevant filters, order, counts, cursors, distinct pagination groups and loaded-empty results. |
+| Durable offline, if claimed | Restart and reconnect on the target, then verify delivery, deduplication and conflict handling. |
 
-Use available browser automation or native tools when permitted; do not require
-Playwright, a specific MCP, a simulator, or a named host tool unconditionally.
-When a developer supplies manual runtime evidence, record its scope and provenance
-rather than claiming the agent executed it. No runtime access means verification
-blocked for claims requiring runtime proof, even when static checks pass.
+## Manual Pending-Reader Script
+
+Use when an affected reader can first mount while a write is pending.
+
+Adapt the action, affected views and response controls to a disposable target.
+Use existing authorized controls or an approved [development transport](tanstack.md#development-only-response-control).
+
+| Step | Expected result |
+| --- | --- |
+| 1. Open a list with a complete task named “Old”, leaving its detail key unvisited. Hold the rename request and submit “New”. | The list and other mounted readers show “New” before confirmation. |
+| 2. Open detail as a second reader. Hold its first GET unresolved. | Detail immediately shows “New” from the compatible record. In a separate incomplete-record case, missing required fields stay loading. |
+| 3. Release the first GET with “Old” while the write is still held. | Detail and list still show “New”. |
+| 4. Reject the write definitively. | Both readers show the authoritative name. Newer/unrelated work stays intact and the failed input is available for retry. |
+| 5. Repeat and release a successful response with a normalized name. | Both readers show the canonical name after settlement. |
 
 ## Final Gates
 
-After the approved batch, run:
+Run the focused/regression checks, required target lint/format and typecheck,
+and build/bundle for affected configured targets. One command can cover
+multiple gates when its output supports the claim. Check shared packages as
+required by actual dependents and repository policy. Report pre-existing
+unrelated failures separately and keep their repairs outside the approved scope.
 
-1. The relevant focused behavior checks (including regression evidence where available).
-2. The target's required lint/format checks.
-3. The target's typecheck.
-4. The relevant build/bundle check for the affected configured target(s).
-
-A combined script can cover several gates if its commands and results support
-that claim. Check affected shared packages as required by their actual dependents
-and repository policy; do not run an unrelated app's build for reassurance.
-
-Record each gate as passed, failed, blocked, or not applicable with its reason.
-For application code, absence of a build script does not alone make build validation
-not applicable. For Markdown-only skill authoring, app builds are not applicable:
-validate frontmatter/resources, plugin packaging, and available skill evaluations
-instead, plus applicable repository lint/typechecks.
-
-Report pre-existing unrelated failures separately; do not fix them without
-authorization. A required failing or blocked gate prevents "fully verified".
-Use IMPLEMENTED, VERIFICATION FAILED when any required executed check fails;
-list unavailable/unexecuted gates separately. Use IMPLEMENTED, VERIFICATION
-BLOCKED only when no required executed check failed but required evidence is
-unavailable, forbidden, or not yet executed.
-Finish with action status, commands and working directories, actual platform
-coverage, remaining scope, and blockers. A web bundle is not iOS/Android build
-or behavioral evidence, and passing lint/typecheck/build is not proof of optimism.
+A missing build script calls for checking supported alternatives. For
+Markdown-only skill changes, validate frontmatter, resources, applicable
+packaging and evaluations, and repository checks in place of app builds.
+An export is bundle evidence for its named platform. It does not substitute for
+native compilation or rendered behavior. Apply the [report statuses and
+handoff](../SKILL.md#6-verify-and-report) to the actual evidence.

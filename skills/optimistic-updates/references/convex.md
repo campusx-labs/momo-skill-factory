@@ -1,141 +1,234 @@
 # Convex: Reactive Data
 
-Use native Convex mutation optimism when Convex reactive results own the data.
-Inspect the target app's manifest, installed Convex version, generated APIs,
-providers, and actual read path. These are React client API patterns, not an
-instruction to install Convex or migrate ordinary API reads to it.
+## Contents
+
+- [Native optimistic layer](#native-optimistic-layer)
+- [Read coverage](#read-coverage)
+- [Rename](#rename)
+- [Toggle](#toggle)
+- [Create in a paginated list](#create-in-a-paginated-list)
+- [Recoverable delete](#recoverable-delete)
+- [Pagination and concurrent work](#pagination-and-concurrent-work)
+- [Convex/TanStack adapter](#convextanstack-adapter)
+- [Sources and version lookup](#sources-and-version-lookup)
 
 ## Native Optimistic Layer
 
-Use `useMutation(api.function).withOptimisticUpdate((localStore, args) => ...)`.
-The optimistic handler must be synchronous and operate on cached query results:
-no network calls, async work, external side effects, or mutation of cached objects.
+Start with the executable app's installed Convex version, generated APIs,
+providers, and actual reactive reads. For broken Convex setup, propose repairing
+the existing client/provider and reader coverage under the
+[approval workflow](../SKILL.md#3-propose-and-obtain-approval).
 
-Convex runs the update at mutation initiation, reapplies it when local query
-results change, and removes its layer when the mutation fully completes and
-queries catch up. Keep the transformation replay-safe; derive it from arguments
-and current results rather than unstable random values or external mutable state.
-Generate any permitted display-only temporary identity once outside the handler
-and retain it in immutable per-invocation client metadata, such as a captured
-closure. Do not add it to mutation arguments unless the server already accepts it
-or an argument-contract change is explicitly approved; undeclared arguments are
-sent to the server and can fail validation. Do not use it as a real Convex ID for
-dependent writes.
-
-Do not add TanStack-style snapshot restoration or patch a second cache for the
-same Convex data. Handle the rejected mutation promise, preserve input needed to
-retry, and reconcile product-specific pending identity/selection behavior. Native
-layer management does not settle every domain conflict between overlapping edits.
+Use `useMutation(api.function).withOptimisticUpdate((localStore, args) => …)`.
+Keep the handler synchronous and side-effect-free. Return new cache values from
+the arguments and current results. Convex reapplies the handler as local query
+results change and removes the layer when the mutation fully completes and
+queries catch up. Hold display identity in immutable per-invocation metadata
+(for example, a closure). Send only arguments declared by the server.
+Use native layer removal for rollback. Handle the rejected mutation promise,
+preserve retry input, and reconcile display identity/selection in the action
+flow. Coordinate conflicting operations when replay alone leaves a domain gap.
 
 ## Read Coverage
 
-- `getQuery(function, args)` reads one loaded argument variant and may return
-  `undefined` when absent/loading.
-- `getAllQueries(function)` returns known argument/result variants for that one
-  function; values may be `undefined`. It does not find every query reading a table.
-- `setQuery(function, args, value)` updates that result. Setting `undefined` removes
-  it and represents loading; do not treat that as confirmed empty data.
+- `getQuery(function, args)` reads one variant. `undefined` means absent/loading.
+- `getAllQueries(function)` enumerates known variants of that function only.
+  Values can be `undefined`.
+- `setQuery(function, args, value)` writes one result. Use `undefined` to clear
+  it to loading. Use the query's actual empty/deleted shape, such as `null`,
+  for an absent document.
 
-Map every affected list/detail/summary function and argument variant. Preserve
-the original result shape. Handle missing results without manufacturing a complete
-document. Verify that newly mounted queries are covered when results arrive and
-the optimistic handler is replayed. Filters, order, counts, and pages need their
-own transformations. An approved narrower claim may omit provisional fields or
-effects, not readers of those fields. Retain CONDITIONAL if any affected reader
-cannot observe the pending result. Server-rendered snapshots/static result props
-are not reactive readers merely because a Convex provider is present.
+Map every affected function and variant. Preserve shapes, filters, ordering,
+counts and pagination. Verify replay on a reader's first result and apply the
+[coverage evidence rules](assessment.md#coverage-evidence) while it loads.
+For a pending detail with compatible complete data in another reactive read,
+use that owner's established shared read path to provide it during loading.
+Check static snapshots and server-rendered props separately from subscriptions.
 
-## Example: Rename in Loaded Detail and Lists
+The examples import the consuming app's generated `api` and ID types. Adapt to
+existing functions and verified contracts before proposing any server change.
 
-Assume generated `api.items.get`, `api.items.list`, and `api.items.rename` APIs,
-complete item documents containing `_id` and `name`, and unfiltered list variants
-whose membership/order do not depend on `name`. Import `api` from the consuming
-app's actual generated API path; do not invent backend functions to match this
-example. With those assumptions, the local handler is:
+## Rename
+
+**Use when (Convex 1.51):** `items.get` and `items.list` return complete items,
+and list membership and order are independent of the name.
+
+**Adapt:** map the actual functions, including summaries or filtered/sorted
+variants affected by the text. Preserve the existing action's error flow.
 
 ```ts
-const rename = useMutation(api.items.rename).withOptimisticUpdate(
-  (localStore, { id, name }) => {
-    const item = localStore.getQuery(api.items.get, { id });
-    if (item) {
-      localStore.setQuery(api.items.get, { id }, { ...item, name });
-    }
-    for (const { args, value } of localStore.getAllQueries(api.items.list)) {
-      if (value) {
-        localStore.setQuery(
-          api.items.list,
-          args,
-          value.map((entry) => (entry._id === id ? { ...entry, name } : entry)),
-        );
+import { useMutation } from "convex/react";
+import { api } from "./_generated/api";
+
+export function useRenameItem() {
+  return useMutation(api.items.rename).withOptimisticUpdate(
+    (store, { id, name }) => {
+      const item = store.getQuery(api.items.get, { id });
+      if (item) store.setQuery(api.items.get, { id }, { ...item, name });
+
+      for (const { args, value } of store.getAllQueries(api.items.list)) {
+        if (value === undefined) continue;
+        store.setQuery(api.items.list, args, value.map((entry) =>
+          entry._id === id ? { ...entry, name } : entry,
+        ));
       }
-    }
-  },
-);
+    },
+  );
+}
 ```
 
-Import `useMutation` from `convex/react` and use generated argument/document
-types. The example covers only those two query functions; add actual affected
-readers and handle their shapes. Do not apply this mapping unchanged to filtered
-or name-sorted lists. Catch `rename` rejection in the app's existing action/error
-flow, even though Convex removes the rejected optimistic layer automatically.
+## Toggle
 
-For create, generate display identity once outside the replayed handler, map only
-eligible list variants, and derive sorting/counts from the same provisional record.
-Use request correlation/idempotency only if the server contract provides it; dedupe
-when a committed record arrives before the mutation completes. Replace temporary
-identity on acceptance and keep real-ID routes/dependent writes unavailable until
-then. Keep retry input on failure without declaring an unknown outcome rejected.
+**Use when (Convex 1.51):** the existing mutation accepts a desired boolean.
+Detail and all shown list variants already use that field, with unchanged
+membership and order.
 
-For recoverable delete, map active, detail, trash and count readers according to
-their real shapes. Do not set a detail to undefined to mean deleted: that is loading.
-Coordinate rename/delete when required and let native layer removal recover current
-data. Never restore a whole-list snapshot or invent a complete trash document.
+**Adapt:** pass the intended next value at the event boundary. Add any affected
+count, filtered or paginated readers using their own membership rules. Verify
+overlap against the real ordering contract.
+
+```ts
+import { useMutation } from "convex/react";
+import { api } from "./_generated/api";
+
+export function useSetItemDone() {
+  return useMutation(api.items.setDone).withOptimisticUpdate(
+    (store, { id, done }) => {
+      const item = store.getQuery(api.items.get, { id });
+      if (item) store.setQuery(api.items.get, { id }, { ...item, done });
+
+      for (const { args, value } of store.getAllQueries(api.items.list)) {
+        if (value === undefined) continue;
+        store.setQuery(api.items.list, args, value.map((entry) =>
+          entry._id === id ? { ...entry, done } : entry,
+        ));
+      }
+    },
+  );
+}
+```
+
+## Create in a Paginated List
+
+**Use when (Convex 1.51):** an existing paginated view returns newest-created
+rows first, filtered by project. The API deduplicates by request ID and
+subscriptions expose that correlation. The row view model distinguishes a
+display key from a nullable server ID.
+
+**Adapt:** match every affected project/filter and other affected functions.
+Keep each group's page metadata. Handle count and membership through the same
+provisional claim. In this example the server puts accepted rows at the
+newest edge, and `usePaginatedQuery` sends a pagination ID per reader group.
+The generated query args come from the standard `paginationOptsValidator`.
+
+```ts
+import { useMutation } from "convex/react";
+import { api } from "./_generated/api";
+import type { Id } from "./_generated/dataModel";
+
+type CreateAttempt = { projectId: Id<"projects">; requestId: string; name: string };
+type TaskRow = { key: string; serverId: Id<"tasks"> | null; requestId: string; name: string };
+
+export function useCreateTask() {
+  const create = useMutation(api.tasks.create);
+  return (attempt: CreateAttempt) => {
+    const preview: TaskRow = {
+      key: `temp:${attempt.requestId}`,
+      serverId: null,
+      requestId: attempt.requestId,
+      name: attempt.name,
+    };
+    return create.withOptimisticUpdate((store) => {
+      const pages = store.getAllQueries(api.tasks.paginated)
+        .filter(({ args }) => args.projectId === attempt.projectId);
+      const confirmedGroups = new Set(
+        pages.filter(({ value }) =>
+          value?.page.some((row) =>
+            row.requestId === attempt.requestId && row.serverId !== null,
+          ),
+        ).map(({ args }) => args.paginationOpts.id),
+      );
+      for (const { args, value } of pages) {
+        if (args.paginationOpts.cursor !== null || value === undefined) continue;
+        if (confirmedGroups.has(args.paginationOpts.id)) continue;
+        if (value.page.some((row) => row.requestId === attempt.requestId)) continue;
+        store.setQuery(api.tasks.paginated, args, {
+          ...value,
+          page: [preview, ...value.page],
+        });
+      }
+    })(attempt);
+  };
+}
+```
+
+Allocate and retain the request ID at submission. Use the confirmed ID returned
+by the mutation for real-ID navigation and dependent work. Keep the preview
+display-only, retain failed input and reconcile uncertain outcomes before retry.
+The subscription and native layer replace the preview with the confirmed row.
+
+## Recoverable Delete
+
+**Use when (Convex 1.51):** active list variants can hide a record reversibly and
+the detail query uses `null` for absence.
+
+**Adapt:** coordinate delete/rename across callers. Map any trash, count or
+summary readers with their real shapes and derivations. For this example, any
+displayed list count derives from its returned active rows.
+
+```ts
+import { useMutation } from "convex/react";
+import { api } from "./_generated/api";
+
+export function useRemoveItem() {
+  return useMutation(api.items.remove).withOptimisticUpdate(
+    (store, { id }) => {
+      const item = store.getQuery(api.items.get, { id });
+      if (item) store.setQuery(api.items.get, { id }, null);
+
+      for (const { args, value } of store.getAllQueries(api.items.list)) {
+        if (value === undefined) continue;
+        store.setQuery(api.items.list, args, value.filter((entry) => entry._id !== id));
+      }
+    },
+  );
+}
+```
+
+Use authoritative trash data if the preview needs fields absent from the source.
+Native layer removal restores current reactive results after rejection.
 
 ## Pagination and Concurrent Work
 
-For native paginated queries, verify helper availability/signatures in the
-installed `convex/react` package rather than treating every result as an array:
+Check installed helper source/signatures and group behavior:
 
-- `optimisticallyUpdateValueInPaginatedQuery` updates matching items across loaded
-  pages of a query, not all other functions.
-- `insertAtTop` is appropriate only for a server order that agrees with that edge.
-- `insertAtBottomIfLoaded` inserts only when the last page has been loaded.
-- `insertAtPosition` requires the real sort order/key contract.
+- `optimisticallyUpdateValueInPaginatedQuery` maps loaded pages of one function.
+- `insertAtTop` requires the server order to put the item at that edge.
+- `insertAtBottomIfLoaded` requires a loaded last page.
+- `insertAtPosition` requires the actual sort-key and order contract.
 
-Helper eligibility does not prove every mounted pagination group is covered.
-In inspected Convex 1.40.0 and 1.46.0 implementations, the top/bottom helpers
-choose one matching page even when
-separate readers have distinct pagination IDs and identical business arguments;
-`insertAtPosition` skips loaded-empty pages. These are version-specific observed
-limits, not guarantees about other releases. Inspect the installed implementation
-and exercise multiple reader groups and loaded-empty results. Map every affected
-group through the native local store where needed, or retain CONDITIONAL; do not
-claim a single helper call establishes all-reader coverage.
-
-Preserve page metadata, filters, totals, and ordering. Do not assert an item is
-present in unloaded pages or fabricate cursors. For create/delete/rename overlap,
-prove layer replay, order of server outcomes, identity reconciliation, navigation,
-and retry semantics. Do not bolt on old-snapshot rollback when an observed gap
-belongs to the query mapping or domain contract.
+In inspected Convex 1.40.0, 1.46.0 and 1.51.0, top/bottom helpers choose one
+matching page, and positional insertion skips loaded-empty pages. Check the
+target release with multiple reader groups and loaded-empty results, then map
+each uncovered group through the native local store or reassess coverage.
+Preserve metadata, filters, totals and ordering. Leave unloaded pages and
+unknown cursors to the server. For create/delete/rename overlap, prove replay,
+server outcome ordering, identity reconciliation, navigation, and retry.
 
 ## Convex/TanStack Adapter
 
-Prefer Convex mutation optimism for reactive adapter reads. Verify a shared
-`ConvexReactClient`, the `ConvexQueryClient` connection to the actual `QueryClient`,
-provider coverage, and the actual mutation hook (`useConvexMutation` is the native
-Convex hook). Package presence or both providers alone is not behavioral proof.
-
-The documented adapter is beta; check the installed version/current guidance.
-Do not assume an ordinary TanStack cache patch survives incoming subscriptions,
-or ordinary invalidation/refetch semantics apply to reactive queries. Prove that
-each native and adapter reader sees pending, success, and rejection, including
-navigation while pending. If that cannot be established, remain CONDITIONAL.
-An independent REST/TanStack copy is not automatically an adapter-backed reader.
+Use native Convex mutation optimism for reactive adapter reads. Verify the
+shared `ConvexReactClient`, the installed beta adapter's `ConvexQueryClient`
+connection to the actual `QueryClient`, provider coverage, and the native
+mutation hook (often aliased as `useConvexMutation`). An independent REST
+query is a separate read path. Verify the installed adapter's subscription
+behavior before choosing a policy. Prove pending, success and rejection in
+each native and adapter reader, including navigation while pending.
 
 ## Sources and Version Lookup
 
-Use installed APIs and generated types first. Fetch only the relevant official
-guidance if signatures or behavior are uncertain; no particular MCP is required.
+Use installed APIs and generated types first. Consult relevant official
+guidance for unresolved signatures and behavior.
 
 - [Optimistic updates](https://docs.convex.dev/client/react/optimistic-updates)
 - [Local store API](https://docs.convex.dev/api/interfaces/browser.OptimisticLocalStore)
