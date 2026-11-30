@@ -10,10 +10,8 @@ browser/native renders and isolate server clients per SSR request.
 Expose affected static SSR values through an approved reactive client reader.
 Keep server auth and validation on the server.
 
-Reuse key factories incorporating tenant, ID, filter, sort, and other fetch
-inputs. Group entries only when their shapes support the same transformation.
-Preserve infinite-query `pages` and `pageParams`; use only established positions
-and cursors. For native app focus and connectivity, inspect and reuse compatible
+Reuse key factories with tenant, ID, filter, sort and other fetch inputs.
+Use established positions and cursors. For native focus and connectivity, reuse
 `focusManager`, `onlineManager`, AppState and NetInfo/Expo wiring. Treat screen
 focus as a separate lifecycle.
 

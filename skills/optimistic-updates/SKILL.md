@@ -78,12 +78,12 @@ them unless stronger evidence contradicts them. Decide three fields per action.
 | **DO NOT RECOMMEND** | Unsafe despite feasible changes, excessive cost, or unclear benefit. | Explain and offer pending feedback. |
 | **NOT APPLICABLE** | No server write, e.g. drafts, placeholders or unimplemented paths. | Name the local behavior or missing write. |
 
-Lookup or refetch-and-compare recovers display regardless of the write's
-effect. Inspect the handler or contract. A request body alone does not prove
-the effect. An unknown
-effect controls whether resend is allowed. For an otherwise suitable action,
-use **RECOMMEND, needs a proof** for the effect, client mechanism or installed
-library behavior. A simulated guarantee cannot prove server behavior.
+Lookup or refetch-and-compare recovers display when the read can identify
+the result. A create without a correlatable ID cannot be compared. Resend only
+when the handler or contract proves set-to-value or replay protection.
+Use **RECOMMEND, needs a proof** for an otherwise suitable action with an
+unclear effect, client mechanism or library behavior. Simulation cannot
+prove server behavior.
 
 Payment pending warrants “Paying…” or “Payment pending” and a disabled submit
 button. **DO NOT RECOMMEND** optimistic payment confirmation or fulfillment.
@@ -107,6 +107,8 @@ optimistic layer for a write.
 Order readiness dependencies, e.g. **needs setup, then a proof**. Name each.
 Setup covers packages, providers or owner migration. Name same-owner read
 hooks as implementation. Check results establish verification.
+
+### Route
 
 | Read path | Route |
 | --- | --- |

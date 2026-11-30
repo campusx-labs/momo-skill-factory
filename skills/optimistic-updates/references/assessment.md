@@ -8,6 +8,7 @@ Apply the [verdict rules](../SKILL.md#2-decide-and-route).
    existing optimism. Name the smallest useful preview. Separate attempt,
    acceptance and verified delivery. Apply the [confirmation rules](../SKILL.md#contract).
 2. Weigh interaction benefit against recovery, overlap and reader complexity.
+   Repeated direct manipulation can justify more work than rare submission.
    Check authorization, uniqueness, third parties, failure rates, generated
    values and concurrent actors. A uniqueness precheck alone reserves nothing.
 3. Establish success, rejection, unknown-outcome recovery and safe retry.
@@ -17,17 +18,16 @@ Apply the [verdict rules](../SKILL.md#2-decide-and-route).
 
 ## Recover Unknown Outcomes
 
-A timeout can precede a late commit. Prefer authoritative status lookup. A
-recovery read can release the gate only with evidence the earlier write cannot
-commit later, e.g. ordering, revision/If-Match, final status, or confirmed
-resend under a contract that fences the original. Otherwise keep writes blocked.
-A read match establishes display agreement. Do not claim acceptance without confirmation.
+A timeout can precede a late commit. Prefer status lookup. Release on a
+recovery read only with final-outcome evidence, such as ordering or a revision
+fence. A plain match shows display agreement. Claim acceptance on confirmation.
 
-- **Set-to-value.** Once the [effect check](../SKILL.md#2-decide-and-route)
-  proves field assignment is the whole effect, resend the same value under
-  the conflict policy. Preserve newer intent. An invert control can send an
-  explicit value. Refetch and compare on a revision conflict. Use the app's
-  existing guarantee before proposing any server change.
+- **Set-to-value.** After [proof](../SKILL.md#2-decide-and-route), resend the
+  same value if there is no lookup, revision or fence. Confirmation releases
+  the gate. On resend failure, block and show outcome unknown. This needs no
+  server change and remains **RECOMMEND, ready** if otherwise eligible.
+  A resend alone cannot prove server ordering. Preserve newer intent.
+  Send an explicit value for inversion. Refetch and compare on revision conflict.
 - **Non-repeatable.** Increments, server inversions, payments, creates and
   assignments triggering counters, notifications, webhooks or transitions
   need authoritative attempt lookup or evidenced deduplication for unresolved

@@ -11,10 +11,10 @@
 
 ## Concurrency and Lifecycle
 
-Gate all conflicting writers or make overlap operation-aware. Scope IDs
-serialize writes. Queued optimism can already run. Whole-query rollback can
-erase other work. Group entries only when their shapes support the same
-transformation. Preserve infinite-query `pages` and `pageParams`.
+Share one scope and unresolved gate per client and record across writers.
+The examples use `task:<id>` and `["task-write-gate", id]` throughout.
+Scope IDs serialize writes, and queued optimism can run. Whole-query rollback
+erases unrelated work. Group compatible shapes. Preserve `pages` and `pageParams`.
 
 Use mutation options for shared callbacks. Per-call callbacks can disappear on
 unmount. Only the latest overlapping call receives them. Preserve local/global
@@ -41,19 +41,15 @@ Test GET → rename → unmount/remount and the shared gate. Scope and infinite
 
 ## Lost Responses and Stale Reads
 
-Recover inside `mutationFn` with the scope or gate held. Prefer operation
-status lookup. Otherwise require [final-outcome evidence](assessment.md#recover-unknown-outcomes).
-The example's `X-Task-Writes-Fenced: 1` marks authoritative final state and
-guarantees earlier attempts cannot commit later. Use an existing guarantee. A plain GET or value match
-is insufficient. Raise an explicit unresolved error and block same-record
-writes until verified refresh. For `error instanceof UnresolvedWrite`, show
-“Outcome unknown. Refresh to verify.” For `data.status === "observed-different"`,
-show the current server value. Classify only the API's definitive 4xx responses
-as rejection.
+Recover inside `mutationFn` with the gate held. Use the
+[lookup, fenced read or same-value resend rules](assessment.md#recover-unknown-outcomes).
+`X-Task-Writes-Fenced: 1` denotes final state under a verified API contract.
+On `UnresolvedWrite`, show outcome unknown and block edits. For
+`observed-different`, show the server value. Only definitive 4xx means rejection.
 
-Verify read-your-writes for every affected reader. With lagging reads, retain
-the confirmed value until revision or equivalent evidence shows catch-up.
-The examples compare monotonic revisions for complete task rows. Keep accepted
-revisions cached through catch-up. Treat null
-as definitive absence only under the read contract. Cancel only affected keys
-or restart any cancelled active reads. Match list shapes before prefix updates.
+Require read-your-writes or keep confirmed detail revisions cached through
+catch-up, including first list loads. Treat null as definitive only by contract.
+Cancel affected initialized keys or restart cancelled active reads.
+`setQueriesData` touches existing entries only. New queries or refetches can
+show old data while pending. `useMutationState` alone updates neither subscribed
+query data nor future keys.
