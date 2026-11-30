@@ -5,6 +5,13 @@ cost. Routine implementation needs the relevant behavior checks, not a new
 analytics platform or a full experiment. Use existing authorized instrumentation;
 propose missing collection rather than silently adding production tracking.
 
+## Contents
+
+- [Keep four questions separate](#keep-four-questions-separate)
+- [Product measurement contract](#product-measurement-contract)
+- [Skill execution cost](#skill-execution-cost)
+- [Sources and limits](#sources-and-limits)
+
 ## Keep Four Questions Separate
 
 | Question | Evidence | Insufficient on its own |

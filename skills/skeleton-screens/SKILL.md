@@ -230,8 +230,9 @@ For implemented work, list each check as passed, failed, blocked, or not applica
 with its platform, and list **deviations from the approved plan** (for example, an
 added display delay) with the reason.
 
-When cost is requested, report available per-run usage and tool counts with their
-source; missing tokens or billing data remain unknown, not zero. Respect supplied
+When cost is requested, use [measurement](references/measurement.md#skill-execution-cost)
+to report available per-run usage and tool counts with their source; missing tokens
+or billing data remain unknown, not zero. Respect supplied
 budgets without skipping required verification and declaring success.
 
 ## Maintaining This Skill

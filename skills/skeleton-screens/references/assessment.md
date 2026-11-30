@@ -1,5 +1,14 @@
 # Assess Loading Regions
 
+## Contents
+
+- [Evidence before shape](#evidence-before-shape)
+- [Feedback decisions](#feedback-decisions)
+- [Component ownership and reveal](#component-ownership-and-reveal)
+- [Timing and motion](#timing-and-motion)
+- [Scope examples](#scope-examples)
+- [Further reading](#further-reading)
+
 ## Evidence Before Shape
 
 Trace each region from route/event through loader, query, or media state to its
