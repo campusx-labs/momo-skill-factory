@@ -7,29 +7,25 @@
 
 ## When to Use It
 
-**Use when (React Query v5):** a task's favorite flag is displayed in an
-unfiltered list, a detail view and a count of that list. The field changes
-neither membership nor order. This is the default pattern for explicit field writes.
+**Use when (React Query v5):** favorite is a proven set-to-value write in
+list, detail and count. With no fence, revision or lookup, resend the same
+value after loss. Confirmation releases the gate. If resend fails, block
+the record and show outcome unknown. No server change is needed.
+Verdict: **RECOMMEND, ready** when other eligibility checks pass.
 
-**Adapt:** use the app's authenticated client and scoped keys. Call
-`useSetFavorite(id)` during render. Pass the checkbox's desired boolean to
-`mutate` in its event handler. An invert button needs the latest intent at click time. A render
-can predate a queued intent, so read the owner synchronously or gate clicks.
-Use `useFavoriteCount` for the list-derived count.
-
-Use the [shared recovery rules](../tanstack.md#lost-responses-and-stale-reads).
-Here, 200 confirms, 422 rejects, and a fenced GET proves final state.
-
-Project every reader, including a compatible cached detail seed. Subscribe
-if that seed can arrive later. Preserve authoritative null and loading fields.
-Check [first mount and stale reads](../verification-examples/pending-readers.md).
+**Adapt:** call `useSetFavorite(id)` during render and mutate the desired
+boolean. For inversion, use current intent at click time or gate clicks.
+Use authenticated transport and scoped keys. For the alternate fenced API,
+pass `true`. Follow [shared recovery](../tanstack.md#lost-responses-and-stale-reads)
+and the [reader check](../verification-examples/pending-readers.md). Subscribe
+to compatible detail seeds if they can arrive later.
 
 ## Copyable Hook
 
 ```ts
 import { useMutation, useMutationState, useQuery, useQueryClient, type Query, type QueryClient } from "@tanstack/react-query";
 
-type Task = { id: string; name: string; favorite: boolean; revision: number };
+type Task = { id: string; name: string; favorite: boolean; revision?: number };
 type Result = { task: Task; status: "accepted" | "observed-match" | "observed-different" };
 class RejectedWrite extends Error {}
 export class UnresolvedWrite extends Error {}
@@ -44,11 +40,13 @@ const affected = (id: string) => ({
 const exactDetail = (id: string) => ({ queryKey: detailKey(id), exact: true });
 const taskUrl = (id: string) => "/api/tasks/" + encodeURIComponent(id);
 
-const blockedTasks = new WeakMap<QueryClient, Map<string, UnresolvedWrite>>();
-function blocked(client: QueryClient) {
-  let ids = blockedTasks.get(client);
-  if (!ids) blockedTasks.set(client, ids = new Map());
-  return ids;
+const gates = ["task-write-gate"] as const;
+const gate = (id: string) => [...gates, id] as const;
+const scopeFor = (id: string) => ({ id: "task:" + id });
+function block(client: QueryClient, id: string, error: UnresolvedWrite): never {
+  client.setQueryDefaults(gates, { gcTime: Infinity });
+  client.setQueryData(gate(id), Symbol());
+  throw error;
 }
 
 async function read<T>(url: string, signal: AbortSignal | null = null, fenced = false): Promise<T> {
@@ -59,38 +57,46 @@ async function read<T>(url: string, signal: AbortSignal | null = null, fenced = 
   return response.json();
 }
 
-async function write(client: QueryClient, id: string, favorite: boolean): Promise<Result> {
-  if (blocked(client).has(id)) throw new UnresolvedWrite("Resolve the earlier write first");
-
-  let response: Response | undefined;
+async function putFavorite(id: string, favorite: boolean): Promise<Result | null | undefined> {
   try {
-    response = await fetch(taskUrl(id) + "/favorite", {
+    const response = await fetch(taskUrl(id) + "/favorite", {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ favorite }),
     });
     if (response.status === 200) return { task: await response.json(), status: "accepted" };
+    if (response.status === 422) return null;
   } catch {
-    // A missing response or result can follow a committed write.
-  }
-  if (response?.status === 422) throw new RejectedWrite("The server rejected the change");
-
-  // Use authoritative attempt status here when the API exposes it.
-  try {
-    const task = await read<Task>(taskUrl(id), null, true);
-    return {
-      task,
-      status: task.favorite === favorite ? "observed-match" : "observed-different",
-    };
-  } catch {
-    const error = new UnresolvedWrite("Write outcome is unknown. Refresh before trying again.");
-    blocked(client).set(id, error);
-    throw error;
+    // A lost response can follow a committed write.
   }
 }
 
+async function write(client: QueryClient, id: string, favorite: boolean, fenced: boolean) {
+  if (client.getQueryData(gate(id))) throw new UnresolvedWrite("Resolve the earlier write first");
+  const result = await putFavorite(id, favorite);
+  if (result === null) throw new RejectedWrite("The server rejected the change");
+  if (result) return result;
+
+  if (!fenced) {
+    const resend = await putFavorite(id, favorite);
+    if (resend) return resend;
+  } else {
+    // Prefer authoritative attempt status when provided.
+    try {
+      const task = await read<Task>(taskUrl(id), null, true);
+      return {
+        task,
+        status: task.favorite === favorite ? "observed-match" : "observed-different",
+      } satisfies Result;
+    } catch {
+      // No final-outcome evidence.
+    }
+  }
+  return block(client, id, new UnresolvedWrite("Outcome unknown. Verify before another edit."));
+}
+
 function newer(task: Task, cached?: Task | null) {
-  return cached && cached.revision > task.revision ? cached : task;
+  return cached && (cached.revision ?? 0) > (task.revision ?? 0) ? cached : task;
 }
 
 function applyTask(client: QueryClient, task: Task) {
@@ -103,14 +109,13 @@ function applyTask(client: QueryClient, task: Task) {
 }
 
 export async function resolveTaskWrite(client: QueryClient, id: string) {
-  const ids = blocked(client);
-  const unresolved = ids.get(id);
+  const unresolved = client.getQueryData(gate(id));
   if (!unresolved) return;
   const task = await read<Task>(taskUrl(id), null, true);
   await client.cancelQueries(exactDetail(id));
-  if (ids.get(id) !== unresolved) return;
+  if (client.getQueryData(gate(id)) !== unresolved) return;
   applyTask(client, task);
-  ids.delete(id);
+  client.removeQueries({ queryKey: gate(id), exact: true });
   return task;
 }
 
@@ -140,11 +145,15 @@ function useTaskProjection() {
 }
 
 export function useTaskList() {
+  const client = useQueryClient();
   const query = useQuery({
     queryKey: listKey,
     queryFn: ({ signal }) => read<Task[]>("/api/tasks", signal),
     structuralSharing: (old, data) => (data as Task[]).map((task) =>
-      newer(task, (old as Task[] | undefined)?.find((row) => row.id === task.id)),
+      newer(
+        newer(task, (old as Task[] | undefined)?.find((row) => row.id === task.id)),
+        client.getQueryData<Task | null>(detailKey(task.id)),
+      ),
     ),
   });
   const project = useTaskProjection();
@@ -165,15 +174,15 @@ export function useTask(id: string) {
   return { query, task: base && project.task(base) };
 }
 
-export function useSetFavorite(id: string) {
+export function useSetFavorite(id: string, fenced = false) {
   const client = useQueryClient();
   const revalidate = () => client.invalidateQueries(affected(id), { throwOnError: true })
     .catch(console.error);
   return useMutation({
     mutationKey: [...mutationKey, id],
-    scope: { id: "task:" + id },
+    scope: scopeFor(id),
     retry: false,
-    mutationFn: (favorite: boolean) => write(client, id, favorite),
+    mutationFn: (favorite: boolean) => write(client, id, favorite, fenced),
     onError: (error) => {
       if (error instanceof RejectedWrite) void revalidate();
     },

@@ -42,11 +42,13 @@ const affected = (id: string) => ({
 const exactDetail = (id: string) => ({ queryKey: detailKey(id), exact: true });
 const taskUrl = (id: string) => "/api/tasks/" + encodeURIComponent(id);
 
-const blockedTasks = new WeakMap<QueryClient, Map<string, UnresolvedWrite>>();
-function blocked(client: QueryClient) {
-  let ids = blockedTasks.get(client);
-  if (!ids) blockedTasks.set(client, ids = new Map());
-  return ids;
+const gates = ["task-write-gate"] as const;
+const gate = (id: string) => [...gates, id] as const;
+const scopeFor = (id: string) => ({ id: "task:" + id });
+function block(client: QueryClient, id: string, error: UnresolvedWrite): never {
+  client.setQueryDefaults(gates, { gcTime: Infinity });
+  client.setQueryData(gate(id), Symbol());
+  throw error;
 }
 
 async function read<T>(url: string, signal: AbortSignal | null = null, fenced = false): Promise<T> {
@@ -58,7 +60,7 @@ async function read<T>(url: string, signal: AbortSignal | null = null, fenced = 
 }
 
 async function write(client: QueryClient, id: string, name: string): Promise<Result> {
-  if (blocked(client).has(id)) throw new UnresolvedWrite("Resolve the earlier write first");
+  if (client.getQueryData(gate(id))) throw new UnresolvedWrite("Resolve the earlier write first");
 
   let response: Response | undefined;
   try {
@@ -81,8 +83,7 @@ async function write(client: QueryClient, id: string, name: string): Promise<Res
     };
   } catch {
     const error = new UnresolvedWrite("Write outcome is unknown. Refresh before trying again.");
-    blocked(client).set(id, error);
-    throw error;
+    return block(client, id, error);
   }
 }
 
@@ -100,14 +101,13 @@ function applyTask(client: QueryClient, task: Task) {
 }
 
 export async function resolveTaskWrite(client: QueryClient, id: string) {
-  const ids = blocked(client);
-  const unresolved = ids.get(id);
+  const unresolved = client.getQueryData(gate(id));
   if (!unresolved) return;
   const task = await read<Task>(taskUrl(id), null, true);
   await client.cancelQueries(exactDetail(id));
-  if (ids.get(id) !== unresolved) return;
+  if (client.getQueryData(gate(id)) !== unresolved) return;
   applyTask(client, task);
-  ids.delete(id);
+  client.removeQueries({ queryKey: gate(id), exact: true });
   return task;
 }
 
@@ -137,11 +137,15 @@ function useTaskProjection() {
 }
 
 export function useTaskList() {
+  const client = useQueryClient();
   const query = useQuery({
     queryKey: listKey,
     queryFn: ({ signal }) => read<Task[]>("/api/tasks", signal),
     structuralSharing: (old, data) => (data as Task[]).map((task) =>
-      newer(task, (old as Task[] | undefined)?.find((row) => row.id === task.id)),
+      newer(
+        newer(task, (old as Task[] | undefined)?.find((row) => row.id === task.id)),
+        client.getQueryData<Task | null>(detailKey(task.id)),
+      ),
     ),
   });
   const project = useTaskProjection();
@@ -168,7 +172,7 @@ export function useRenameTask(id: string) {
     .catch(console.error);
   return useMutation({
     mutationKey: [...mutationKey, id],
-    scope: { id: "task:" + id },
+    scope: scopeFor(id),
     retry: false,
     mutationFn: (name: string) => write(client, id, name),
     onError: (error) => {

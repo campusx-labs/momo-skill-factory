@@ -43,11 +43,13 @@ const affected = (id: string) => ({
 const exactDetail = (id: string) => ({ queryKey: detailKey(id), exact: true });
 const taskUrl = (id: string) => "/api/tasks/" + encodeURIComponent(id);
 
-const blockedTasks = new WeakMap<QueryClient, Map<string, UnresolvedWrite>>();
-function blocked(client: QueryClient) {
-  let ids = blockedTasks.get(client);
-  if (!ids) blockedTasks.set(client, ids = new Map());
-  return ids;
+const gates = ["task-write-gate"] as const;
+const gate = (id: string) => [...gates, id] as const;
+const scopeFor = (id: string) => ({ id: "task:" + id });
+function block(client: QueryClient, id: string, error: UnresolvedWrite): never {
+  client.setQueryDefaults(gates, { gcTime: Infinity });
+  client.setQueryData(gate(id), Symbol());
+  throw error;
 }
 
 async function read<T>(url: string, signal: AbortSignal | null = null, fenced = false): Promise<T> {
@@ -59,7 +61,7 @@ async function read<T>(url: string, signal: AbortSignal | null = null, fenced = 
 }
 
 async function write(client: QueryClient, id: string, name: string): Promise<Result> {
-  if (blocked(client).has(id)) throw new UnresolvedWrite("Resolve the earlier write first");
+  if (client.getQueryData(gate(id))) throw new UnresolvedWrite("Resolve the earlier write first");
 
   let response: Response | undefined;
   try {
@@ -82,8 +84,7 @@ async function write(client: QueryClient, id: string, name: string): Promise<Res
     };
   } catch {
     const error = new UnresolvedWrite("Write outcome is unknown. Refresh before trying again.");
-    blocked(client).set(id, error);
-    throw error;
+    return block(client, id, error);
   }
 }
 
@@ -98,14 +99,13 @@ function applyTask(client: QueryClient, task: Task) {
 }
 
 export async function resolveTaskWrite(client: QueryClient, id: string) {
-  const ids = blocked(client);
-  const unresolved = ids.get(id);
+  const unresolved = client.getQueryData(gate(id));
   if (!unresolved) return;
   const task = await read<Task>(taskUrl(id), null, true);
   await client.cancelQueries(exactDetail(id));
-  if (ids.get(id) !== unresolved) return;
+  if (client.getQueryData(gate(id)) !== unresolved) return;
   applyTask(client, task);
-  ids.delete(id);
+  client.removeQueries({ queryKey: gate(id), exact: true });
   return task;
 }
 
@@ -121,6 +121,7 @@ export function usePatchTaskRename(id: string) {
 
   const mutation = useMutation({
     mutationKey,
+    scope: scopeFor(id),
     retry: false,
     mutationFn: async (intent: Intent) => {
       const result = await write(client, id, intent.name);
@@ -128,7 +129,13 @@ export function usePatchTaskRename(id: string) {
       return result;
     },
     onMutate: async ({ name, token }) => {
-      await client.cancelQueries(affected(id));
+      await client.cancelQueries({
+        predicate: (query) => affected(id).predicate(query) && (
+          query.queryKey[1] === "detail"
+            ? Boolean(query.state.data)
+            : (query.state.data as Task[] | undefined)?.some((task) => task.id === id) === true
+        ),
+      });
       const saved = new Map<QueryKey, string>();
       for (const [key, rows] of client.getQueriesData<Task[]>(lists)) {
         const previous = rows?.find((task) => task.id === id);
@@ -174,7 +181,7 @@ export function usePatchTaskRename(id: string) {
   });
 
   function rename(name: string) {
-    if (blocked(client).has(id) || client.isMutating({ mutationKey, exact: true })) return;
+    if (client.getQueryData(gate(id)) || client.isMutating({ predicate: (write) => write.options.scope?.id === scopeFor(id).id })) return;
     mutation.mutate({ name, token: ++nextToken });
   }
   return { rename, isPending: mutation.isPending, error: mutation.error, data: mutation.data };
