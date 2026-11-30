@@ -84,10 +84,9 @@ that claim. Check affected shared packages as required by their actual dependent
 and repository policy; do not run an unrelated app's build for reassurance.
 
 Record each gate as passed, failed, blocked, or not applicable with its reason.
-For application code, absence of a build script does not alone make build validation
-not applicable. For Markdown-only skill authoring, app builds are not applicable:
-validate frontmatter/resources, plugin packaging, and available skill evaluations
-instead, plus applicable repository lint/typechecks.
+If the app lacks a build script, check supported alternatives.
+Review the final diff and untracked files after checks. Remove artifacts your
+checks generated. Check for stale imports or invalidations when a read path changes.
 
 Report pre-existing unrelated failures separately; do not fix them without
 authorization. A required failing or blocked gate prevents "fully verified".

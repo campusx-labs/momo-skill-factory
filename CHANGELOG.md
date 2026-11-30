@@ -17,7 +17,7 @@ has its own section. New changes go in **Unreleased** until the next release.
 | --- | --- | --- |
 | Removed | `optimistic-updates` | Remove maintainer evaluation files from skill installs. |
 | Added | `optimistic-updates` | Add progressively loaded TanStack and Convex examples for favorite toggles and pending rename readers. |
-| Changed | `optimistic-updates` | Require explicit approval of the assessed plan before app edits and give one verdict per action. |
+| Changed | `optimistic-updates` | Require explicit approval of the assessed plan before app edits, give one verdict per action, and keep payment and purchase completion server-confirmed. |
 | Changed | `optimistic-updates` | Route assessment and implementation references separately and review each implemented slice against its approved scope. |
 | Added | `optimistic-updates` | Add the `optimistic-updates` skill for React and React Native. Install it independently of the demo. |
 | Added | `optimistic-updates` | The skill uses existing Convex data and requires TanStack Query for other API data. Migration from another client requires approval before implementation. |
