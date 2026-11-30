@@ -20,15 +20,15 @@ import type {
 	Surface,
 } from "../scene.types";
 
-// The core renderer mirrors the semantic colors in global.css.
+// The React Native core renderer mirrors these tokens from global.css.
 const palette = {
-	chip: "#272727",
-	skeleton: "#353535",
-	mediaOverlay: "rgba(0, 0, 0, 0.65)",
-	selected: "#454545",
-	primary: "#ffffff",
-	secondary: "#aeaeb2",
-	separator: "rgba(255, 255, 255, 0.16)",
+	chip: "#272727", // --color-video-chip
+	skeleton: "#353535", // --color-skeleton
+	mediaOverlay: "rgba(0, 0, 0, 0.65)", // --color-post-media-overlay
+	selected: "#454545", // --color-video-selected
+	primary: "#ffffff", // --color-label-primary
+	secondary: "#aeaeb2", // --color-label-secondary
+	separator: "rgba(255, 255, 255, 0.16)", // --color-separator
 };
 
 const styles = StyleSheet.create({
