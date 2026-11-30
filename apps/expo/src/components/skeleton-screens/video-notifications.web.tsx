@@ -1,7 +1,7 @@
-import { Popover } from "@heroui/react";
 import { useEffect, useState } from "react";
 import { useWindowDimensions } from "react-native";
 import { Bell, X } from "@/components/ui/icons";
+import { Popover } from "@/components/ui/popover";
 import { Button, View } from "@/components/ui/tailwind-controls";
 import { Text } from "@/components/ui/text";
 import {
@@ -39,47 +39,39 @@ function WideVideoNotifications({ onOpenSettings }: VideoNotificationsProps) {
 		setSettingsPending(true);
 	}
 
+	function closeNotifications() {
+		setOpen(false);
+	}
+
 	return (
-		<Popover isOpen={open} onOpenChange={setOpen}>
-			<Popover.Trigger<"button">
-				// Let React Native Web observe mousedown as well as mouseup.
-				render={(buttonProps) => (
-					<button {...buttonProps} type="button" onMouseDown={undefined} />
-				)}
-				aria-label="Notifications"
-				className="app-button w-11 p-0"
-			>
-				<Bell size={23} />
-			</Popover.Trigger>
-			<Popover.Content
-				placement="bottom end"
-				offset={8}
-				shouldFlip={false}
-				className="z-50 w-[480px] max-w-[calc(100vw-24px)] overflow-y-auto rounded-xl border border-separator bg-video-surface shadow-xl"
-			>
-				<Popover.Dialog aria-label="Notifications">
-					<View className="min-h-14 flex-row items-center border-b border-separator px-4">
-						<Text
-							size="headline"
-							emphasized
-							role="heading"
-							aria-level={2}
-							className="flex-1"
-						>
-							Notifications
-						</Text>
-						<Button
-							aria-label="Close notifications"
-							className="w-11 p-0"
-							onPress={() => setOpen(false)}
-						>
-							<X size={22} />
-						</Button>
-						<NotificationSettingsButton onPress={openSettings} />
-					</View>
-					<NotificationEmpty />
-				</Popover.Dialog>
-			</Popover.Content>
+		<Popover
+			isOpen={open}
+			onOpenChange={setOpen}
+			aria-label="Notifications"
+			trigger={<Bell size={23} />}
+			triggerClassName="app-button w-11 p-0"
+			className="z-50 w-[480px] max-w-[calc(100vw-24px)] overflow-y-auto rounded-xl border border-separator bg-video-surface shadow-xl"
+		>
+			<View className="min-h-14 flex-row items-center border-b border-separator px-4">
+				<Text
+					size="headline"
+					emphasized
+					role="heading"
+					aria-level={2}
+					className="flex-1"
+				>
+					Notifications
+				</Text>
+				<Button
+					aria-label="Close notifications"
+					className="w-11 p-0"
+					onPress={closeNotifications}
+				>
+					<X size={22} />
+				</Button>
+				<NotificationSettingsButton onPress={openSettings} />
+			</View>
+			<NotificationEmpty />
 		</Popover>
 	);
 }
