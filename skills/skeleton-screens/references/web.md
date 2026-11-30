@@ -5,9 +5,10 @@
 Inspect actual UI primitives, CSS/theme conventions, framework loaders, and
 resolved renderer versions. Place reusable placeholders inside the real content's
 shared layout ([examples](shared-frame.md)). Reuse suitable installed skeleton
-components; otherwise create lightweight shapes with existing HTML/CSS or UI components. Keep colors, optional
-animation, and reduced-motion handling reusable across pages. Do not add a UI
-framework or separately drawn page layout just for placeholders.
+components; otherwise create lightweight shapes with existing HTML/CSS or UI
+components. Keep colors, optional animation, and reduced-motion handling reusable
+across pages. Do not add a UI framework or separately drawn page layout just for
+placeholders.
 
 Derive text placeholders from the shared typography styles. Both states must
 inherit media aspect ratios, card constraints, gaps, and breakpoints from the

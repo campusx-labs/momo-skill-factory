@@ -116,7 +116,7 @@ const runs = manifest.runs.map((run) => {
 	);
 	requireRecord(
 		createHash("sha256").update(rubricText).digest("hex") === run.rubricHash,
-		`Rubric changed after preparation: ${run.runId}`,
+		`Rubric missing or changed after preparation: ${run.runId}`,
 	);
 	const rubric = JSON.parse(rubricText);
 	requireRecord(

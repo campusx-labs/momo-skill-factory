@@ -2,6 +2,16 @@
 
 Names and styling are illustrative; use the app's own components, tokens, and styling system.
 
+## Contents
+
+- [The rule](#the-rule)
+- [React web card](#react-web-card)
+- [React Native row](#react-native-row)
+- [Composition level](#composition-level-several-sections)
+- [Separate fallback](#separate-fallback-suspense)
+- [Repair](#repair-extract-a-frame-from-an-existing-component)
+- [Anti-patterns](#anti-patterns)
+
 ## The Rule
 
 One frame owns containers, arrangement, spacing, media proportions, and text
@@ -47,7 +57,8 @@ function ArticleRowFrame({ thumbnail, headline, placeholder }: RowSlots) {
   );
 }
 export const ArticleRow = ({ article }: { article: ArticleData }) => (
-  <ArticleRowFrame thumbnail={<Image source={article.thumbnail} style={StyleSheet.absoluteFill} />}
+  <ArticleRowFrame
+    thumbnail={<Image source={article.thumbnail} style={{ width: "100%", height: "100%" }} />}
     headline={<Text style={type.headline}>{article.title}</Text>} />
 );
 export const ArticleRowSkeleton = () => (
@@ -56,8 +67,9 @@ export const ArticleRowSkeleton = () => (
 );
 ```
 
-Set `aspectRatio` on `styles.thumbnail`. Use `type.headline` and the app's font
-scaling rules to size the placeholder line. Keep any loading status outside the hidden row.
+Give `styles.thumbnail` a definite dimension, such as a width, and an `aspectRatio`
+so the image and placeholder have a frame to fill. Use `type.headline` and the app's
+font scaling rules to size the placeholder line. Keep loading status outside the hidden row.
 
 ## Composition Level (Several Sections)
 
@@ -67,17 +79,32 @@ function FeedLayout({ header, items }: { header: ReactNode; items: ReactNode }) 
 }
 const loaded = <FeedLayout header={<FeaturedStrip entries={data.featured} />}
   items={data.articles.map((article) => <ArticleRow key={article.id} article={article} />)} />;
-const loading = <FeedLayout header={<FeaturedStripSkeleton />} items={<ArticleRowSkeleton />} />;
+// Keep placeholderKeys bounded to a representative viewport.
+const loading = <FeedLayout header={<FeaturedStripSkeleton />}
+  items={placeholderKeys.map((key) => <ArticleRowSkeleton key={key} />)} />;
 ```
 
-Apply this only to the levels the skeleton actually draws. A skeleton for one card needs a card frame, not a screen frame.
-For virtualized lists, keep one `FlatList` or virtualizer with the same header and separators. Pass a bounded set of placeholder keys as loading data and render those rows through the same row frame. Placeholder keys must never collide with record IDs.
+Apply this only to the levels the skeleton actually draws. A skeleton for one card
+needs a card frame, not a screen frame.
+For virtualized lists, keep one `FlatList` or virtualizer with the same header and
+separators. Pass a bounded set of placeholder keys as loading data and render those
+rows through the same row frame. Placeholder keys must never collide with record IDs.
 
 ## Separate Fallback (Suspense)
 
-`<Suspense fallback={<ProductCardSkeleton />}><ProductDetails /></Suspense>` uses
-the same `ProductCardFrame` in the fallback and loaded card. Keep the frame and
-fallback available before the resource they cover loads.
+```tsx
+function ProductDetails() {
+  return <ProductCard product={readProduct()} />;
+}
+
+<Suspense fallback={<ProductCardSkeleton />}>
+  <ProductDetails />
+</Suspense>;
+```
+
+Here `readProduct()` reads from an existing resource that suspends while pending.
+Both states use `ProductCardFrame`. Keep the frame and fallback available before the
+resource loads.
 
 ## Repair: Extract a Frame From an Existing Component
 

@@ -159,12 +159,13 @@ one proposal for the requested scope:
 - **Affected consumers:** <other screens using changed components>
 - **Dependencies or structural changes:** <none, or package and compatibility evidence>
 - **Verification plan:** <behavior cases and repository checks>
-- **Unknowns:** <missing evidence and how to resolve it>
+- **Unknowns:** <missing evidence and how to resolve it, including whether perceived benefit has been measured>
 
-Approve which rows to implement?
+Approve which RECOMMEND rows to implement?
 ```
 Omit rows the user did not ask about. A source-only or screenshot assessment marks
-evidence as provisional.
+evidence as provisional. If the target or an implementation boundary is missing,
+end by requesting it instead of asking for approval.
 
 Ask for approval and wait before application changes unless existing authorization
 covers the concrete plan. Implement only approved regions; a declined proposal
@@ -219,12 +220,15 @@ verified; missing runtime access leaves runtime claims blocked even if static
 checks pass. Do not equate a web build with native behavior or a scaffold with a
 working loading experience.
 
-End with one overall status, as in the region table plus:
+After the region table and any approval question, end with one overall status:
 
-- **ASSESSED, NO CHANGES**: proposal only, or approval declined.
+- **ASSESSED, NO CHANGES**: no application changes made: proposal awaiting approval, approval declined, or no change suitable.
 - **IMPLEMENTED, VERIFIED**: every required check passed.
 - **IMPLEMENTED, VERIFICATION FAILED**: a required check ran and failed.
 - **IMPLEMENTED, VERIFICATION BLOCKED**: required evidence could not be collected.
+
+If any required check failed, use VERIFICATION FAILED even when others are blocked;
+list blocked checks separately.
 
 For implemented work, list each check as passed, failed, blocked, or not applicable
 with its platform, and list **deviations from the approved plan** (for example, an
