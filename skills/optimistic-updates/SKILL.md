@@ -1,144 +1,99 @@
 ---
 name: optimistic-updates
 license: Momo Skill Factory Restricted Use License 1.0 (see skills/LICENSE in the source catalog)
-description: "Assess, implement, repair, and verify optimistic server updates in React web and React Native apps, including Expo. Use for an action, screen, module, or whole app, or to fix rollback, reconciliation, and overlapping writes. Uses existing Convex data or TanStack Query for other API data, with approved migration when needed. Not for local drafts or general fetching setup. Assess first; implementation requires approval."
+description: "Assess first and get explicit approval before edits. Assess, implement, repair, and verify optimistic server updates in React web and React Native apps, including Expo. Use for an action, screen, module, whole app, or rollback, reconciliation, and overlapping writes. Supports existing Convex data and TanStack Query for other API data, with approved migration. Excludes local drafts and general fetching setup."
 ---
 
 # Optimistic Updates
 
-Show a useful provisional result, then reconcile it with the server. A valid
-assessment may recommend no optimistic change.
+## Approval gate
 
-## Contract
+**Read only until explicit user approval of named actions and their concrete
+approach.** Change no application files, packages, providers, or config before
+approval, including small fixes. “Fix it” and “make it instant” request an
+assessment. Skill invocation alone does not authorize application changes.
+Reuse existing explicit approval when it covers the same assessed plan.
 
-- Support two owners: native Convex for existing Convex-backed data; TanStack
-  Query for other API data. Another client requires approved migration to
-  TanStack, not a second cache or an alternative implementation route.
-- Follow the consuming repository's instructions. Obtain approval for named
-  actions and their concrete approach before application edits, package changes,
-  provider repairs, or reader migration. Reuse existing approval when it covers
-  that plan; skill invocation alone does not authorize application changes.
-- If required TanStack adoption or migration is declined, stop that implementation
-  and report no changes. Do not offer local state, Context, another library,
-  Convex migration, another owner, or another approval menu as a workaround.
-  Resume only when the developer explicitly reopens the TanStack approach.
-- A provisional result must not claim acceptance, grant access, unlock irreversible
-  effects, claim delivery, or navigate using an unconfirmed server identity.
-- A shared provisional entity change must reach every affected reader in the same
-  running app, including readers mounted while pending. Preserve each view's
-  membership, order, and shape. Narrow the provisional claim when appropriate,
-  not the set of readers of that claim. A local draft or spinner is not a shared
-  optimistic update.
-- Use one provisional owner for the affected records. Separate domains may use
-  separate supported owners; split ownership of the same affected records needs
-  resolution. Do not patch independent Convex and TanStack copies of those records.
+First give the assessment and a concrete proposal. End with one approval
+question for the proposed next step. An assessment-only request stops there.
+Keep the assessment read only even when you expect a safe change.
 
-## 1. Inspect the Requested Scope
+## 1. Assess the requested level
 
-Start at the action's event, hook, and real write. For a screen, discover its
-server-changing actions; for a module or app, inventory actions by data boundary.
-Keep one verdict per action: a rename read by list, detail, and header is one
-write with three readers. Distinguish local drafts, placeholders, and existing
-optimism. For task CRUD and dependent effects, use the workflow examples in
-[assessment](./references/assessment.md#screens-and-dependent-actions).
+- **Action:** Trace its event, hook, real server write, and affected readers.
+- **Screen or module:** Inventory actions in that feature. Track shared readers
+  and dependent actions, including local controls.
+- **App:** Inventory by data boundary. Reuse owner and platform evidence, rank
+  a first set, and state any unassessed scope. If authorized, distribute
+  independent read-only assessments; otherwise scan in bounded groups.
 
-Identify the executable app and inspect its manifest, workspace/lockfile
-resolution, installed APIs, providers, and verification scripts. A factory root,
-sibling demo, or installed package alone is not evidence about the target owner.
-Establish a shared context once per boundary: app path, versions, package manager,
-stable client/provider, ordinary reads/writes, query conventions, SSR/native
-lifecycle, governing rules, and available checks. Reuse it; inspect action-specific
-readers, contracts, recovery, and conflicts without repeatedly rescanning setup.
+Read [assessment](./references/assessment.md) for decisions and reader coverage.
+Start from the executable app, its declared scripts, real providers, and
+installed versions. Identify the provisional claim, contract, benefit, affected
+query shapes and future readers, and failure, refetch, and overlap policy.
 
-For broad requests, delegate independent read-only assessments when the host
-supports and permits it. Supply the shared context, assigned actions, relevant
-references, evidence requirements, and no-write boundary; forbid recursive
-delegation. Aggregate conflicts and keep one writer per overlapping slice.
-Without delegation, use bounded sequential batches and track remaining scope.
-Never claim app-wide coverage from a sample. Keep a compact action ledger in the
-conversation: action, verdict, owner/readers, dependency or gap, approval, and
-verification status. Do not create a report file unless requested or conventional.
+For each action choose **exactly one** verdict:
 
-## 2. Decide and Select the Supported Route
+| Verdict | Meaning and next step |
+| --- | --- |
+| **RECOMMEND** | A useful preview and proportionate recovery are supported. Propose the concrete change, including repair of an existing defective layer. |
+| **CONDITIONAL** | Name the missing contract, owner, or proof and the next step to resolve it. |
+| **DO NOT RECOMMEND** | Recovery or benefit is inadequate. Offer pending feedback if useful. |
+| **ALREADY PRESENT** | The requested optimism exists. Identify coverage and verification gaps; reuse it. |
+| **NOT APPLICABLE / NOT IMPLEMENTED** | Local state or no real write. Cite the boundary. |
 
-Read [assessment](./references/assessment.md). Establish the provisional claim,
-interaction benefit, authoritative contract, affected readers, recovery, and
-concurrency/refetch policy. Attribute supplied evidence rather than inventing
-inspection or rediscovering established facts without a reason.
+A provisional result must never claim acceptance, unlock permissions,
+irreversible work, delivery, or real-ID navigation.
+Claim a completed payment or purchase only after server confirmation.
 
-Use one action verdict:
+## 2. Present the plan and wait
 
-- **RECOMMEND:** useful, predictable result with an evidenced reader and recovery
-  mechanism. A plausible design alone is insufficient.
-- **CONDITIONAL:** potentially suitable, but name the precise missing contract,
-  setup, migration, or proof and how to resolve it.
-- **DO NOT RECOMMEND:** benefit or credible recovery is inadequate.
-- **ALREADY PRESENT:** assess the existing layer and name any repair; do not add
-  another layer. Existing does not mean correct or verified.
-- **NOT APPLICABLE / NOT IMPLEMENTED:** local-only behavior or no real write path.
+Use one row per action at any level:
 
-For each verdict, distinguish suitability from readiness and verification in a
-short explanation; no extra scoring system is required. Do not withhold a
-recommendation when repository evidence, attributed supplied proof, or a bounded
-experiment establishes all relevant conditions. A successful uniqueness precheck
-is not a reservation, and an old GET response is not pending-read coverage.
+`Action | Verdict | Evidence (write, owner, readers) | Next step`
 
-Route by actual reads:
+For the proposed approved set, name the provisional value, shared keys or
+query variants, scope of setup or reader migration, reconciliation and
+rejection/overlap policy, and how you will verify pending, success, and failure.
+End with “Do you approve [named action(s) and approach]?” When there is no
+eligible action, name the next safe assessment or pending-feedback option if one
+exists. If no change is appropriate, close the assessment without an edit.
 
-| Data path | Read next | Action |
-| --- | --- | --- |
-| Existing native Convex or Convex adapter | [Convex](./references/convex.md) | Native optimism; prove adapter propagation if present |
-| Existing ordinary API TanStack owner | [TanStack](./references/tanstack.md) | Reuse the verified client and shared readers |
-| Fetch hooks, another client, framework loaders, or broken setup | [TanStack foundation](./references/tanstack.md#required-migration) | Plan the required TanStack foundation and complete affected-reader migration |
-| Same affected records across independent owners | Relevant owner references | Remain conditional until one coherent supported path is established |
+Scoped approval covers named **RECOMMEND** actions and their stated approaches
+within the user's limits. Resolve **CONDITIONAL** actions before seeking
+implementation approval. Approval of a bounded feasibility check authorizes
+only that check.
 
-Do not install Convex to avoid TanStack. Do not migrate unrelated domains merely
-because an app has several owners. An ineligible action needs no cache migration.
+## 3. Implement and check the approved slice
 
-## 3. Agree on a Concrete Plan
+Use one provisional owner per affected record. All affected readers, including
+readers mounted while pending, must see the shared claim without losing their
+membership, order, or shape.
 
-Present the evidence and action verdicts, then the named implementation scope:
+| Actual reads | Approved route |
+| --- | --- |
+| Convex reactive data or its TanStack adapter | [Convex](./references/convex.md), using native optimism and verified adapter propagation. |
+| API data owned by TanStack Query | [TanStack](./references/tanstack.md), reusing the stable client. |
+| Fetch hooks, loaders, other clients, or broken setup | [TanStack migration](./references/tanstack.md#required-migration). Establish the complete affected-reader foundation first. If declined, stop without a workaround or edits. |
+| Independent owners for the same affected records | Resolve the ownership gap before optimism. |
 
-- Exact provisional claims and effects that must wait.
-- Owner, affected keys/functions/arguments, future readers, and data shapes.
-- Packages, compatibility, provider changes, migration size, and preserved behavior.
-- Success/identity reconciliation, rejection, uncertain outcomes, retry input,
-  refetch policy, overlapping writes, and dependencies between actions.
-- Focused behavior proof and exact target-app lint, typecheck, and build/bundle
-  checks from [verification](./references/verification.md).
+Read only the approved owner route and [verification](./references/verification.md).
+For migration discovery, read the relevant setup section before quoting files or
+packages. Use installed APIs. Immediately run the cheapest discriminating check,
+repair a local failure before expanding, and run the required app checks. Report
+a blocker after three unsuccessful repair attempts.
 
-Ask for approval only where the existing authorization does not cover this plan.
-If a condition requires a prototype, propose a bounded disposable feasibility
-check with its hypothesis, allowed files/commands, and observable pass condition.
-Approval for that check does not authorize application migration or implementation.
-Resolve the condition from its result before upgrading the verdict or editing the
-app. Honor repository restrictions on new tests, dependencies, fixtures, and tools.
+## 4. Review and report
 
-## 4. Implement and Verify in Slices
+Use a fresh read-only reviewer when the host supports one. Otherwise self-review
+the diff against the same checklist and cite file:line evidence. Check approved
+scope, every reader, one owner, rollback/overlap, app conventions and types,
+structure, dead code or duplication, lint/typecheck/build, and focused test
+changes where a test setup and repo rules permit. Verify findings before fixing;
+at most two review rounds.
 
-Establish the approved foundation and verify ordinary reads, writes, errors, and
-navigation first. Then use the relevant owner reference and installed APIs to
-make the smallest coherent change. Keep shared correctness in the data/mutation
-layer, preserve application conventions, and avoid unrelated cleanup.
-
-Immediately run the cheapest check capable of exposing the intended defect.
-Repair that slice before expanding. If evidence contradicts the approach,
-reassess the nearest controlling boundary. After three unsuccessful repairs of
-the same defect, report the evidence and blocker instead of accumulating fixes.
-
-Prove pending visibility, existing/new readers, canonical success, rejection,
-uncertain outcomes, and relevant overlap/lifecycle/query shapes under controlled
-latency and failure in an authorized dev/test target. Run the required target-app
-static and build/bundle checks. A fast successful request, a diff, or a web build
-is not proof of optimism or native behavior.
-
-## 5. Report Evidence and Remaining Scope
-
-Report per-action outcomes, changed boundaries, actual commands/results, platform
-coverage, and unassessed or unresolved scope. Attribute supplied logs. Never mark
-planned checks as passed or promise offline durability from an in-memory cache.
-
-For implemented work, any required executed failure means **IMPLEMENTED,
-VERIFICATION FAILED**; list blocked checks separately. Otherwise missing required
-evidence means **IMPLEMENTED, VERIFICATION BLOCKED**. Neither is fully verified.
-For ineligible or declined work, report the assessment/refusal and no implementation.
+Report implemented actions, actual checks, review findings or disposition, and
+platform gaps. Required checks that fail mean **IMPLEMENTED, VERIFICATION FAILED**.
+Missing required evidence means **IMPLEMENTED, VERIFICATION BLOCKED**. Attribute
+supplied evidence. For ineligible and declined work, report the decision and
+which changes were declined.

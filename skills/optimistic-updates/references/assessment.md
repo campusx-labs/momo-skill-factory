@@ -30,10 +30,9 @@ contract, not the label on the button:
    counts, search results, and paginated windows. If correctness costs outweigh
    the interaction benefit, do not recommend optimism.
 
-Use RECOMMEND only when useful provisional state and proportionate recovery are
-supported. Use CONDITIONAL for a resolvable missing boundary or fact. Use DO NOT
-RECOMMEND when benefit or recovery is inadequate. ALREADY PRESENT and NOT
-APPLICABLE / NOT IMPLEMENTED must include evidence and any requested repair scope.
+For predictable, recoverable display changes, a supported owner and a concrete
+reader/recovery plan can support RECOMMEND from source. Verify the proposed
+behavior after approval. Reserve CONDITIONAL for a specific missing prerequisite.
 
 Give one verdict per write/action, with reader-specific gaps underneath it. Do
 not split the same rename into list, detail, and header actions. Carry supplied
