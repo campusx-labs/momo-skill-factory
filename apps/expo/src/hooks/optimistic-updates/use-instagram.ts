@@ -14,17 +14,17 @@ import {
 import { randomUUID } from "expo-crypto";
 import { useRef } from "react";
 import {
-	type DemoMode,
-	instanceKey,
-	writeKey,
-} from "@/constants/optimistic-updates/demo";
-import {
 	ApiError,
 	changeLiked,
 	isInstagramError,
 	loadInstance,
 	restartInstance,
-} from "@/lib/optimistic-updates/instagram-api";
+} from "@/api/optimistic-updates/instagram-api";
+import {
+	type DemoMode,
+	instanceKey,
+	writeKey,
+} from "@/constants/optimistic-updates/demo";
 
 export type { DemoMode } from "@/constants/optimistic-updates/demo";
 

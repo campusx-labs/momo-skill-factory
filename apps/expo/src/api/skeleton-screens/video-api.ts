@@ -11,11 +11,11 @@ import type {
 	VideoSectionResponses,
 	VideoThumbnail,
 } from "@momo/contracts/skeleton-screens";
+import { getApiUrl } from "@/api/api-url";
+import { requestJson } from "@/api/request-json";
 import { artwork, channelAvatars } from "@/constants/skeleton-screens/artwork";
 import { categories } from "@/constants/skeleton-screens/demo";
 import type { VideoFilters } from "@/constants/skeleton-screens/query-keys";
-import { getApiUrl } from "@/lib/api-url";
-import { requestJson } from "@/lib/request-json";
 
 type Simulation = {
 	latency: VideoLatency;

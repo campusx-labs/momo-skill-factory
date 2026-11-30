@@ -1,12 +1,12 @@
 import type { VideoSectionResponses } from "@momo/contracts/skeleton-screens";
 import { useQuery } from "@tanstack/react-query";
+import { fetchVideoSection } from "@/api/skeleton-screens/video-api";
 import type {
 	LoadingSettings,
 	SectionTarget,
 } from "@/constants/skeleton-screens/demo";
 import { videoKeys } from "@/constants/skeleton-screens/query-keys";
 import type { SimulationRun } from "@/lib/skeleton-screens/simulation-run";
-import { fetchVideoSection } from "@/lib/skeleton-screens/video-api";
 
 type VideoResource = keyof VideoSectionResponses;
 

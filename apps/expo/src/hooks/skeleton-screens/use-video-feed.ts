@@ -1,6 +1,7 @@
 import type { VideoPage } from "@momo/contracts/skeleton-screens";
 import { useInfiniteQuery } from "@tanstack/react-query";
 import { useState } from "react";
+import { fetchVideoPage } from "@/api/skeleton-screens/video-api";
 import type { LoadingSettings } from "@/constants/skeleton-screens/demo";
 import {
 	type VideoFilters,
@@ -10,7 +11,6 @@ import {
 	createFeedAttempt,
 	type SimulationRun,
 } from "@/lib/skeleton-screens/simulation-run";
-import { fetchVideoPage } from "@/lib/skeleton-screens/video-api";
 
 export function useVideoFeed(
 	filters: VideoFilters,

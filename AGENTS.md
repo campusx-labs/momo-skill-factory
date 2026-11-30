@@ -55,6 +55,8 @@
   styles on web from `src/heroui.css` via `heroui-styles.web.ts`. Web components and
   native fallbacks share app-owned `*.types.ts`.
 - Group components, hooks, API clients, and constants by demo feature.
+  Keep demo server clients and shared transport in `src/api/` and focused
+  utilities without network access in `src/lib/`.
   `optimistic-updates` is the feature; Instagram is its presentation. Keep query keys,
   storage keys, state, resets, and simulation controls scoped to that feature.
 - Use regular `.ts` backend files with Bun. Keep the Express entry point at
