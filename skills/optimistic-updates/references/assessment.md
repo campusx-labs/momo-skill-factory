@@ -28,18 +28,24 @@ evidence below.
 
 A timeout may follow a committed write. Choose recovery by what the write does.
 
-- **Repeatable set-to-value.** Sending the complete desired field value, such
-  as `PUT {favorite: true}` or `PATCH {title: "X"}`, is safe to repeat when
-  setting the field is the whole effect. Refetch the authoritative record and
-  reconcile to its current value, or resend the same desired value under the
-  existing conflict policy. Keep newer intent intact. This client-side
-  recovery needs no operation ID or server or contract change. A refetch
-  establishes current state. Reserve acceptance claims for confirmed writes.
-- **Non-repeatable effect.** For creates without a request ID, increments,
-  invert-style updates, or payments, use authoritative outcome lookup or replay
-  only with evidenced deduplication. If neither is available, use the
-  [CONDITIONAL server or contract change route](../SKILL.md#conditional-routes)
-  when a guarantee can be added.
+- **Prove repeatability from the handler or API contract.** A request body
+  alone cannot prove its effects. When the effect is unknown, use **RECOMMEND,
+  needs a proof** for an otherwise suitable action and inspect or test it
+  before implementation. An invert control can send an explicit next value
+  such as `PUT {favorite: true}`.
+- **Repeatable set-to-value.** If setting the field is the whole effect, prefer
+  an available authoritative status lookup. Otherwise refetch and compare or
+  resend the same desired value under the existing conflict policy. If a
+  revision-checked resend conflicts, refetch and compare. Preserve newer
+  intent. Recovery needs no server or contract change. A matching read
+  establishes display agreement. Claim acceptance only on confirmation.
+- **Non-repeatable effect.** Examples include creates without deduplication,
+  increments, server-side inversions, payments, and field assignments that
+  trigger counters, notifications, webhooks, or workflow transitions. Prefer
+  authoritative lookup. Replay an unresolved write only with evidenced
+  deduplication. If the required guarantee is missing, use
+  [CONDITIONAL route selection](../SKILL.md#conditional-routes): bounded proof,
+  server or contract change, or fallback as applicable.
 
 ## Ownership and Readers
 

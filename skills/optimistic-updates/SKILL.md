@@ -26,9 +26,10 @@ Never:
 
 - Edit application code, repair setup, install packages, or migrate readers
   before approval of the named actions and concrete changes.
-- Use provisional state to grant access, claim acceptance, fulfillment or
-  delivery, unlock irreversible effects, or use an unconfirmed server ID for
-  navigation or dependent writes.
+- Use provisional state to claim acceptance (**submitted**, **sent**, or
+  **booked**), mark an invoice **paid**, grant access, claim delivery or fulfillment, or
+  unlock irreversible effects. Wait for confirmation before shipping or
+  fulfilling an order, navigating with a server ID, or starting dependent writes.
 - Give the same affected records two owners or patch a second cache.
 - Work around a declined setup or migration using local state, Context, a
   custom store, another library, a Convex migration, escalation, or another
@@ -87,6 +88,11 @@ them. Give each action three fields.
 | **CONDITIONAL** | An absent or unknown server or contract guarantee controls suitability. | Name the guarantee and [choose one route](#conditional-routes). |
 | **DO NOT RECOMMEND** | The claim remains unsafe or costs more than it helps even with feasible changes, or the benefit is unclear. | Explain why and offer pending feedback. |
 | **NOT APPLICABLE** | The action has no server write, including local drafts, placeholders, and unimplemented write paths. | Name the local behavior or missing write. |
+
+Use **DO NOT RECOMMEND** for an optimistic “Paid” label or fulfillment based
+on a pending payment. Show “Paying…” or “Payment pending” and disable duplicate
+submission until the outcome is known. Show “Paid” or enable fulfillment only
+when the server confirms the corresponding effect.
 
 ### Conditional Routes
 
@@ -154,7 +160,7 @@ it controls the proposal.
 - **Keys/functions and files** — <shapes, argument variants, affected paths and approved edit boundaries>
 - **Packages and migration** — <compatibility, providers, migration size, preserved behavior, and migrate-or-stop choice if needed>
 - **Recovery and overlap** — <canonical result and ID, rejection, unknown outcome, retry input, refetch, overlap and dependent actions>
-- **Verification plan** — <baseline, proof if needed, focused checks, exact target commands and platforms>
+- **Verification plan** — <baseline, proof if needed, focused checks, exact target commands and platforms. For needs a proof, name files, commands and the pass condition>
 - **Unknowns** — <missing evidence, hypothesis, approved files/commands and pass condition for a proof>
 - **Review mode and token cost** — <selected mode, estimated token cost or unknown, optional second reviewer if justified>
 
@@ -167,12 +173,12 @@ Example of an action that needs no implementation:
 | --- | --- | --- | --- | --- | --- | --- |
 | Rename task | List, detail, header, including first mount | Task QueryClient | present, sound | RECOMMEND | Supplied runtime trace shows pending visibility, canonical success and rejection recovery in all three views | ready (keep existing behavior, no edits) |
 
-A bounded proof is disposable and tests one hypothesis against an observable
-pass condition. Get approval for its files and commands. Proof-only approval
-ends at the result. Approval that names both the proof and implementation
-permits the named changes after the proof passes. If the proof fails or is
-blocked, report it and reassess. Reassess a narrower claim before proposing its
-implementation. Skill invocation alone authorizes assessment.
+For **needs a proof**, name the disposable proof's files, commands, and observable
+pass condition in the action's proposal. Approval of that action authorizes
+the proof and the named implementation if it passes. Continue on a pass without
+asking again. If the user limits approval to the proof, stop at its result.
+On a failed or blocked proof, report and reassess. Reassess a narrower claim
+before proposing it. Skill invocation alone authorizes assessment.
 
 ## 4. Implement in Slices
 
