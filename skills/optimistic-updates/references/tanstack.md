@@ -136,7 +136,8 @@ Use the app's stable QueryClient and API helpers. Reads reflect accepted writes.
 If global callbacks can throw, record acceptance in `saveName` before returning.
 `reportRenameError` distinguishes definitive rejection, unknown outcome pending
 refetch, and accepted writes with client errors. Keep retries gated if refetch
-cannot establish the outcome.
+cannot establish the outcome. Cancel in-flight reads before settlement refetch
+so it can obtain a fresh result even for a detail key's first GET.
 
 ```ts
 import { skipToken, useMutation, useMutationState, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -168,16 +169,20 @@ export function useItem(id: string) {
 export function useRename() {
   const client = useQueryClient();
   const reads = (id: string) => [list, detail(id)].map((queryKey) => ({ queryKey, exact: true }));
+  const cancel = (id: string) => Promise.all(reads(id).map((filter) => client.cancelQueries(filter)));
   return useMutation({
     mutationKey, mutationFn: saveName, retry: false,
     onSuccess: async (saved, { id }) => {
-      await Promise.all(reads(id).map((filter) => client.cancelQueries(filter)));
+      await cancel(id);
       client.setQueryData<Item[]>(list, (rows) => rows?.map((row) => row.id === id ? saved : row));
       client.setQueryData(detail(id), saved);
     },
     onError: reportRenameError,
-    onSettled: (_saved, _error, { id }) => Promise.all(reads(id).map((filter) =>
-      client.invalidateQueries(filter, { throwOnError: true }).catch(reportRefetchError))),
+    onSettled: async (_saved, _error, { id }) => {
+      await cancel(id);
+      await Promise.all(reads(id).map((filter) =>
+        client.invalidateQueries(filter, { throwOnError: true }).catch(reportRefetchError)));
+    },
   });
 }
 ```
