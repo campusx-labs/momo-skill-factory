@@ -44,5 +44,7 @@ where the change reaches them.
   changed by fixes. Limit review to two rounds and disclose remaining findings.
   Remove scratch or harness files you created for this work.
 
-Report findings, changes, remaining scope, deviations with reasons, and the
-evidence, platform, and outcome of each check.
+Report who reviewed (self-review or the named separate reviewer), findings,
+changes, remaining scope, deviations with reasons, and the evidence, platform,
+and outcome of each check. Then close with the status label and, if you changed
+files, the commit question.

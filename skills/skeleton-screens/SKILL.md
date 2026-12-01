@@ -54,14 +54,15 @@ table, approval question, and status.
    family, then a fresh read-only session.
    Give either only those materials. Otherwise reread the diff from disk yourself.
    Confirm, fix, and recheck findings as that checklist directs.
-6. **Report.** Claim a second or independent review only with the separate
-   reviewer's launch method and returned findings or clearance. Self-review after
-   a failed launch or empty wait. Label your reread self-review and advise
-   independent review. Use the [report outline](references/verification.md#review)
-   and close with one status label. Name missing runtime evidence. Describe
-   unobserved visual or UX effects as intended. Claim gains only with matched evidence.
-7. **Ask to commit.** If there are reviewed changes, ask after reporting whether
-   to commit them on the current branch. Implementation approval covers edits only.
+6. **Report.** Say who reviewed the diff. Call it a self-review unless a separate
+   reviewer ran and returned findings or clearance; then name how you launched it.
+   A failed launch or empty wait is a self-review. After a self-review, advise an
+   independent review. Use the [report outline](references/verification.md#review).
+   Name missing runtime evidence. Describe unobserved visual or UX effects as
+   intended. Claim gains only with matched evidence.
+7. **Close.** End with one status label. If you changed files, add this exact
+   last line: "Should I commit these changes on the current branch?"
+   Implementation approval covers edits only.
    After an explicit yes to committing, include only files you changed. Ask before
    including files with pre-existing uncommitted changes. Honor declines, stay on
    the current branch, and never push.
