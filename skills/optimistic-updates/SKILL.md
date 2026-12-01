@@ -37,6 +37,7 @@ assessment may recommend no optimistic change.
 
 Start at the action's event, hook, and real write. For a screen, discover its
 server-changing actions. For a module or app, inventory actions by data boundary.
+Distinguish local drafts, placeholders, and existing optimism.
 Keep one verdict per action with reader-specific gaps underneath. A rename read
 by list, detail and header is one action with three readers. For broad scope,
 assess in bounded batches and claim only the coverage you assessed. Do not create
@@ -114,10 +115,12 @@ If neither returns findings or clearance, reread the diff from disk as a self-re
 ## 5. Report Evidence and Remaining Scope
 
 Report per-action outcomes, changed boundaries, commands with working directories
-and results, actual platform coverage, review findings and reviewer, and
-unassessed or unresolved scope. Call it a self-review unless a separate reviewer
-returned findings or clearance. Attribute supplied logs. Never mark planned
-checks as passed or promise offline durability from an in-memory cache.
+and results, actual platform coverage, review findings, and unassessed or
+unresolved scope. Say who reviewed. Call it a self-review unless a separate
+reviewer ran and returned findings or clearance. Name how you launched a
+separate reviewer that returned a result. A failed launch or empty wait is a
+self-review. Attribute supplied logs. Never mark planned checks as passed or
+promise offline durability from an in-memory cache.
 
 For implemented work, any required executed failure means **IMPLEMENTED,
 VERIFICATION FAILED**. List blocked checks separately. Otherwise missing required
