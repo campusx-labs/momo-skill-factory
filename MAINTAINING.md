@@ -51,10 +51,11 @@ and specific in reviews; discuss code and evidence, not personal traits.
 ## Catalog changes and releases
 
 For consumer-facing skill changes, add an entry under `Unreleased` in
-[CHANGELOG.md](CHANGELOG.md). Identify the affected skills, compatibility impact,
-validation, and migration steps when required. Explain the intended patch/minor/major
-impact in the PR; update the root catalog version during release preparation.
-Demo-only and internal tooling changes do not require a catalog version bump.
+[CHANGELOG.md](CHANGELOG.md). Name the affected skills, any compatibility impact,
+and migration steps if needed. In the pull request, report validation and say
+whether the change is a patch, minor, or major bump. Update the root catalog
+version only during release preparation. Demo-only and internal tooling changes
+do not need a catalog version bump.
 
 The root `package.json` is the single catalog version source. Keep skill bundles
 independently installable without per-skill manifests or version files. Identify
@@ -78,8 +79,9 @@ Releases are manual and require explicit release approval:
 2. Review changed bundles and verify discovery and isolated installation for the
    supported agents. Run fresh-context behavior evaluations for behavior changes
    and before the initial release; packaging checks alone are insufficient.
-3. Run the relevant repository and demo checks. Record exact tools, results, and
-   unresolved findings. Keep dependencies and demo code out of skill-only installs.
+3. Run the relevant repository and demo checks. Record the tools, results, and
+   open findings in the release pull request description. Keep dependencies and
+   demo code out of skill-only installs.
 4. Prepare a reviewed release PR with matching root version and dated changelog
    heading `X.Y.Z - YYYY-MM-DD`. Retain an `Unreleased` section and document breaking
    changes, required actions, and validation limits.

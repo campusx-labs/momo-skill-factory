@@ -31,8 +31,9 @@ first. The installer may omit that file when it copies a skill.
 | Skill | Use it to | Before you install | Install command |
 | --- | --- | --- | --- |
 | [optimistic-updates](skills/optimistic-updates/SKILL.md) | Assess, implement, and test optimistic updates in React and React Native, including Expo. | Non-Convex API data must use TanStack Query. If it uses another client, the skill proposes a migration and stops if you decline. Existing Convex data stays on Convex. | `npx skills@1.7.4 add campusx-labs/momo-skill-factory --skill optimistic-updates --agent codex --copy` |
+| [skeleton-screens](skills/skeleton-screens/SKILL.md) | Assess missing or broken loading placeholders in React and React Native, including Expo. Implement and verify approved changes. | No setup needed. The skill works with your existing data client and UI kit. | `npx skills@1.7.4 add campusx-labs/momo-skill-factory --skill skeleton-screens --agent codex --copy` |
 
-The skill asks for your approval before making changes.
+Each skill asks for your approval before making changes.
 
 The install commands use `--agent codex`. Replace `codex` with the value for
 your agent:
@@ -46,7 +47,7 @@ your agent:
 
 On Windows, use `npx.cmd` if PowerShell blocks `npx`. To install from a local
 checkout, replace `campusx-labs/momo-skill-factory` with the path to that
-checkout. See the [validation record](skills/README.md#packaging-and-behavior-validation).
+checkout.
 
 ---
 
@@ -116,7 +117,7 @@ pull request.
 
 Useful references while you work:
 
-- [Skills and evaluation results](skills/README.md)
+- [Skill catalog](skills/README.md)
 - [Expo assets](apps/expo/assets/README.md)
 - [Express backend](apps/express/README.md)
 - [Shared API types](packages/contracts/src/optimistic-updates.ts)
