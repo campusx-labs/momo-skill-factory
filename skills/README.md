@@ -2,7 +2,7 @@
 
 [optimistic-updates](optimistic-updates/SKILL.md) helps assess, implement, and test
 optimistic updates in React and React Native. The bundle includes instructions,
-references, agent metadata, and evaluation cases.
+references and agent metadata.
 
 **TanStack Query is required for non-Convex API data.** If the affected data uses
 another client, the skill requires your approval to migrate it before implementation.
@@ -45,5 +45,4 @@ Happy DOM 21.0.4. Focused tests, lint, typecheck, and builds passed. Each case r
 once. Automatic skill selection, other agent hosts, Convex, real browser and
 device behavior, and recovery when server status stays unknown remain untested.
 
-See the [evaluation guide](optimistic-updates/evals/README.md) and
-[catalog changelog](../CHANGELOG.md).
+See the [catalog changelog](../CHANGELOG.md).
