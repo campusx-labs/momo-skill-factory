@@ -42,9 +42,8 @@ state prevents correct feedback, trace the closest state owner and propose a loc
 correction or mark the decision conditional. Long waits need a useful status and
 recovery under the existing request policy. Avoid invented progress or failure timers.
 
-Give media its own assessment row. Plan reserved space and a same-size failure
-replacement. Loaded data does not mean loaded images. Keep ready content usable
-while its media loads.
+Give independently loading media its own row, including its failure state.
+Loaded data does not mean loaded images. Keep ready content usable while its media loads.
 
 ## Timing
 
@@ -53,4 +52,5 @@ A cold page may benefit from immediate placeholders, and a short optional delay
 can prevent flashes on brief client waits. There is no universal delay or minimum
 duration. If a display delay or minimum duration is needed, keep it local,
 bounded, and measured. Keep request timing independent of animation. A crossfade
-is optional and cannot repair mismatched geometry.
+is optional and cannot repair mismatched geometry. Cancel display timers when
+loading ends, on navigation, and on unmount.

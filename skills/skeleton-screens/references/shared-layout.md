@@ -1,7 +1,7 @@
 # Shared Layout
 
 If an existing component owns the layout, keep both states there or extract the
-common structure into a component with slots. Reuse a skeleton built on that component.
+common structure into a component with slots. Reuse an existing skeleton built on that component.
 To repair a copy, pass the loaded children and decorative placeholders through the
 same slots, then delete the duplicated markup. If extraction is blocked or outside
 the approved scope, stop the layout change and report the constraint.

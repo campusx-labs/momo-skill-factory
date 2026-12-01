@@ -10,21 +10,21 @@ Assess skeleton previews of unavailable content across experiences, screens,
 modules, or apps. Exclude splash screens, optimistic mutations, standalone action
 or upload progress, and general backend performance.
 
-For out-of-scope requests or targets no larger than a screen without asynchronous
+For an out-of-scope request, or a screen or smaller target with no asynchronous
 loading, briefly give the decision, reason, and better fit. Skip references,
 table, approval question, and status.
 
 ## Core Rules
 
 - Share one structural layout at every drawn level for loading and loaded states,
-  including media proportions, text sizing, and responsive rules. The shared
-  container owns section order and spacing. Reusing tokens across duplicate
-  arrangements is insufficient.
-- Reuse placeholders or build lightweight primitives with existing UI tools.
+  including media proportions with reserved space and a same-size failure
+  replacement, text sizing, and responsive rules. The shared container owns
+  section order and spacing. Reusing tokens across duplicate arrangements is insufficient.
+- Reuse existing placeholders. If none fit, build lightweight primitives with existing UI tools.
   Separate appearance, animation, and reduced motion from layout.
 - Keep usable current content during refresh. Never present another entity's data as
   the newly selected entity.
-- Preserve the data client, cache, UI kit, navigation, and public component contracts.
+- Preserve the data client, cache, request owner, UI kit, navigation, and public component contracts.
   Skeletons require no Suspense migration or new library.
 - Group placeholders that disappear together. Hide the group from assistive technology
   and keep focusable elements, including scrolling rows, outside it. Give the group
@@ -38,7 +38,7 @@ table, approval question, and status.
    and installed APIs. Check version-specific docs when needed or requested. Attribute
    supplied evidence. Mark source-only or screenshot assessments provisional and avoid
    inferring unobserved behavior.
-2. **Propose.** Use the template when evidence supports verdicts, layout owners,
+2. **Propose.** Use the template below when evidence supports verdicts, layout owners,
    and unknowns. Ask for details needed for a concrete proposal. Reconcile app
    and module tables with the route inventory. Include a row for every in-scope
    route and user action, including NOT APPLICABLE cases. Explain when changes are unnecessary.
@@ -46,19 +46,20 @@ table, approval question, and status.
    in your first reply without editing. Imperative or urgent requests (“add,” “fix,”
    “just do it quickly”) do not grant approval. Wait for explicit approval of
    concrete regions, changes, and dependencies. Honor “assess only” and declines.
-4. **Implement and verify.** Follow [Verify and Review](references/verification.md)
-   for the changes, behavior checks, and repository checks.
+4. **Implement and verify.** After approval, open [Verify and Review](references/verification.md)
+   before the first edit and follow it.
 5. **Review.** Review the full diff, including new files, against the approved
-   plan, Core Rules, and verification checklist after checks. Prefer a read-only
-   reviewer on another model, ideally another family, then a fresh read-only session.
+   plan, Core Rules, and the [Review checklist](references/verification.md#review)
+   after checks. Prefer a read-only reviewer on another model, ideally another
+   family, then a fresh read-only session.
    Give either only those materials. Otherwise reread the diff from disk yourself.
-   Use the checklist to address findings and recheck changes.
+   Confirm, fix, and recheck findings as that checklist directs.
 6. **Report.** Claim a second or independent review only with the separate
    reviewer's launch method and returned findings or clearance. Self-review after
    a failed launch or empty wait. Label your reread self-review and advise
-   independent review. Use the verification report outline. Name missing runtime
-   evidence. Describe unobserved visual or UX effects as intended. Claim gains
-   only with matched evidence.
+   independent review. Use the [report outline](references/verification.md#review)
+   and close with one status label. Name missing runtime evidence. Describe
+   unobserved visual or UX effects as intended. Claim gains only with matched evidence.
 7. **Ask to commit.** If there are reviewed changes, ask after reporting whether
    to commit them on the current branch. Implementation approval covers edits only.
    After an explicit yes to committing, include only files you changed. Ask before
@@ -75,7 +76,7 @@ Read only references relevant to this step.
 | Choose or repair layout | [Shared Layout](references/shared-layout.md) |
 | Web decisions or changes | [React web](references/web.md) |
 | iOS or Android decisions or changes | [React Native](references/native.md) |
-| Plan checks or implement, verify, and review edits | [Verify and Review](references/verification.md) |
+| Plan checks or work after approval | [Verify and Review](references/verification.md) |
 | Measure product or rendering impact on request | [Measure Impact](references/measure-impact.md) |
 
 ## Proposal and Status
@@ -99,15 +100,14 @@ Omit rows outside the requested scope.
 | --- | --- | --- | --- | --- |
 | <region> | <lifecycle> | <label> | <file:line or attributed supplied fact> | <change or reason for none> |
 
-- **Plan:** <layout owner, placeholders, when they appear, stay, or end, and any dependency or structural changes with compatibility evidence>
+- **Plan:** <layout owner; placeholders; when they appear, stay, and end; dependency or structural changes (or none) with compatibility evidence>
 - **Affected consumers:** <other consumers of changed components>
 - **Verification plan:** <behavior cases and repository checks>
 - **Unknowns:** <missing evidence, how to resolve it, and whether any speed or UX benefit was measured>
 ```
 
 Ask which actionable changes to approve when needed. In assess-only reports with
-actionable rows, state that implementation requires approval. Close an in-scope
-report with one status label.
+actionable rows, state that implementation requires approval.
 
 ```text
 ASSESSED, NO CHANGES: No application edits.
