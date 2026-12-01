@@ -87,6 +87,27 @@ const loading = (
 );
 ```
 
+`PlaceholderGroup` hides its placeholders and runs their only animation:
+
+```tsx
+function PlaceholderGroup({ children }: { children: ReactNode }) {
+  const opacity = useRef(new Animated.Value(1)).current;
+  const reduceMotion = useReducedMotion(); // the app's AccessibilityInfo wrapper
+  useEffect(() => {
+    if (reduceMotion !== false) return; // static while unknown or reduced
+    const pulse = Animated.loop(Animated.sequence([0.55, 1].map((toValue) =>
+      Animated.timing(opacity, { toValue, duration: 800, useNativeDriver: true }))));
+    pulse.start();
+    return () => pulse.stop();
+  }, [reduceMotion, opacity]);
+  return <Animated.View style={{ opacity }} accessibilityElementsHidden
+    importantForAccessibility="no-hide-descendants">{children}</Animated.View>;
+}
+```
+
+On the web, the wrapper takes `aria-hidden` and one CSS opacity animation, which
+`prefers-reduced-motion: reduce` turns off.
+
 ## Lists
 
 Choose a bounded placeholder count representative of the viewport. Avoid implying
