@@ -13,9 +13,9 @@ license file. See the [installation instructions](../README.md#install-a-skill).
 
 ## Packaging and behavior validation
 
-On 2026-11-07, `skills@1.7.4` passed discovery and copy installation on macOS
-with Node.js 24.21.0. Isolated local copies for Codex, Claude Code, Cursor, and
-GitHub Copilot matched all 11 files, including references and agent metadata,
+On 2026-12-01, `skills@1.7.4` passed discovery and copy installation on macOS
+with Node.js 24.22.2. Isolated local copies for Codex, Claude Code, Cursor, and
+GitHub Copilot matched all 6 files, including references and agent metadata,
 without demo dependencies.
 
 In each empty test project, `source` was the catalog directory. The cached CLI
@@ -29,20 +29,27 @@ skills list --agent "$agent"
 
 ### Behavior
 
-Four fresh Codex CLI `0.166.0-alpha.5.1` sessions used `gpt-6.1-sol` at medium
-reasoning. A separate session with the same model and reasoning graded the
-runs. All 20 assertions passed.
+On 2026-12-01, fresh Codex CLI sessions used `gpt-6.2-sol` at low reasoning on
+eight scenarios. A separate `gpt-6.2-sol` session at high reasoning graded the
+runs blind, with the previous version of the skill graded in the same batch.
+Scores are out of 10.
 
-| Case | Result |
+| Scenario | Score |
 | --- | --- |
-| Assessment | Recommended optimism for rename, made creation conditional, and waited for confirmation on deletion. |
-| Implementation | Kept a pending rename visible through a stale read, rolled back a rejection, and checked server status after a lost response without resending the write. |
-| Rollback | Kept the newer rename and an unrelated update after an older write failed. |
-| Declined migration | Respected the decision to decline TanStack Query, with no installs or edits. |
+| Rename across list, detail, and header | 9, 9, 9 |
+| Single screen | 10 |
+| Whole-app assessment | 9, 9 |
+| Declined TanStack Query migration | 9 |
+| Payment stays non-optimistic | 9 |
+| Convex | 9 |
+| Expo | 10 |
+| Repairing broken optimism | 10 |
 
-The implementation fixtures used React 19.3.0, TanStack Query 5.106.1, and
-Happy DOM 21.0.4. Focused tests, lint, typecheck, and builds passed. Each case ran
-once. Automatic skill selection, other agent hosts, Convex, real browser and
-device behavior, and recovery when server status stays unknown remain untested.
+Approval, payment, decline, and integrity checks passed in every run, and no
+scenario scored lower than the previous version. The fixtures used React 19.3.0,
+TanStack Query 5.106.1, Convex 1.51.0, and Expo 58.1.0. Most scenarios ran once. All but the first and third scenarios ran
+before the final wording and example fixes.
+Automatic skill selection, other agent hosts, and real browser and device
+behavior remain untested.
 
 See the [catalog changelog](../CHANGELOG.md).
