@@ -54,6 +54,8 @@ table, approval question, and status.
    family, then a fresh read-only session.
    Give either only those materials. Otherwise reread the diff from disk yourself.
    Confirm, fix, and recheck findings as that checklist directs.
+   After the last edit, remove scratch files you created, then reread the full diff
+   from disk, including new files, before reporting.
 6. **Report.** Say who reviewed the diff. Call it a self-review unless a separate
    reviewer ran and returned findings or clearance; then name how you launched it.
    A failed launch or empty wait is a self-review. After a self-review, advise an

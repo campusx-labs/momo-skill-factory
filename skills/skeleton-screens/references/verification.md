@@ -40,9 +40,8 @@ where the change reaches them.
 - Look for duplication and dead code. Check types and the app's conventions.
   Keep unrelated reformatting out of the diff.
 - Give each finding a `file:line` and confirm it against the code. Fix only
-  findings inside the approved plan. Report the rest as follow-ups. Reread hunks
-  changed by fixes. Limit review to two rounds and disclose remaining findings.
-  Remove scratch or harness files you created for this work.
+  findings inside the approved plan. Report the rest as follow-ups.
+  Limit review to two rounds and disclose remaining findings.
 
 Report who reviewed (self-review or the named separate reviewer), findings,
 changes, remaining scope, deviations with reasons, and the evidence, platform,
