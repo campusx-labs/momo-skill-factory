@@ -67,7 +67,8 @@ Momo Skill Factory banner:
   apps/expo/assets/branding/momo-skill-factory-banner-dark.png
   apps/expo/assets/branding/momo-skill-factory-banner-light.png
   Astra supplied both variants. They use the Momo mascot above and the demo
-  accent color, and were palette-compressed for the README. The pixel
+  accent color, and were palette-compressed for the README. The dark variant
+  was adapted to give it a transparent background. The pixel
   wordmark and tagline typefaces, and the tools used to create the design,
   are not yet recorded. Review their licenses before release.
 
