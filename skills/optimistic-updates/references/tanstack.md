@@ -130,14 +130,13 @@ when pending data or a write gate depends on that query entry.
 
 ## Example: Rename with Shared Readers
 
-Assume list order and membership are independent of the name, list rows are
-complete detail records, and a shared gate allows one item write at a time.
+Assume list order and membership are name-independent and list rows are complete
+detail records. A shared gate allows one rename at a time across all items.
 Use the app's stable QueryClient and API helpers. Reads reflect accepted writes.
 If global callbacks can throw, record acceptance in `saveName` before returning.
-`reportRenameError` distinguishes definitive rejection, unknown outcome pending
-refetch, and accepted writes with client errors. Keep retries gated if refetch
-cannot establish the outcome. Cancel in-flight reads before settlement refetch
-so it can obtain a fresh result even for a detail key's first GET.
+`reportRenameError` returns definitive rejection, unknown, or accepted with a
+client error. Both reporting helpers report without throwing. Keep retries
+gated if refetch cannot establish the outcome. Cancel reads to replace a first GET.
 
 ```ts
 import { useMutation, useMutationState, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -177,11 +176,11 @@ export function useRename() {
       client.setQueryData<Item[]>(list, (rows) => rows?.map((row) => row.id === id ? saved : row));
       client.setQueryData(detail(id), saved);
     },
-    onError: reportRenameError,
-    onSettled: async (_saved, _error, { id }) => {
-      await cancel(id);
-      await Promise.all(reads(id).map((filter) =>
-        client.invalidateQueries(filter, { throwOnError: true }).catch(reportRefetchError)));
+    onSettled: async (saved, error, vars) => {
+      const unknown = !saved && reportRenameError(error, vars) === "unknown";
+      const refresh = cancel(vars.id).then(() => Promise.all(reads(vars.id).map((filter) =>
+        client.invalidateQueries(filter, { throwOnError: true }).catch(reportRefetchError))));
+      if (unknown) await refresh;
     },
   });
 }

@@ -37,7 +37,7 @@ assessment may recommend no optimistic change.
 
 Start at the action's event, hook, and real write. For a screen, discover its
 server-changing actions. For a module or app, inventory actions by data boundary.
-Distinguish local drafts, placeholders, and existing optimism.
+Distinguish placeholders, existing optimism and local-only controls such as drafts, filters, selection and tabs; list local-only controls once as NOT APPLICABLE.
 Keep one verdict per action with reader-specific gaps underneath. A rename read
 by list, detail and header is one action with three readers. For broad scope,
 assess in bounded batches and claim only the coverage you assessed. Do not create
@@ -45,9 +45,9 @@ a report file unless requested or conventional.
 
 Identify the executable app and inspect its manifest, workspace/lockfile
 resolution, installed APIs, actual reads, provider and scripts. Establish shared
-context once per boundary: app path, versions, package manager, ordinary writes, query conventions,
-SSR/native lifecycle, governing rules and checks. Inspect action-specific
-readers, contracts, recovery and conflicts against that context.
+context once per boundary: app path, versions, package manager, ordinary writes,
+query conventions, SSR/native lifecycle, governing rules and checks. Inspect
+action-specific readers, contracts, recovery and conflicts against that context.
 
 | When | Read |
 | --- | --- |
@@ -122,11 +122,12 @@ separate reviewer that returned a result. A failed launch or empty wait is a
 self-review. Attribute supplied logs. Never mark planned checks as passed or
 promise offline durability from an in-memory cache.
 
-For implemented work, any required executed failure means **IMPLEMENTED,
-VERIFICATION FAILED**. List blocked checks separately. Otherwise missing required
-evidence means **IMPLEMENTED, VERIFICATION BLOCKED**. Both statuses leave verification
-incomplete. For ineligible or declined work, report the assessment and that no
-implementation occurred.
+For implemented work, any required check that ran and failed means
+**IMPLEMENTED, VERIFICATION FAILED**. List blocked checks separately. Otherwise,
+missing required evidence means **IMPLEMENTED, VERIFICATION BLOCKED**. Either
+status leaves verification incomplete. Report ineligible or declined work as
+assessed without implementation.
 
-If you changed files, end with exactly "Should I commit these changes on the current branch?"
+If you changed files, end with exactly
+"Should I commit these changes on the current branch?"
 Commit only after an explicit yes, include only files you changed, and never push.
