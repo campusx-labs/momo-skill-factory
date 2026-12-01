@@ -140,7 +140,7 @@ cannot establish the outcome. Cancel in-flight reads before settlement refetch
 so it can obtain a fresh result even for a detail key's first GET.
 
 ```ts
-import { skipToken, useMutation, useMutationState, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useMutationState, useQuery, useQueryClient } from "@tanstack/react-query";
 import { getItems, getItem, saveName, reportRenameError, reportRefetchError, type Item } from "./items-api";
 const list = ["items", "list"] as const;
 const detail = (id: string) => ["items", "detail", id] as const;
@@ -160,7 +160,7 @@ export function useItems() {
 }
 export function useItem(id: string) {
   const { data } = useQuery({ queryKey: detail(id), queryFn: ({ signal }) => getItem(id, signal) });
-  const { data: rows } = useQuery<Item[]>({ queryKey: list, queryFn: skipToken });
+  const { data: rows } = useQuery({ queryKey: list, queryFn: getItems, enabled: false });
   const pending = usePendingRename();
   const item = data ?? (pending?.id === id ? rows?.find((row) => row.id === id) : undefined);
   return item && project(item, pending);
