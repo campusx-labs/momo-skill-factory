@@ -35,10 +35,10 @@ runs. All 20 assertions passed.
 
 | Case | Result |
 | --- | --- |
-| 13 · Assessment | Recommended optimism for rename, made creation conditional, and waited for confirmation on deletion. |
-| 14 · Implementation | Kept a pending rename visible through a stale read, rolled back a rejection, and checked server status after a lost response without resending the write. |
-| 4 · Rollback | Kept the newer rename and an unrelated update after an older write failed. |
-| 2 · Declined migration | Respected the decision to decline TanStack Query, with no installs or edits. |
+| Assessment | Recommended optimism for rename, made creation conditional, and waited for confirmation on deletion. |
+| Implementation | Kept a pending rename visible through a stale read, rolled back a rejection, and checked server status after a lost response without resending the write. |
+| Rollback | Kept the newer rename and an unrelated update after an older write failed. |
+| Declined migration | Respected the decision to decline TanStack Query, with no installs or edits. |
 
 The implementation fixtures used React 19.3.0, TanStack Query 5.106.1, and
 Happy DOM 21.0.4. Focused tests, lint, typecheck, and builds passed. Each case ran

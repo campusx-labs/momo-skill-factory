@@ -37,12 +37,14 @@ assessment may recommend no optimistic change.
 
 Start at the action's event, hook, and real write. For a screen, discover its
 server-changing actions. For a module or app, inventory actions by data boundary.
-Keep one verdict per action with reader-specific gaps underneath. For broad
-scope, assess in bounded batches and claim only the coverage you assessed.
+Keep one verdict per action with reader-specific gaps underneath. A rename read
+by list, detail and header is one action with three readers. For broad scope,
+assess in bounded batches and claim only the coverage you assessed. Do not create
+a report file unless requested or conventional.
 
 Identify the executable app and inspect its manifest, workspace/lockfile
-resolution, installed APIs, actual reads, provider and scripts. Establish shared context once per
-boundary: app path, versions, package manager, ordinary writes, query conventions,
+resolution, installed APIs, actual reads, provider and scripts. Establish shared
+context once per boundary: app path, versions, package manager, ordinary writes, query conventions,
 SSR/native lifecycle, governing rules and checks. Inspect action-specific
 readers, contracts, recovery and conflicts against that context.
 
@@ -104,10 +106,10 @@ the owning data/mutation layer. Run the focused check and follow
 [local repair and final gates](./references/verification.md#focused-discriminating-check).
 
 After checks, use the [review checklist](./references/verification.md#review) on
-the full diff, including new files. Give only the diff, approved plan and rules to
-a read-only reviewer on another model, ideally another family, or a fresh
-read-only session if that is unavailable. If neither returns findings or
-clearance, reread the diff from disk as a self-review.
+the full diff, including new files. When the host supports and permits it, give
+only the diff, approved plan and rules to a read-only reviewer on another model,
+ideally another family, or a fresh read-only session if that is unavailable.
+If neither returns findings or clearance, reread the diff from disk as a self-review.
 
 ## 5. Report Evidence and Remaining Scope
 

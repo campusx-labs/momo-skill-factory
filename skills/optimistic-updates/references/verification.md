@@ -93,5 +93,6 @@ Apply the [reporting statuses](../SKILL.md#5-report-evidence-and-remaining-scope
   distinct from rejection. Check canonical identity reconciliation for duplicates.
 - Check for a second cache or owner, dead code, duplication and deviations from
   app conventions.
-- Confirm findings at the changed lines, fix those in the approved plan, and recheck
-  changed hunks. Limit review to two rounds and report remaining findings.
+- Confirm findings at the changed lines and fix those in the approved plan.
+  Recheck changed hunks and rerun affected focused and static checks. Limit review
+  to two rounds and report remaining findings.

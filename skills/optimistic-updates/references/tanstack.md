@@ -80,9 +80,9 @@ callbacks passed to `mutate`. Per-call callbacks can disappear on unmount and
 behave differently for consecutive calls. Preserve existing lifecycle callbacks
 and understand their ordering when extending an established hook.
 
-1. `onMutate`: cancel conflicting reads where supported, await that cancellation,
-   collect safe recovery information, and immutably patch each affected cached
-   shape. Include all relevant keys, not just the current screen.
+1. For cache patches, use `onMutate` to await cancellation of conflicting reads,
+   collect safe recovery information, and immutably patch affected cached shapes.
+   A shared read projection can instead overlay pending work on canonical data.
 2. `onError`: classify the source of the error, not just the mutation's status.
   A definitive server rejection, unknown transport outcome, and a committed
   write whose client reconciliation failed require different recovery. Remove
@@ -128,69 +128,57 @@ Reuse the app's established mechanism before adding metadata to its QueryClient.
 Check installed cancellation behavior by exercising last-reader unmount/remount
 when pending data or a write gate depends on that query entry.
 
-## Example: Rename with a Shared Detail Reader
+## Example: Rename with Shared Readers
 
-Assume one unfiltered list and detail with the same complete item shape, a stable
-QueryClient, and an existing shared gate serializing writes across the item
-queries. No external actor changes the same name during the attempt. The server returns a
-normalized item and post-acceptance GETs reflect it. Use the app's API helpers:
-`getItem` consumes the signal, `rejectedByServer` recognizes only a definitive
-rejection from `saveName`, and `reportRecoveryNeeded` reports without throwing.
-For unknown outcomes, keep the gate and preview metadata live until authoritative
-recovery. Each affected reader projects that metadata over incoming records.
+Assume list order and membership are independent of the name, list rows are
+complete detail records, and a shared gate allows one item write at a time.
+Use the app's stable QueryClient and API helpers. Reads reflect accepted writes.
+If global callbacks can throw, record acceptance in `saveName` before returning.
+`reportRenameError` distinguishes definitive rejection, unknown outcome pending
+refetch, and accepted writes with client errors. Keep retries gated if refetch
+cannot establish the outcome.
 
 ```ts
-import { skipToken, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { getItem, saveName, rejectedByServer, reportRecoveryNeeded, type Item } from "./items-api";
-type Preview = { known: Item | undefined; name: string };
-type NameFor = (item: Item, source: "list" | "detail") => string;
-const list = ["items"] as const;
-const detail = (id: string) => [...list, id] as const;
-const preview = (id: string) => ["item-rename-preview", id] as const;
+import { skipToken, useMutation, useMutationState, useQuery, useQueryClient } from "@tanstack/react-query";
+import { getItems, getItem, saveName, reportRenameError, reportRefetchError, type Item } from "./items-api";
+const list = ["items", "list"] as const;
+const detail = (id: string) => ["items", "detail", id] as const;
+const mutationKey = ["rename-item"] as const;
+type Rename = Parameters<typeof saveName>[0];
+const usePendingRename = () => useMutationState({
+  filters: { mutationKey, exact: true, status: "pending" },
+  select: ({ state }) => state.variables as Rename,
+})[0];
+const project = (item: Item, pending?: Rename) =>
+  pending?.id === item.id ? { ...item, name: pending.name } : item;
+
+export function useItems() {
+  const { data } = useQuery({ queryKey: list, queryFn: getItems });
+  const pending = usePendingRename();
+  return data?.map((item) => project(item, pending));
+}
+export function useItem(id: string) {
+  const { data } = useQuery({ queryKey: detail(id), queryFn: ({ signal }) => getItem(id, signal) });
+  const { data: rows } = useQuery<Item[]>({ queryKey: list, queryFn: skipToken });
+  const pending = usePendingRename();
+  const item = data ?? (pending?.id === id ? rows?.find((row) => row.id === id) : undefined);
+  return item && project(item, pending);
+}
 
 export function useRename() {
   const client = useQueryClient();
-  const reads = { queryKey: list };
-  const cancel = () => client.cancelQueries(reads);
-  const patch = (id: string, nameFor: NameFor, saved?: Item) => {
-    client.setQueryData<Item[]>(list, (rows) => rows?.map((row) =>
-      row.id === id ? { ...row, name: nameFor(row, "list") } : row));
-    client.setQueryData<Item>(detail(id), (row) =>
-      saved ?? (row && { ...row, name: nameFor(row, "detail") }));
-  };
-  const finish = async (id: string, nameFor: NameFor, saved?: Item) => {
-    await cancel();
-    patch(id, nameFor, saved);
-    client.setQueryData(preview(id), null);
-  };
+  const reads = (id: string) => [list, detail(id)].map((queryKey) => ({ queryKey, exact: true }));
   return useMutation({
-    mutationFn: saveName,
-    onMutate: async ({ id, name }) => {
-      await cancel();
-      const fromList = client.getQueryData<Item[]>(list)?.find((row) => row.id === id);
-      const fromDetail = client.getQueryData<Item>(detail(id));
-      client.setQueryData<Preview>(preview(id), { known: fromDetail ?? fromList, name });
-      patch(id, () => name);
-      return { list: fromList?.name, detail: fromDetail?.name };
+    mutationKey, mutationFn: saveName, retry: false,
+    onSuccess: async (saved, { id }) => {
+      await Promise.all(reads(id).map((filter) => client.cancelQueries(filter)));
+      client.setQueryData<Item[]>(list, (rows) => rows?.map((row) => row.id === id ? saved : row));
+      client.setQueryData(detail(id), saved);
     },
-    onSuccess: (saved, { id }) => finish(id, () => saved.name, saved),
-    onError: (error, { id, name }, before) => {
-      if (!rejectedByServer(error)) return reportRecoveryNeeded(error);
-      return finish(id, (row, source) => row.name === name ? before?.[source] ?? row.name : row.name);
-    },
-    onSettled: (_saved, error) => {
-      if (!error || rejectedByServer(error)) {
-        return client.invalidateQueries(reads, { throwOnError: true }).catch(reportRecoveryNeeded);
-      }
-    },
+    onError: reportRenameError,
+    onSettled: (_saved, _error, { id }) => Promise.all(reads(id).map((filter) =>
+      client.invalidateQueries(filter, { throwOnError: true }).catch(reportRefetchError))),
   });
-}
-
-export function useItem(id: string) {
-  const query = useQuery({ queryKey: detail(id), queryFn: ({ signal }) => getItem(id, signal) });
-  const { data: pending } = useQuery<Preview | null>({ queryKey: preview(id), queryFn: skipToken });
-  const item = query.data ?? pending?.known;
-  return item && pending ? { ...item, name: pending.name } : item;
 }
 ```
 

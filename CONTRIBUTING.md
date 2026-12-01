@@ -51,7 +51,7 @@ skills/
 
 | Path | What it contains |
 | --- | --- |
-| `skills/<skill-name>/` | A skill's instructions, references, and evaluations. Each skill installs on its own. |
+| `skills/<skill-name>/` | A skill's instructions and references. Each skill installs on its own. |
 | `apps/expo/` | The demo app. Code is grouped by demo, such as `components/optimistic-updates/`. |
 | `apps/express/` | The demo API. Each demo has a folder under `src/features/`. |
 | `packages/contracts/` | Request and response types shared by the app and the API. |
@@ -63,7 +63,7 @@ skills/
 **Welcome:**
 
 - Bug fixes in a skill, the demo apps, or the repository tooling.
-- Improvements to an existing skill's instructions, references, or evaluations.
+- Improvements to an existing skill's instructions or references.
 - New skills for React and React Native apps. Open a feature request first so
   the scope can be agreed.
 - Demo changes that show a skill's results more clearly.
