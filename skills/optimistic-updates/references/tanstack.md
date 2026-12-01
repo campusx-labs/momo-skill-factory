@@ -130,13 +130,12 @@ when pending data or a write gate depends on that query entry.
 
 ## Example: Rename with Shared Readers
 
-Assume list order and membership are name-independent and list rows are complete
-detail records. A shared gate allows one rename at a time across all items.
-Use the app's stable QueryClient and API helpers. Reads reflect accepted writes.
-If global callbacks can throw, record acceptance in `saveName` before returning.
-`reportRenameError` returns definitive rejection, unknown, or accepted with a
-client error. Both reporting helpers report without throwing. Keep retries
-gated if refetch cannot establish the outcome. Cancel reads to replace a first GET.
+Assume a stable QueryClient, complete list rows, name-independent list order and
+membership, and a shared gate allowing one rename at a time across all items.
+Reads reflect acceptance. Record it in `saveName` if global callbacks can throw.
+`reportRenameError` returns `"rejected"`, `"unknown"`, or `"accepted"`. Report
+without throwing. Gate retries while uncertain. Settlement cancels in-flight reads,
+including a detail's first GET, so a pre-commit response cannot overwrite the result.
 
 ```ts
 import { useMutation, useMutationState, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -177,10 +176,10 @@ export function useRename() {
       client.setQueryData(detail(id), saved);
     },
     onSettled: async (saved, error, vars) => {
-      const unknown = !saved && reportRenameError(error, vars) === "unknown";
+      const awaitRecovery = !saved && reportRenameError(error, vars) !== "rejected";
       const refresh = cancel(vars.id).then(() => Promise.all(reads(vars.id).map((filter) =>
         client.invalidateQueries(filter, { throwOnError: true }).catch(reportRefetchError))));
-      if (unknown) await refresh;
+      if (awaitRecovery) await refresh;
     },
   });
 }
