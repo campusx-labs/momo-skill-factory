@@ -7,7 +7,7 @@ import type {
 	VideoOutcome,
 	VideoPage,
 } from "@momo/contracts/skeleton-screens";
-import { Router } from "express";
+import { type Response, Router } from "express";
 import {
 	findVideo,
 	getShorts,
@@ -52,7 +52,7 @@ function withThumbnail(
 	first: boolean,
 ): Video {
 	const canonical = findVideo(video.id);
-	const position = Math.max(0, canonical ? videos.indexOf(canonical) : 0);
+	const position = videos.findIndex((entry) => entry.id === canonical?.id);
 	return {
 		...video,
 		thumbnail: {
@@ -83,6 +83,10 @@ function channelFor(
 }
 
 type Simulation = { images: ImageScenario; outcome: VideoOutcome };
+
+function simulationOf(response: Response): Simulation {
+	return response.locals.videoSimulation as Simulation;
+}
 
 /** Read-only simulation with bounded admission and cancellation on disconnect. */
 export function createYoutubeRouter() {
@@ -148,7 +152,7 @@ export function createYoutubeRouter() {
 			response.status(404).json({ error: "Video not found" });
 			return;
 		}
-		const { outcome }: Simulation = response.locals.videoSimulation;
+		const { outcome } = simulationOf(response);
 		response.json(outcome === "empty" ? null : getVideoDetails(video));
 	});
 
@@ -158,12 +162,12 @@ export function createYoutubeRouter() {
 			response.status(404).json({ error: "Video not found" });
 			return;
 		}
-		const { outcome }: Simulation = response.locals.videoSimulation;
+		const { outcome } = simulationOf(response);
 		response.json(outcome === "empty" ? [] : getVideoComments(video));
 	});
 
 	router.get("/shorts", (_request, response) => {
-		const { images, outcome }: Simulation = response.locals.videoSimulation;
+		const { images, outcome } = simulationOf(response);
 		response.json(
 			outcome === "empty"
 				? []
@@ -179,12 +183,12 @@ export function createYoutubeRouter() {
 			response.status(404).json({ error: "Channel not found" });
 			return;
 		}
-		const { images, outcome }: Simulation = response.locals.videoSimulation;
+		const { images, outcome } = simulationOf(response);
 		response.json(outcome === "empty" ? null : channelFor(video, images, true));
 	});
 
 	router.get("/channels", (_request, response) => {
-		const { images, outcome }: Simulation = response.locals.videoSimulation;
+		const { images, outcome } = simulationOf(response);
 		const names = new Set<string>();
 		const channels: Channel[] = [];
 		if (outcome !== "empty") {
@@ -219,7 +223,7 @@ export function createYoutubeRouter() {
 			return;
 		}
 
-		const { images, outcome }: Simulation = response.locals.videoSimulation;
+		const { images, outcome } = simulationOf(response);
 		const searchTerm = search.trim().toLowerCase();
 		const matching =
 			outcome === "empty"
