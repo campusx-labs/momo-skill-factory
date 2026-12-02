@@ -14,17 +14,17 @@ import { Sheet, SheetScrollView } from "@/components/ui/sheet";
 import { Button, View } from "@/components/ui/tailwind-controls";
 import { Text } from "@/components/ui/text";
 import { TextArea } from "@/components/ui/textarea";
-import { instagramAssets } from "@/constants/optimistic-updates/instagram-assets";
+import { artworkAssets } from "@/constants/optimistic-updates/artwork";
 import {
 	type DemoMode,
-	useInstagram,
-} from "@/hooks/optimistic-updates/use-instagram";
-import { useInstagramActions } from "./instagram-context";
+	usePostFeed,
+} from "@/hooks/optimistic-updates/use-post-feed";
+import { usePostFeedActions } from "./post-feed-context";
 
 export type FooterPanel = "search" | "create" | "reels" | null;
 
 /** Retains in-memory search and draft state through sheet closing and reopening. */
-export function InstagramPanels({
+export function PostFeedPanels({
 	mode,
 	footerPanel,
 	onFooterPanelChange,
@@ -42,8 +42,8 @@ export function InstagramPanels({
 	const [draftArtwork, setDraftArtwork] = useState<ArtworkId>("coast");
 	const [draftCaption, setDraftCaption] = useState("");
 	const [draftSaved, setDraftSaved] = useState(false);
-	const instance = useInstagram(mode);
-	const change = useInstagramActions();
+	const instance = usePostFeed(mode);
+	const change = usePostFeedActions();
 	const artworkOptions = instance.data?.artworks ?? [];
 	const searchTerm = search.trim().toLocaleLowerCase();
 	const searchResults = (instance.data?.posts ?? []).filter((post) =>
@@ -200,7 +200,7 @@ export function InstagramPanels({
 								>
 									<Image
 										className="w-full h-full"
-										source={instagramAssets[post.artworkId].source}
+										source={artworkAssets[post.artworkId].source}
 										contentFit="cover"
 										accessibilityLabel={`${post.author}: ${post.location}`}
 									/>
@@ -212,7 +212,7 @@ export function InstagramPanels({
 					<View className="flex flex-col gap-[16px]">
 						<Image
 							className="w-full h-[180px]"
-							source={instagramAssets[draftArtwork].source}
+							source={artworkAssets[draftArtwork].source}
 							contentFit="contain"
 							accessibilityLabel={
 								artworkOptions.find((option) => option.id === draftArtwork)
@@ -236,7 +236,7 @@ export function InstagramPanels({
 								>
 									<Image
 										className="w-full h-full"
-										source={instagramAssets[coverId].source}
+										source={artworkAssets[coverId].source}
 										contentFit="cover"
 										accessible={false}
 									/>

@@ -3,15 +3,15 @@ import { Platform } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { DrawerMenuButton } from "@/components/common/drawer-menu-button";
 import { DemoControls } from "@/components/optimistic-updates/demo-controls";
-import { InstagramProvider } from "@/components/optimistic-updates/instagram-context";
 import {
-	InstagramFeed,
-	type InstagramView,
-} from "@/components/optimistic-updates/instagram-feed";
+	PostFeed,
+	type PostFeedView,
+} from "@/components/optimistic-updates/post-feed";
+import { PostFeedProvider } from "@/components/optimistic-updates/post-feed-context";
 import {
 	type FooterPanel,
-	InstagramPanels,
-} from "@/components/optimistic-updates/instagram-panels";
+	PostFeedPanels,
+} from "@/components/optimistic-updates/post-feed-panels";
 import { Heart, Home, Plus, Search, SquarePlay } from "@/components/ui/icons";
 import { Image } from "@/components/ui/image";
 import { Button, View } from "@/components/ui/tailwind-controls";
@@ -19,12 +19,12 @@ import { Text } from "@/components/ui/text";
 import { ToolDrawerTrigger } from "@/components/ui/tool-drawer";
 import type { ToolDrawerTriggerHandle } from "@/components/ui/tool-drawer.types";
 import { Tooltip } from "@/components/ui/tooltip";
+import { artworkAssets } from "@/constants/optimistic-updates/artwork";
 import { INITIAL_LATENCY_MS } from "@/constants/optimistic-updates/demo";
-import { instagramAssets } from "@/constants/optimistic-updates/instagram-assets";
 import {
 	type DemoMode,
-	useInstagram,
-} from "@/hooks/optimistic-updates/use-instagram";
+	usePostFeed,
+} from "@/hooks/optimistic-updates/use-post-feed";
 
 import { useDesktopLayout } from "@/hooks/use-desktop-layout";
 import { useDrawerOpener } from "@/hooks/use-drawer-opener";
@@ -35,13 +35,13 @@ export default function OptimisticUpdatesScreen() {
 	const [rejectNext, setRejectNext] = useState(false);
 	const [controlsOpen, setControlsOpen] = useState(false);
 	const [footerPanel, setFooterPanel] = useState<FooterPanel>(null);
-	const [view, setView] = useState<InstagramView>({ kind: "feed" });
+	const [view, setView] = useState<PostFeedView>({ kind: "feed" });
 
 	const controlsTrigger = useRef<ToolDrawerTriggerHandle>(null);
 	const insets = useSafeAreaInsets();
 	const isDesktop = useDesktopLayout();
 	const openDrawer = useDrawerOpener();
-	const instance = useInstagram(mode);
+	const instance = usePostFeed(mode);
 	const isWeb = Platform.OS === "web";
 	const likedCount =
 		instance.data?.posts.filter((post) => post.liked).length ?? 0;
@@ -229,7 +229,7 @@ export default function OptimisticUpdatesScreen() {
 							>
 								<Image
 									className="w-[24px] h-[24px] rounded-full"
-									source={instagramAssets.coast.source}
+									source={artworkAssets.coast.source}
 									contentFit="cover"
 									accessible={false}
 								/>
@@ -247,7 +247,7 @@ export default function OptimisticUpdatesScreen() {
 	);
 
 	return (
-		<InstagramProvider mode={mode} instanceId={instance.data?.id}>
+		<PostFeedProvider mode={mode} instanceId={instance.data?.id}>
 			<View
 				className="bg-surface-primary flex-1 overflow-hidden"
 				style={{ paddingTop: isDesktop ? 0 : insets.top }}
@@ -286,7 +286,7 @@ export default function OptimisticUpdatesScreen() {
 						role="region"
 						aria-label={`${mode === "before" ? "Before" : "After"} post likes`}
 					>
-						<InstagramFeed
+						<PostFeed
 							key={mode}
 							mode={mode}
 							view={view}
@@ -298,14 +298,14 @@ export default function OptimisticUpdatesScreen() {
 					</View>
 					{!isDesktop && instagramNavigation}
 				</View>
-				<InstagramPanels
+				<PostFeedPanels
 					mode={mode}
 					footerPanel={footerPanel}
 					onFooterPanelChange={setFooterPanel}
 					onOpenPost={handleOpenPost}
 				/>
 			</View>
-		</InstagramProvider>
+		</PostFeedProvider>
 	);
 }
 

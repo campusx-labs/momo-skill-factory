@@ -14,7 +14,7 @@ const music = require("../../../assets/entertainment/music-night.png");
 const movie = require("../../../assets/entertainment/movie-night.png");
 
 /** Stable API artwork IDs resolve to generated demo media; no stock photographs are bundled. */
-export const instagramAssets: Record<ArtworkId, ArtworkAsset> = {
+export const artworkAssets: Record<ArtworkId, ArtworkAsset> = {
 	valley: {
 		color: "#B87649",
 		aspectRatio: 1122 / 1402,

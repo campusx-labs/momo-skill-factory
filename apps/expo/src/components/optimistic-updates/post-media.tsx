@@ -27,7 +27,7 @@ import { ChevronLeft, ChevronRight, Heart } from "@/components/ui/icons";
 import { Image } from "@/components/ui/image";
 import { Button, View } from "@/components/ui/tailwind-controls";
 import { Text } from "@/components/ui/text";
-import { instagramAssets } from "@/constants/optimistic-updates/instagram-assets";
+import { artworkAssets } from "@/constants/optimistic-updates/artwork";
 
 const DOUBLE_TAP_MS = 300;
 const TAP_SLOP = 10;
@@ -141,7 +141,7 @@ export function PostMedia({
 	const [activeSlide, setActiveSlide] = useState(0);
 	const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
 	const isWeb = Platform.OS === "web";
-	const artwork = instagramAssets[post.artworkId];
+	const artwork = artworkAssets[post.artworkId];
 	const aspectRatio = artwork.aspectRatio ?? 4 / 5;
 	const slides = (artwork.slides ?? [artwork.source]).map((source, index) => ({
 		source,

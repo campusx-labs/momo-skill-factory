@@ -134,7 +134,7 @@ The video list also accepts these filters.
 
 | Demo | Sample data | Images |
 | --- | --- | --- |
-| Optimistic Updates | [Posts](src/features/optimistic-updates/data.ts) | Each `artworkId` must match an image in the [app's asset registry](../expo/src/constants/optimistic-updates/instagram-assets.ts). |
+| Optimistic Updates | [Posts](src/features/optimistic-updates/data.ts) | Each `artworkId` must match an image in the [app's asset registry](../expo/src/constants/optimistic-updates/artwork.ts). |
 | Skeleton Screens | [Videos](src/features/skeleton-screens/data.ts) | Each artwork and avatar ID must match an image in the [app's artwork registry](../expo/src/constants/skeleton-screens/artwork.ts). |
 
 If you change the data's shape, update the [shared API types](../../packages/contracts/src)

@@ -1,6 +1,6 @@
 import type {
-	InstagramInstance,
 	LikePostRequest,
+	PostFeedInstance,
 } from "@momo/contracts/optimistic-updates";
 import {
 	type MutationOptions,
@@ -16,10 +16,10 @@ import { useRef } from "react";
 import {
 	ApiError,
 	changeLiked,
-	isInstagramError,
+	isPostFeedError,
 	loadInstance,
 	restartInstance,
-} from "@/api/optimistic-updates/instagram-api";
+} from "@/api/optimistic-updates/post-api";
 import {
 	type DemoMode,
 	instanceKey,
@@ -31,7 +31,7 @@ export type { DemoMode } from "@/constants/optimistic-updates/demo";
 type Variables = {
 	instanceId: string;
 	change: LikePostRequest;
-	previous: InstagramInstance;
+	previous: PostFeedInstance;
 	queue?: LikeQueue;
 	intentId?: number;
 };
@@ -43,7 +43,7 @@ type LikeIntent = {
 	reject: boolean;
 };
 type LikeQueue = {
-	confirmed: InstagramInstance;
+	confirmed: PostFeedInstance;
 	intents: Map<string, LikeIntent>;
 	nextId: number;
 	active: boolean;
@@ -66,7 +66,7 @@ function canRecoverInstance(client: QueryClient, mode: DemoMode) {
  * Loads one mode's local feed regardless of internet status.
  * Manual refetches return the rendered snapshot while writes or recovery block safe reads.
  */
-export function useInstagram(mode: DemoMode) {
+export function usePostFeed(mode: DemoMode) {
 	const client = useQueryClient();
 	const query = useQuery({
 		queryKey: instanceKey(mode),
@@ -74,7 +74,7 @@ export function useInstagram(mode: DemoMode) {
 		queryFn: ({ signal }) =>
 			loadInstance(
 				mode,
-				client.getQueryData<InstagramInstance>(instanceKey(mode))?.id,
+				client.getQueryData<PostFeedInstance>(instanceKey(mode))?.id,
 				signal,
 			),
 	});
@@ -93,7 +93,7 @@ export function useInstanceRecovery(mode: DemoMode) {
 	const recovery = useMutation({
 		mutationKey: [...instanceKey(mode), "recovery"],
 		mutationFn: (action: "reload" | "restart") => {
-			const id = client.getQueryData<InstagramInstance>(instanceKey(mode))?.id;
+			const id = client.getQueryData<PostFeedInstance>(instanceKey(mode))?.id;
 			if (action === "reload" && !id)
 				throw new Error("No feed is available to reload.");
 			return action === "restart"
@@ -163,12 +163,12 @@ function useModeLikeChange(mode: DemoMode) {
 		!(latest.error instanceof ApiError && latest.error.definitive);
 	const needsReload =
 		latest?.status === "error" &&
-		isInstagramError(latest.error, "revision_conflict");
+		isPostFeedError(latest.error, "revision_conflict");
 	const expired =
 		latest?.status === "error" &&
-		isInstagramError(latest.error, "instance_expired");
+		isPostFeedError(latest.error, "instance_expired");
 	const mutationOptions: MutationOptions<
-		InstagramInstance,
+		PostFeedInstance,
 		Error,
 		Variables,
 		{ applied: boolean }
@@ -243,8 +243,8 @@ function useModeLikeChange(mode: DemoMode) {
 			)
 				return;
 			if (
-				isInstagramError(error, "revision_conflict") ||
-				isInstagramError(error, "instance_expired")
+				isPostFeedError(error, "revision_conflict") ||
+				isPostFeedError(error, "instance_expired")
 			)
 				queue.intents.clear();
 			else if (
@@ -257,7 +257,7 @@ function useModeLikeChange(mode: DemoMode) {
 
 	/** Overlays bounded, latest per-post choices on the last confirmed server snapshot. */
 	function renderIntents(queue: LikeQueue) {
-		client.setQueryData<InstagramInstance>(instanceKey(mode), {
+		client.setQueryData<PostFeedInstance>(instanceKey(mode), {
 			...queue.confirmed,
 			posts: queue.confirmed.posts.map((post) => {
 				const intent = queue.intents.get(post.id);
@@ -334,13 +334,13 @@ function useModeLikeChange(mode: DemoMode) {
 			uncertain ||
 			needsReload ||
 			expired ||
-			isInstagramError(
+			isPostFeedError(
 				client.getQueryState(instanceKey(mode))?.error,
 				"instance_expired",
 			)
 		)
 			return false;
-		const instance = client.getQueryData<InstagramInstance>(instanceKey(mode));
+		const instance = client.getQueryData<PostFeedInstance>(instanceKey(mode));
 		const post = instance?.posts.find((item) => item.id === postId);
 		if (!instance || !post || post.liked === liked) return false;
 		if (mode === "after") {
@@ -389,7 +389,7 @@ function useModeLikeChange(mode: DemoMode) {
 			expired
 		)
 			return;
-		const instance = client.getQueryData<InstagramInstance>(instanceKey(mode));
+		const instance = client.getQueryData<PostFeedInstance>(instanceKey(mode));
 		if (!instance || instance.id !== failure.variables.instanceId) return;
 		if (uncertain) {
 			mutate(failure.variables);

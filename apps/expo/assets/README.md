@@ -19,7 +19,7 @@ See the [artwork notices](../../../THIRD-PARTY-LICENSES) for meme sources.
 - [Branding](branding/README.md) covers Momo logos, README banners, app icons, and splash images.
 - [Fonts](fonts/) contains the bundled Inter typefaces.
 
-The [Optimistic Updates registry](../src/constants/optimistic-updates/instagram-assets.ts) maps
+The [Optimistic Updates registry](../src/constants/optimistic-updates/artwork.ts) maps
 API artwork IDs to bundled images. Edit sample post content in the
 [Express seed data](../../express/src/features/optimistic-updates/data.ts).
 The [Skeleton Screens registry](../src/constants/skeleton-screens/artwork.ts)

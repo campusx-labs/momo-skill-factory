@@ -1,16 +1,16 @@
 import type {
 	ArtworkId,
-	InstagramErrorCode,
-	InstagramInstance,
 	LikePostRequest,
+	PostFeedErrorCode,
+	PostFeedInstance,
 } from "@momo/contracts/optimistic-updates";
 import { randomUUID } from "expo-crypto";
+import { artworkAssets } from "@/constants/optimistic-updates/artwork";
 import {
 	type DemoMode,
 	pendingLikeStorageKey,
 	referenceStorageKey,
 } from "@/constants/optimistic-updates/demo";
-import { instagramAssets } from "@/constants/optimistic-updates/instagram-assets";
 import { getApiUrl } from "../api-url";
 import { requestJson } from "../request-json";
 
@@ -26,12 +26,12 @@ export class ApiError extends Error {
 	/** Whether the response permits rollback and clearing the pending command. */
 	readonly definitive: boolean;
 	readonly status: number;
-	readonly code?: InstagramErrorCode;
+	readonly code?: PostFeedErrorCode;
 	constructor(
 		message: string,
 		status: number,
 		definitive: boolean,
-		code?: InstagramErrorCode,
+		code?: PostFeedErrorCode,
 	) {
 		super(message);
 		this.status = status;
@@ -40,16 +40,16 @@ export class ApiError extends Error {
 	}
 }
 
-export function isInstagramError(error: unknown, code: InstagramErrorCode) {
+export function isPostFeedError(error: unknown, code: PostFeedErrorCode) {
 	return error instanceof ApiError && error.code === code;
 }
 
 function isArtworkId(value: unknown): value is ArtworkId {
-	return typeof value === "string" && Object.hasOwn(instagramAssets, value);
+	return typeof value === "string" && Object.hasOwn(artworkAssets, value);
 }
 
 /** Validates API snapshots and asset IDs before any response enters the query cache. */
-function parseInstance(value: unknown): InstagramInstance {
+function parseInstance(value: unknown): PostFeedInstance {
 	if (
 		typeof value !== "object" ||
 		value === null ||
@@ -87,7 +87,7 @@ function parseInstance(value: unknown): InstagramInstance {
 				(!("slideLabels" in post) ||
 					(Array.isArray(post.slideLabels) &&
 						post.slideLabels.length ===
-							(instagramAssets[post.artworkId].slides?.length ?? 1) &&
+							(artworkAssets[post.artworkId].slides?.length ?? 1) &&
 						post.slideLabels.every(
 							(label: unknown) => typeof label === "string",
 						))) &&
@@ -104,13 +104,13 @@ function parseInstance(value: unknown): InstagramInstance {
 		)
 	)
 		throw new Error("Unexpected demo instance response");
-	return value as InstagramInstance;
+	return value as PostFeedInstance;
 }
 
 async function requestInstance(
 	path: string,
 	options: RequestInit,
-): Promise<InstagramInstance> {
+): Promise<PostFeedInstance> {
 	const { response, body } = await requestJson(
 		`${getApiUrl()}/api/instagram/instances${path}`,
 		options,
@@ -185,8 +185,8 @@ async function allocateInstance(
 	mode: DemoMode,
 	reference: InstanceReference,
 	signal?: AbortSignal,
-): Promise<InstagramInstance> {
-	let instance: InstagramInstance;
+): Promise<PostFeedInstance> {
+	let instance: PostFeedInstance;
 	try {
 		instance = await requestInstance(
 			reference.from ? `/${encodeURIComponent(reference.from)}/reset` : "",
@@ -198,7 +198,7 @@ async function allocateInstance(
 			},
 		);
 	} catch (error) {
-		if (!reference.from || !isInstagramError(error, "instance_expired"))
+		if (!reference.from || !isPostFeedError(error, "instance_expired"))
 			throw error;
 		const fresh = { id: randomUUID(), confirmed: false };
 		writeReference(mode, fresh);
@@ -226,7 +226,7 @@ export async function loadInstance(
 				signal,
 			});
 		} catch (error) {
-			if (!isInstagramError(error, "instance_expired")) throw error;
+			if (!isPostFeedError(error, "instance_expired")) throw error;
 		}
 	} else if (reference) return allocateInstance(mode, reference, signal);
 	reference = { id: randomUUID(), confirmed: false };

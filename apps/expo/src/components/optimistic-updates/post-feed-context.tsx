@@ -2,7 +2,7 @@ import { createContext, type ReactNode, useContext, useState } from "react";
 import {
 	type DemoMode,
 	useLikeChange,
-} from "@/hooks/optimistic-updates/use-instagram";
+} from "@/hooks/optimistic-updates/use-post-feed";
 
 export type LikeOptions = {
 	mode: DemoMode;
@@ -38,7 +38,7 @@ const InteractionsContext = createContext<{
 } | null>(null);
 
 /** Retains post interactions across views, with one bounded bucket per Before/After instance. */
-export function InstagramProvider({
+export function PostFeedProvider({
 	mode,
 	instanceId,
 	children,
@@ -85,17 +85,17 @@ export function InstagramProvider({
 }
 
 /** Shares one mutation controller across the active feed and all its hearts. */
-export function useInstagramActions() {
+export function usePostFeedActions() {
 	const actions = useContext(LikesContext);
 	if (!actions)
-		throw new Error("Instagram components require InstagramProvider");
+		throw new Error("Instagram components require PostFeedProvider");
 	return actions;
 }
 
 /** Selects local interactions by post ID within the current mode and instance. */
 export function usePostInteractions(postId: string) {
 	const interactions = useContext(InteractionsContext);
-	if (!interactions) throw new Error("PostCard requires InstagramProvider");
+	if (!interactions) throw new Error("PostCard requires PostFeedProvider");
 	return {
 		state: interactions.posts[postId] ?? emptyInteractions,
 		update: (change: (previous: PostInteractions) => PostInteractions) =>

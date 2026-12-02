@@ -2,7 +2,7 @@ import { Asset } from "expo-asset";
 import { useEffect, useState } from "react";
 import { ActivityIndicator, Platform } from "react-native";
 import { useResolveClassNames } from "uniwind";
-import { isInstagramError } from "@/api/optimistic-updates/instagram-api";
+import { isPostFeedError } from "@/api/optimistic-updates/post-api";
 import {
 	ArrowLeft,
 	Check,
@@ -15,16 +15,16 @@ import {
 import { Image } from "@/components/ui/image";
 import { Button, ScrollView, View } from "@/components/ui/tailwind-controls";
 import { Text } from "@/components/ui/text";
-import { instagramAssets } from "@/constants/optimistic-updates/instagram-assets";
+import { artworkAssets } from "@/constants/optimistic-updates/artwork";
 import {
 	type DemoMode,
-	useInstagram,
 	useInstanceRecovery,
-} from "@/hooks/optimistic-updates/use-instagram";
-import { type LikeOptions, useInstagramActions } from "./instagram-context";
-import { Avatar, IconButton, PostCard } from "./instagram-post";
+	usePostFeed,
+} from "@/hooks/optimistic-updates/use-post-feed";
+import { Avatar, IconButton, PostCard } from "./post-card";
+import { type LikeOptions, usePostFeedActions } from "./post-feed-context";
 
-export type InstagramView =
+export type PostFeedView =
 	| { kind: "feed" }
 	| { kind: "liked" }
 	| { kind: "post"; postId: string; from: "feed" | "liked" };
@@ -55,7 +55,7 @@ function LikedPostsView({
 	onBack: () => void;
 }) {
 	const [gridWidth, setGridWidth] = useState(0);
-	const instance = useInstagram(mode);
+	const instance = usePostFeed(mode);
 	const liked = instance.data?.posts.filter((post) => post.liked) ?? [];
 	const tileSize = Math.floor(gridWidth / 3);
 	const imageSize = Math.max(0, tileSize - 2);
@@ -104,14 +104,14 @@ function LikedPostsView({
 								<img
 									className="absolute inset-0 size-full aspect-square object-cover"
 									src={
-										Asset.fromModule(instagramAssets[post.artworkId].source).uri
+										Asset.fromModule(artworkAssets[post.artworkId].source).uri
 									}
 									alt={post.location}
 									loading="lazy"
 								/>
 							) : (
 								<Image
-									source={instagramAssets[post.artworkId].source}
+									source={artworkAssets[post.artworkId].source}
 									contentFit="cover"
 									accessibilityLabel={post.location}
 									style={
@@ -154,7 +154,7 @@ function PostDetail({
 	options: LikeOptions;
 	onBack: () => void;
 }) {
-	const instance = useInstagram(options.mode);
+	const instance = usePostFeed(options.mode);
 	const post = instance.data?.posts.find((item) => item.id === postId);
 	if (!post) return null;
 	return (
@@ -173,22 +173,22 @@ function PostDetail({
 }
 
 /** Presents feed/detail views and explicit recovery for rejected, uncertain, or expired writes. */
-export function InstagramFeed(
+export function PostFeed(
 	options: LikeOptions & {
-		view: InstagramView;
-		onViewChange: (view: InstagramView) => void;
+		view: PostFeedView;
+		onViewChange: (view: PostFeedView) => void;
 	},
 ) {
 	const [author, setAuthor] = useState<string | null>(null);
-	const instance = useInstagram(options.mode);
-	const change = useInstagramActions();
+	const instance = usePostFeed(options.mode);
+	const change = usePostFeedActions();
 	const recovery = useInstanceRecovery(options.mode);
 	const isWeb = Platform.OS === "web";
 	const { view, onViewChange: setView } = options;
 	const expired =
 		change.expired ||
-		isInstagramError(instance.error, "instance_expired") ||
-		isInstagramError(recovery.error, "instance_expired") ||
+		isPostFeedError(instance.error, "instance_expired") ||
+		isPostFeedError(recovery.error, "instance_expired") ||
 		(recovery.variables === "restart" && !recovery.isSuccess);
 	const creators =
 		instance.data?.posts.filter(
@@ -229,7 +229,7 @@ export function InstagramFeed(
 					are no longer available.
 				</Text>
 				{recovery.isError &&
-					!isInstagramError(recovery.error, "instance_expired") && (
+					!isPostFeedError(recovery.error, "instance_expired") && (
 						<Text className="text-status-error" size="footnote" role="alert">
 							Couldn't start a new demo. {recovery.error.message}
 						</Text>
@@ -412,8 +412,8 @@ type FeedNotice =
 
 function getFeedNotice(
 	mode: DemoMode,
-	instance: ReturnType<typeof useInstagram>,
-	change: ReturnType<typeof useInstagramActions>,
+	instance: ReturnType<typeof usePostFeed>,
+	change: ReturnType<typeof usePostFeedActions>,
 	recovery: ReturnType<typeof useInstanceRecovery>,
 ): FeedNotice | undefined {
 	const operation = change.variables?.change;

@@ -1,10 +1,10 @@
 import type {
-	InstagramInstance,
 	Post,
+	PostFeedInstance,
 } from "@momo/contracts/optimistic-updates";
 
 /** Central sample content, kept private so instance writes cannot mutate the seed. */
-const demoData: Omit<InstagramInstance, "id"> = {
+const demoData: Omit<PostFeedInstance, "id"> = {
 	artworks: [
 		{ id: "notes", title: "The Daily Practice" },
 		{ id: "trek", title: "Monsoon Valley" },
@@ -137,10 +137,10 @@ export function getInitialPostState(
  * Builds a detached API snapshot from shared content and the supplied like changes.
  * Neither the seed nor the instance retains the returned content objects.
  */
-export function getInstagramInstance(
+export function getPostFeedInstance(
 	id: string,
 	changes: ReadonlyMap<string, Pick<Post, "liked" | "revision">>,
-): InstagramInstance {
+): PostFeedInstance {
 	return {
 		id,
 		artworks: structuredClone(demoData.artworks),

@@ -41,13 +41,13 @@ import { Sheet, SheetScrollView } from "@/components/ui/sheet";
 import { Button, View } from "@/components/ui/tailwind-controls";
 import { Text } from "@/components/ui/text";
 import { Tooltip } from "@/components/ui/tooltip";
-import { instagramAssets } from "@/constants/optimistic-updates/instagram-assets";
+import { artworkAssets } from "@/constants/optimistic-updates/artwork";
 import {
 	type LikeOptions,
-	useInstagramActions,
+	usePostFeedActions,
 	usePostInteractions,
-} from "./instagram-context";
-import { PostMedia } from "./instagram-post-media";
+} from "./post-feed-context";
+import { PostMedia } from "./post-media";
 
 const MAX_COMMENTS_PER_POST = 50;
 
@@ -115,8 +115,8 @@ export function Avatar({
 		>
 			<Image
 				source={
-					instagramAssets[post.artworkId].avatar ??
-					instagramAssets[post.artworkId].source
+					artworkAssets[post.artworkId].avatar ??
+					artworkAssets[post.artworkId].source
 				}
 				accessible={false}
 				contentFit="cover"
@@ -129,7 +129,7 @@ export function Avatar({
 
 /** Keeps both like gestures on the same mutation and animates the displayed heart. */
 function usePostLike(post: Post, options: LikeOptions) {
-	const change = useInstagramActions();
+	const change = usePostFeedActions();
 	const reduceMotion = useReducedMotion();
 	const scale = useSharedValue(1);
 	const offset = useSharedValue(0);
