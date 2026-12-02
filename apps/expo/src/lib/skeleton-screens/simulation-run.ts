@@ -4,7 +4,10 @@ export type SimulationRun = {
 	completedOutcomes: Set<string>;
 };
 
-/** Replay resets the query identity, completed feed and section Error/Empty outcomes, and thumbnail cache. */
+/**
+ * One play-through of the loading simulation. Replay creates a new run, which
+ * resets query keys, remembered thumbnail delays, and one-time Error/Empty outcomes.
+ */
 export function createSimulationRun(previous?: SimulationRun): SimulationRun {
 	const id = String(Math.max(Date.now(), Number(previous?.id ?? "0") + 1));
 	return {
