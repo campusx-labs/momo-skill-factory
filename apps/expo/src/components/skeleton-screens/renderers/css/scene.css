@@ -11,7 +11,6 @@
 	.video-css-box[data-surface="chip"] {
 		background: var(--color-video-chip);
 	}
-	.video-css-box[data-surface="skeleton"],
 	.video-css-block {
 		background: var(--color-skeleton);
 	}

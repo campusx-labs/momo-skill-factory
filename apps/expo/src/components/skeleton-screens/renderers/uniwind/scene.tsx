@@ -15,7 +15,6 @@ import type {
 
 const surfaces: Record<Surface, string> = {
 	chip: "bg-video-chip",
-	skeleton: "bg-skeleton",
 	"media-overlay": "bg-post-media-overlay",
 };
 

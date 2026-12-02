@@ -1,11 +1,7 @@
 import type { Channel } from "@momo/contracts/skeleton-screens";
-import {
-	type SectionOptions,
-	useVideoSection,
-} from "@/hooks/skeleton-screens/use-video-section";
+import { useVideoSection } from "@/hooks/skeleton-screens/use-video-section";
 import { ChannelAvatar } from "../channel-avatar";
-import type { Scene } from "../renderers/scene.types";
-import { SectionState } from "./section-state";
+import { type SectionProps, SectionState } from "./section-state";
 
 const placeholders = [undefined, undefined, undefined, undefined, undefined];
 const avatarSize = 40;
@@ -22,10 +18,7 @@ export function SubscriptionChannels({
 	selected,
 	onSelect,
 	onProfile,
-}: {
-	options: SectionOptions;
-	scene: Scene;
-	skeletons: boolean;
+}: SectionProps & {
 	selected: string;
 	onSelect: (name: string) => void;
 	onProfile: (channel: Channel) => void;

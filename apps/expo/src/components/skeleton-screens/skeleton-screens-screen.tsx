@@ -35,6 +35,20 @@ import { VideoDetailsSheet } from "./video-sheets";
 
 type Profile = Pick<Channel, "id" | "name">;
 
+function feedStatus(feed: ReturnType<typeof useVideoFeed>, offline: boolean) {
+	if (offline) return "You're offline. Reconnect to load videos.";
+	if (!feed.data && feed.isFetching) return "Loading videos…";
+	if (feed.isError) {
+		return feed.data
+			? "Couldn't update videos. Your feed is still available."
+			: "Couldn't load videos.";
+	}
+	if (feed.isFetchingNextPage) return "Loading more videos…";
+	if (feed.data && feed.isFetching) return "Updating your feed…";
+	if (!feed.data) return "";
+	return `${feed.videos.length} ${feed.videos.length === 1 ? "video" : "videos"} ready`;
+}
+
 export default function SkeletonScreensScreen() {
 	const [settings, setSettings] = useState(defaultLoadingSettings);
 	const [run, setRun] = useState(createSimulationRun);
@@ -68,29 +82,11 @@ export default function SkeletonScreensScreen() {
 	});
 	const scene = scenes[settings.setup];
 	const skeletons = settings.mode === "after";
-	const options = { settings, run, online };
+	const sectionProps = { options: { settings, run, online }, scene, skeletons };
 	const offline = !online || feed.fetchStatus === "paused";
-	const initial = !feed.data && feed.isFetching;
-	const refreshing = feed.data && feed.isFetching && !feed.isFetchingNextPage;
 	const columns = width >= 1440 ? 3 : width >= 720 ? 2 : 1;
 	const showShorts =
 		tab === "shorts" || (tab === "home" && !search && category === "All");
-
-	const status = offline
-		? "You're offline. Reconnect to load videos."
-		: initial
-			? "Loading videos…"
-			: feed.isError
-				? feed.data
-					? "Couldn't update videos. Your feed is still available."
-					: "Couldn't load videos."
-				: refreshing
-					? "Updating your feed…"
-					: feed.isFetchingNextPage
-						? "Loading more videos…"
-						: feed.data
-							? `${feed.videos.length} ${feed.videos.length === 1 ? "video" : "videos"} ready`
-							: "";
 
 	function scrollToTop() {
 		scroll.current?.scrollTo({ y: 0, animated: false });
@@ -149,13 +145,9 @@ export default function SkeletonScreensScreen() {
 		setChannel(item.name);
 	}
 
-	function openVideo(video: Video) {
-		setSelectedVideo(video);
-	}
-
 	function openVideoChannel(video: Video) {
 		setSelectedVideo(null);
-		openProfile({ id: video.id.replace(/^short-/, ""), name: video.channel });
+		openProfile({ id: video.id, name: video.channel });
 	}
 
 	function changeCategory(next: VideoCategory) {
@@ -234,7 +226,7 @@ export default function SkeletonScreensScreen() {
 					numberOfLines={2}
 					testID="feed-status"
 				>
-					{feedVisible ? status : ""}
+					{feedVisible ? feedStatus(feed, offline) : ""}
 				</Text>
 			</View>
 			<ScrollView
@@ -257,9 +249,7 @@ export default function SkeletonScreensScreen() {
 				>
 					{subscriptions && (
 						<SubscriptionChannels
-							options={options}
-							scene={scene}
-							skeletons={skeletons}
+							{...sectionProps}
 							selected={channel}
 							onSelect={setChannel}
 							onProfile={openProfile}
@@ -268,9 +258,7 @@ export default function SkeletonScreensScreen() {
 					{profile && (
 						<ChannelProfile
 							id={profile.id}
-							options={options}
-							scene={scene}
-							skeletons={skeletons}
+							{...sectionProps}
 							onBack={() => navigate("subscriptions")}
 						/>
 					)}
@@ -282,19 +270,14 @@ export default function SkeletonScreensScreen() {
 							scene={scene}
 							offline={offline}
 							columns={columns}
-							onOpen={openVideo}
+							onOpen={setSelectedVideo}
 							onRefresh={refresh}
 							onLoadMore={loadMore}
 							onHome={showHome}
 						/>
 					)}
 					{showShorts && (
-						<ShortsShelf
-							options={options}
-							scene={scene}
-							skeletons={skeletons}
-							onOpen={openVideo}
-						/>
+						<ShortsShelf {...sectionProps} onOpen={setSelectedVideo} />
 					)}
 					{feedVisible && feed.hasNextPage && (
 						<Button
@@ -336,9 +319,7 @@ export default function SkeletonScreensScreen() {
 				video={selectedVideo}
 				onClose={() => setSelectedVideo(null)}
 				onChannel={openVideoChannel}
-				options={options}
-				scene={scene}
-				skeletons={skeletons}
+				{...sectionProps}
 			/>
 		</View>
 	);

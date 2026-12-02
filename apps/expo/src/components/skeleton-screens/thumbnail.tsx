@@ -32,7 +32,7 @@ function ThumbnailLoad({
 	run,
 	mediaKey,
 	skeletons,
-	scene: { Box, Label, Group, Block, Media, MediaFailureIcon },
+	scene: { Box, Label, Group, Block, Media, MediaFailureIcon, Spinner },
 }: Props & { mediaKey: string }) {
 	const { status, onLoad, onError } = useThumbnailDelay(
 		video.thumbnail,
@@ -58,14 +58,17 @@ function ThumbnailLoad({
 					onError={onError}
 				/>
 			)}
-			{(status === "waiting" || status === "loading") && skeletons && (
-				<Group
-					style={{ width: "100%", height: "100%" }}
-					testID="media-skeleton"
-				>
-					<Block style={{ width: "100%", height: "100%", borderRadius: 0 }} />
-				</Group>
-			)}
+			{(status === "waiting" || status === "loading") &&
+				(skeletons ? (
+					<Group
+						style={{ width: "100%", height: "100%" }}
+						testID="media-skeleton"
+					>
+						<Block style={{ width: "100%", height: "100%", borderRadius: 0 }} />
+					</Group>
+				) : (
+					<Spinner />
+				))}
 			{status === "failed" && (
 				<>
 					{MediaFailureIcon && <MediaFailureIcon />}

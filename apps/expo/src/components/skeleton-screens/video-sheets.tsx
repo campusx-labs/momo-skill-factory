@@ -4,24 +4,18 @@ import { X } from "@/components/ui/icons";
 import { Sheet, SheetScrollView } from "@/components/ui/sheet";
 import { Button, View } from "@/components/ui/tailwind-controls";
 import { Text } from "@/components/ui/text";
-import type { SectionOptions } from "@/hooks/skeleton-screens/use-video-section";
-import type { Scene } from "./renderers/scene.types";
+import type { SectionProps } from "./sections/section-state";
 import { VideoDetails } from "./sections/video-details";
 
 export function VideoDetailsSheet({
 	video,
 	onClose,
 	onChannel,
-	options,
-	scene,
-	skeletons,
-}: {
+	...sectionProps
+}: SectionProps & {
 	video: Video | null;
 	onClose: () => void;
 	onChannel: (video: Video) => void;
-	options: SectionOptions;
-	scene: Scene;
-	skeletons: boolean;
 }) {
 	const [renderedVideo, setRenderedVideo] = useState(video);
 	if (video && video !== renderedVideo) setRenderedVideo(video);
@@ -62,9 +56,7 @@ export function VideoDetailsSheet({
 					<VideoDetails
 						key={renderedVideo.id}
 						video={renderedVideo}
-						options={options}
-						scene={scene}
-						skeletons={skeletons}
+						{...sectionProps}
 						onChannel={() => onChannel(renderedVideo)}
 					/>
 				</SheetScrollView>

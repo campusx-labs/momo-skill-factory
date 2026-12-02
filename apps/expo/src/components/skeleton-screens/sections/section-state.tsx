@@ -1,6 +1,13 @@
 import type { UseQueryResult } from "@tanstack/react-query";
 import type { ReactNode } from "react";
+import type { SectionOptions } from "@/hooks/skeleton-screens/use-video-section";
 import type { Scene } from "../renderers/scene.types";
+
+export type SectionProps = {
+	options: SectionOptions;
+	scene: Scene;
+	skeletons: boolean;
+};
 
 type Props = {
 	query: UseQueryResult<unknown>;
@@ -50,7 +57,7 @@ export function SectionState({
 					gap: 8,
 				}}
 			>
-				{Spinner && <Spinner />}
+				<Spinner />
 				<Label size="footnote" secondary status>
 					{status}
 				</Label>

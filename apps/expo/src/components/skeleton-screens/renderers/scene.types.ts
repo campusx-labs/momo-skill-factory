@@ -28,7 +28,6 @@ type SceneStyle = Pick<
 	| "paddingRight"
 	| "paddingTop"
 	| "width"
-	| "top"
 	| "right"
 	| "bottom"
 >;
@@ -39,7 +38,7 @@ type BoxProps = {
 	testID?: string;
 };
 
-export type Surface = "chip" | "skeleton" | "media-overlay";
+export type Surface = "chip" | "media-overlay";
 
 export type SceneBoxProps = BoxProps & {
 	surface?: Surface;
@@ -72,7 +71,7 @@ export type SceneMediaProps = {
 export type Scene = {
 	Media: ComponentType<SceneMediaProps>;
 	MediaFailureIcon?: ComponentType;
-	Spinner?: ComponentType;
+	Spinner: ComponentType;
 	Box: ComponentType<SceneBoxProps>;
 	Rail: ComponentType<BoxProps>;
 	Label: ComponentType<SceneLabelProps>;

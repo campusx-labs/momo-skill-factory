@@ -1,12 +1,8 @@
 import type { Video } from "@momo/contracts/skeleton-screens";
 import { shortRatio } from "@/constants/skeleton-screens/artwork";
-import {
-	type SectionOptions,
-	useVideoSection,
-} from "@/hooks/skeleton-screens/use-video-section";
-import type { Scene } from "../renderers/scene.types";
+import { useVideoSection } from "@/hooks/skeleton-screens/use-video-section";
 import { Thumbnail } from "../thumbnail";
-import { SectionState } from "./section-state";
+import { type SectionProps, SectionState } from "./section-state";
 
 const placeholders = [undefined, undefined, undefined, undefined];
 const frame = {
@@ -21,12 +17,7 @@ export function ShortsShelf({
 	scene,
 	skeletons,
 	onOpen,
-}: {
-	options: SectionOptions;
-	scene: Scene;
-	skeletons: boolean;
-	onOpen: (video: Video) => void;
-}) {
+}: SectionProps & { onOpen: (video: Video) => void }) {
 	const query = useVideoSection("shorts", options);
 	const { Box, Label, Action, Block } = scene;
 

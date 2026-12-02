@@ -1,11 +1,7 @@
-import {
-	type SectionOptions,
-	useVideoSection,
-} from "@/hooks/skeleton-screens/use-video-section";
+import { useVideoSection } from "@/hooks/skeleton-screens/use-video-section";
 import { ChannelAvatar } from "../channel-avatar";
-import type { Scene } from "../renderers/scene.types";
 import { Thumbnail } from "../thumbnail";
-import { SectionState } from "./section-state";
+import { type SectionProps, SectionState } from "./section-state";
 
 export function ChannelProfile({
 	id,
@@ -13,13 +9,7 @@ export function ChannelProfile({
 	scene,
 	skeletons,
 	onBack,
-}: {
-	id: string;
-	options: SectionOptions;
-	scene: Scene;
-	skeletons: boolean;
-	onBack: () => void;
-}) {
+}: SectionProps & { id: string; onBack: () => void }) {
 	const query = useVideoSection(`channels/${encodeURIComponent(id)}`, options);
 	const channel = query.data;
 	const { Box, Label, Action, Block } = scene;

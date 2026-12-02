@@ -33,7 +33,6 @@ const palette = {
 
 const styles = StyleSheet.create({
 	chip: { backgroundColor: palette.chip },
-	skeleton: { backgroundColor: palette.skeleton },
 	mediaOverlay: { backgroundColor: palette.mediaOverlay },
 	selected: { backgroundColor: palette.selected },
 	primary: { color: palette.primary },
@@ -66,7 +65,6 @@ const metrics = StyleSheet.create({
 
 const surfaces: Record<Surface, ViewStyle> = {
 	chip: styles.chip,
-	skeleton: styles.skeleton,
 	"media-overlay": styles.mediaOverlay,
 };
 
@@ -131,9 +129,10 @@ function Action({
 	return (
 		<Pressable
 			{...props}
-			accessibilityRole="button"
-			accessibilityLabel={label}
-			aria-pressed={selected}
+			role="button"
+			aria-label={label}
+			aria-pressed={Platform.OS === "web" ? selected : undefined}
+			aria-selected={Platform.OS === "web" ? undefined : selected}
 			style={[
 				styles.action,
 				style?.padding === undefined && styles.actionPadding,

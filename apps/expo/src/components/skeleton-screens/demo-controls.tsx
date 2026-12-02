@@ -166,12 +166,6 @@ export function DemoControls({
 						independently of the video feed.
 					</Text>
 					<ChoiceGroup
-						label="Section target"
-						options={sectionTargets}
-						value={settings.sectionTarget}
-						onChange={(value) => onChange("sectionTarget", value)}
-					/>
-					<ChoiceGroup
 						label="Section speed"
 						options={speeds}
 						value={settings.sectionLatency}
@@ -184,6 +178,12 @@ export function DemoControls({
 						value={settings.sectionOutcome}
 						onChange={(value) => onChange("sectionOutcome", value)}
 						stretch
+					/>
+					<ChoiceGroup
+						label="Apply response to"
+						options={sectionTargets}
+						value={settings.sectionTarget}
+						onChange={(value) => onChange("sectionTarget", value)}
 					/>
 				</View>
 				<Button
