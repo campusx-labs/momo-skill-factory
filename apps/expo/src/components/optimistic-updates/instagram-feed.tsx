@@ -2,6 +2,7 @@ import { Asset } from "expo-asset";
 import { useEffect, useState } from "react";
 import { ActivityIndicator, Platform } from "react-native";
 import { useResolveClassNames } from "uniwind";
+import { isInstagramError } from "@/api/optimistic-updates/instagram-api";
 import {
 	ArrowLeft,
 	Check,
@@ -20,7 +21,6 @@ import {
 	useInstagram,
 	useInstanceRecovery,
 } from "@/hooks/optimistic-updates/use-instagram";
-import { isInstagramError } from "@/lib/optimistic-updates/instagram-api";
 import { type LikeOptions, useInstagramActions } from "./instagram-context";
 import { Avatar, IconButton, PostCard } from "./instagram-post";
 
