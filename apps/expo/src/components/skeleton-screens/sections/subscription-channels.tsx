@@ -3,7 +3,7 @@ import { useVideoSection } from "@/hooks/skeleton-screens/use-video-section";
 import { ChannelAvatar } from "../channel-avatar";
 import { type SectionProps, SectionState } from "./section-state";
 
-const placeholders = [undefined, undefined, undefined, undefined, undefined];
+const placeholders = Array.from({ length: 7 }, () => undefined);
 const avatarSize = 40;
 const avatar = {
 	width: avatarSize,

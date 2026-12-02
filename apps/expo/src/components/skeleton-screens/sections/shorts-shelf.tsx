@@ -4,7 +4,7 @@ import { useVideoSection } from "@/hooks/skeleton-screens/use-video-section";
 import { Thumbnail } from "../thumbnail";
 import { type SectionProps, SectionState } from "./section-state";
 
-const placeholders = [undefined, undefined, undefined, undefined];
+const placeholders = Array.from({ length: 6 }, () => undefined);
 const frame = {
 	width: "100%",
 	aspectRatio: shortRatio,
@@ -16,16 +16,19 @@ export function ShortsShelf({
 	options,
 	scene,
 	skeletons,
+	showHeading,
 	onOpen,
-}: SectionProps & { onOpen: (video: Video) => void }) {
+}: SectionProps & { showHeading: boolean; onOpen: (video: Video) => void }) {
 	const query = useVideoSection("shorts", options);
 	const { Box, Label, Action, Block } = scene;
 
 	return (
 		<Box topSeparator style={{ padding: 16, gap: 10 }} testID="shorts-shelf">
-			<Label size="title2" emphasized>
-				Shorts
-			</Label>
+			{showHeading && (
+				<Label size="title2" emphasized>
+					Shorts
+				</Label>
+			)}
 			<Label secondary>Demo clips</Label>
 			<SectionState
 				query={query}

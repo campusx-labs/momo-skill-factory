@@ -276,9 +276,6 @@ export default function SkeletonScreensScreen() {
 							onHome={showHome}
 						/>
 					)}
-					{showShorts && (
-						<ShortsShelf {...sectionProps} onOpen={setSelectedVideo} />
-					)}
 					{feedVisible && feed.hasNextPage && (
 						<Button
 							aria-label="Load more videos"
@@ -290,6 +287,13 @@ export default function SkeletonScreensScreen() {
 								{feed.isFetchingNextPage ? "Loading more…" : "Show more"}
 							</Text>
 						</Button>
+					)}
+					{showShorts && (
+						<ShortsShelf
+							{...sectionProps}
+							showHeading={tab === "home"}
+							onOpen={setSelectedVideo}
+						/>
 					)}
 				</View>
 			</ScrollView>

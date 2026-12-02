@@ -50,7 +50,7 @@ export function VideoNotifications({
 				height="85%"
 				aria-label="Notifications"
 				header={(closeButton) => (
-					<View className="min-h-14 flex-row items-center gap-2 border-b border-separator bg-video-surface px-4">
+					<View className="min-h-14 flex-row items-center gap-2 border-b border-separator px-4">
 						<Button
 							ref={closeButton}
 							aria-label="Close notifications"
@@ -78,7 +78,7 @@ export function VideoNotifications({
 					</View>
 				)}
 			>
-				<View className="flex-1 bg-video-surface">
+				<View className="flex-1">
 					<View className="min-h-[260px] flex-1 items-center justify-center gap-3 px-4 py-8">
 						<Bell
 							size={40}
