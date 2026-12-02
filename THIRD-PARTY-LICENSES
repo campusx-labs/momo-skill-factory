@@ -86,7 +86,7 @@ Demo artwork:
   photograph, whose source and rights remain unverified.
   The Skeleton Screens demo uses its video-thumbnails/ and channel-avatars/
   images, reuses the travel and entertainment images as later video thumbnails,
-  and adds the generated travel/kashmir-shikara.png. Its Shorts shelf mixes
+  and adds the generated travel/kashmir-shikara.jpg. Its Shorts shelf mixes
   those images with shorts/, three memes from memes/ padded to 9:16, so the
   meme notices below apply to them.
   First-party rights follow the demo and evaluation terms in LICENSE.
@@ -108,12 +108,12 @@ Product names in demo video titles:
   apps/express/src/features/skeleton-screens/data.ts names Grand Theft Auto VI
   (Take-Two Interactive and Rockstar Games), Claude Code (Anthropic), iPhone
   (Apple), and Netflix (Netflix, Inc.) in fictional video titles, and the
-  five-levels-ai-coding.png thumbnail letters "Claude". Momo Skill Factory is
+  five-levels-ai-coding.jpg thumbnail letters "Claude". Momo Skill Factory is
   unaffiliated with these companies. Review the titles and lettering before
   release.
 
 Grand Theft Auto VI cover:
-  apps/expo/assets/video-thumbnails/gta-vi-cover.png is a user-supplied copy
+  apps/expo/assets/video-thumbnails/gta-vi-cover.jpg is a user-supplied copy
   of the Grand Theft Auto VI cover art, including its logo and characters,
   cropped to 16:9 to remove a news-site watermark. The artwork and marks
   belong to Rockstar Games and Take-Two Interactive. It is included at the
@@ -121,7 +121,7 @@ Grand Theft Auto VI cover:
   objects.
 
 iPhone thumbnail:
-  apps/expo/assets/video-thumbnails/iphone-18-pro.png is a user-supplied
+  apps/expo/assets/video-thumbnails/iphone-18-pro.jpg is a user-supplied
   phone product render, center-cropped to 16:9 and resized. Its creator and
   license are unverified; it may be Apple marketing imagery. It is included at
   the maintainer's direction. Replace it if a rights holder objects.

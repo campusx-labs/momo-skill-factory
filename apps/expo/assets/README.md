@@ -36,11 +36,15 @@ When moving an asset, update its imports, configuration, and attribution.
 | `travel/heritage-india.png`, `travel/nature-valley.png`, `entertainment/music-night.png`, `entertainment/movie-night.png` | OpenAI image generation from text prompts. |
 | `quote-cards/notes-01.png` | Existing quote card edited with the OpenAI image tool. The supplied quote was retained and a DP monogram replaced the photographic avatar. |
 | `quote-cards/notes-02.png`, `quote-cards/notes-03.png` | Existing typography cards with sample copy. The violet DP monogram from `quote-cards/notes-01.png` replaced both ocean-photo avatars. |
-| `video-thumbnails/*.png` except `gta-vi-cover.png` and `iphone-18-pro.png`, `travel/kashmir-shikara.png`, `channel-avatars/*.png` | OpenAI image generation from text prompts, then cropped and resized. |
-| `video-thumbnails/gta-vi-cover.png` | User-supplied copy of Rockstar Games' Grand Theft Auto VI cover art, cropped to 16:9 without the publisher watermark. Not licensed. |
-| `video-thumbnails/iphone-18-pro.png` | User-supplied phone product render, cropped to 16:9. Source and rights unverified. |
-| `shorts/*.png` | The matching `memes/` images scaled and padded with black. |
+| `video-thumbnails/*.jpg` except `gta-vi-cover.jpg` and `iphone-18-pro.jpg`, `travel/kashmir-shikara.jpg`, `channel-avatars/*.jpg` | OpenAI image generation from text prompts, then cropped and resized. |
+| `video-thumbnails/gta-vi-cover.jpg` | User-supplied copy of Rockstar Games' Grand Theft Auto VI cover art, cropped to 16:9 without the publisher watermark. Not licensed. |
+| `video-thumbnails/iphone-18-pro.jpg` | User-supplied phone product render, cropped to 16:9. Source and rights unverified. |
+| `shorts/*.jpg` | The matching `memes/` images scaled and padded with black. |
 | `branding/instagram/instagram-wordmark.svg`, `branding/instagram/instagram-wordmark.png` | Wikimedia Commons SVG and a white PNG made from it. |
+
+Skeleton Screens JPEGs were encoded at quality 85 with macOS `sips`. Channel
+avatars were resized to 144 × 144 pixels. Thumbnails and Shorts retain their
+dimensions.
 
 [provenance.json](provenance.json) records sources, dimensions, hashes, and
 applicable prompts for twenty-five generated, edited, or supplied images. The demo uses

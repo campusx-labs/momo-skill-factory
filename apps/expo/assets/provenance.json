@@ -2,6 +2,7 @@
 	"generated_on": "2026-11-01",
 	"generator": "OpenAI built-in image_gen",
 	"distribution_license": "First-party demo/evaluation-only terms under the repository Restricted Use License, to the extent of rights controlled by Mohini Chauhan. CampusX is the affiliation. Third-party rights are excluded; legal/public-release review remains pending.",
+	"processing": "Skeleton Screens JPEGs were encoded with macOS sips at quality 85. Channel avatars were resized to 144 × 144 before encoding. Thumbnails and Shorts retain their original dimensions.",
 	"assets": [
 		{
 			"file": "travel/heritage-india.png",
@@ -67,8 +68,8 @@
 			"reference": "Text-only prompt; no stock or reference image supplied to generation."
 		},
 		{
-			"file": "video-thumbnails/gta-vi-cover.png",
-			"sha256": "3e310f56176ee1821eb4db4db47de47033a9c8c23f3f60d5862e96c7deb457f8",
+			"file": "video-thumbnails/gta-vi-cover.jpg",
+			"sha256": "889f3024cf1f74db2c84b3bc190a50f08cc343e3a00a51a201b069748f6a27e6",
 			"width": 1280,
 			"height": 720,
 			"method": "user-supplied",
@@ -76,8 +77,8 @@
 			"reference": "User-supplied 1069x580 copy of the Grand Theft Auto VI cover art, cropped to remove a publisher watermark, then resized to 16:9. Rockstar Games/Take-Two artwork; see THIRD-PARTY-LICENSES."
 		},
 		{
-			"file": "video-thumbnails/million-in-30-days.png",
-			"sha256": "38a476af0b328af45e21feabf2a6130562f2b156b1b1d0ca48e70454e56018ae",
+			"file": "video-thumbnails/million-in-30-days.jpg",
+			"sha256": "658c42ffd5864800da4855efc0cfcd2d902e2db38c00b643eaf3dbbb11ab7639",
 			"width": 1280,
 			"height": 720,
 			"method": "generate",
@@ -85,8 +86,8 @@
 			"reference": "Text-only prompt. The layout follows a user-supplied thumbnail; no reference pixels were supplied to generation, and the person is fictional."
 		},
 		{
-			"file": "video-thumbnails/five-levels-ai-coding.png",
-			"sha256": "c5d93662bec84205fe71c42fd5ad645ec9fdb394a1598a1a44e06c5bbb618335",
+			"file": "video-thumbnails/five-levels-ai-coding.jpg",
+			"sha256": "7ecc00daa55e0aedd521f8a9f51b1eddf3556f49b30fc048c6b51e141c745e6f",
 			"width": 1280,
 			"height": 720,
 			"method": "generate",
@@ -94,8 +95,8 @@
 			"reference": "Text-only prompt. The layout follows a user-supplied thumbnail; no reference pixels were supplied to generation, and the person is fictional."
 		},
 		{
-			"file": "video-thumbnails/glass-cabin-7-days.png",
-			"sha256": "7ceaefd87ce149e5282f557bc6ab5b1e3550d2875db85473de1f03d92d9a124c",
+			"file": "video-thumbnails/glass-cabin-7-days.jpg",
+			"sha256": "dca3e7b750249a1a10ffc03c95d17b548e762af39e458b081d28243b90782b76",
 			"width": 1280,
 			"height": 720,
 			"method": "generate",
@@ -103,80 +104,80 @@
 			"reference": "Text-only prompt; no stock or reference image supplied to generation."
 		},
 		{
-			"file": "channel-avatars/respawn-riot.png",
-			"sha256": "2537b38cece3c5cc658fda204139bd7d030d89fd0259314efa165294ae906362",
-			"width": 256,
-			"height": 256,
+			"file": "channel-avatars/respawn-riot.jpg",
+			"sha256": "ba29a09962bc34445e183db89770f578caeecb2b938f7cbb43d5b359e79546ec",
+			"width": 144,
+			"height": 144,
 			"method": "generate",
 			"prompt": "Square raster avatar with a flat, bold centered emblem that reads clearly in a 36px circular crop. Generous margin around the emblem. Solid background covers the entire square, with no frames or borders. No letters, numbers, text or human faces. Neon magenta and cyan game controller with a lightning bolt on deep purple. Invent a distinct generic controller silhouette with unmarked buttons. Fully original fictional artwork for a public demo. No real people or likenesses, celebrities, existing game or film characters, brand names, logos, trademarks, store or platform marks, watermark, signature, or stock-site text. Money, if shown, must be invented green bills with no portraits, text, serial numbers, or real banknote designs.",
 			"reference": "Text-only prompt; no stock or reference image supplied to generation."
 		},
 		{
-			"file": "channel-avatars/stacked-by-sunday.png",
-			"sha256": "36d61ba7bb267700c090b1a077a12a2190b2bd1ed073faf6951b04b6b31822db",
-			"width": 256,
-			"height": 256,
+			"file": "channel-avatars/stacked-by-sunday.jpg",
+			"sha256": "8da6c30c1aebb0a77de7b37bf17837a3937a011ce759ddfce732c54312e5b48e",
+			"width": 144,
+			"height": 144,
 			"method": "generate",
 			"prompt": "Square raster avatar with a flat, bold centered emblem that reads clearly in a 36px circular crop. Generous margin around the emblem. Solid background covers the entire square, with no frames or borders. No letters, numbers, text or human faces. A stack of generic plain green bills with a gold upward arrow on deep emerald. Bills use flat green layers and simple edges only, with unprinted surfaces. Fully original fictional artwork for a public demo. No real people or likenesses, celebrities, existing game or film characters, brand names, logos, trademarks, store or platform marks, watermark, signature, or stock-site text. Money, if shown, must be invented green bills with no portraits, text, serial numbers, or real banknote designs.",
 			"reference": "Text-only prompt; no stock or reference image supplied to generation."
 		},
 		{
-			"file": "channel-avatars/prompt-and-patch.png",
-			"sha256": "0d836cf6a035a3cf60721a4053a1a451b3c37b0c66e80effb24761a93aaa051f",
-			"width": 256,
-			"height": 256,
+			"file": "channel-avatars/prompt-and-patch.jpg",
+			"sha256": "5a5fc1fe16a8af6a1d63c9d134f5cc1f4b71089e08643a7f7d5f0670b13f3834",
+			"width": 144,
+			"height": 144,
 			"method": "generate",
 			"prompt": "Square raster avatar with a flat, bold centered emblem that reads clearly in a 36px circular crop. Generous margin around the emblem. Solid background covers the entire square, with no frames or borders. No letters, numbers, text or human faces. Chunky terminal prompt chevron and a rectangular cursor glyph (shapes only) in warm orange on charcoal, with a small sparkle. Fully original fictional artwork for a public demo. No real people or likenesses, celebrities, existing game or film characters, brand names, logos, trademarks, store or platform marks, watermark, signature, or stock-site text. Money, if shown, must be invented green bills with no portraits, text, serial numbers, or real banknote designs.",
 			"reference": "Text-only prompt; no stock or reference image supplied to generation."
 		},
 		{
-			"file": "channel-avatars/pocket-lab.png",
-			"sha256": "ed3b65cda049f7aada7b83fc6a947d519b9d73758a36e25126ed50fb128d364b",
-			"width": 256,
-			"height": 256,
+			"file": "channel-avatars/pocket-lab.jpg",
+			"sha256": "3ca8f0e3c80883d1d4f9a47f129ad4aaef7656c4d29862bd8b16bfb0446ae265",
+			"width": 144,
+			"height": 144,
 			"method": "generate",
 			"prompt": "Square raster avatar with a flat, bold centered emblem that reads clearly in a 36px circular crop. Generous margin around the emblem. Solid background covers the entire square, with no frames or borders. No letters, numbers, text or human faces. A minimal invented smartphone outline with a large camera lens on electric blue. Use simple generic geometry and avoid resemblance to an identifiable product. Fully original fictional artwork for a public demo. No real people or likenesses, celebrities, existing game or film characters, brand names, logos, trademarks, store or platform marks, watermark, signature, or stock-site text. Money, if shown, must be invented green bills with no portraits, text, serial numbers, or real banknote designs.",
 			"reference": "Text-only prompt; no stock or reference image supplied to generation."
 		},
 		{
-			"file": "channel-avatars/mothlight-miles.png",
-			"sha256": "9f7003e635fff96fdc3d964d1f82ccff6c7016dad8f6b43f17c3181b59df4ea4",
-			"width": 256,
-			"height": 256,
+			"file": "channel-avatars/mothlight-miles.jpg",
+			"sha256": "244adc7ef1d2a739e1ad072cb4fe1f4c53eadcfdb0b20bebf7da4fa3a21b6331",
+			"width": 144,
+			"height": 144,
 			"method": "generate",
 			"prompt": "Square raster avatar with a flat, bold centered emblem that reads clearly in a 36px circular crop. Generous margin around the emblem. Solid background covers the entire square, with no frames or borders. No letters, numbers, text or human faces. A moth silhouette above a mountain ridge at dusk, in teal and amber. Keep the moth and ridge visually distinct at small sizes. Fully original fictional artwork for a public demo. No real people or likenesses, celebrities, existing game or film characters, brand names, logos, trademarks, store or platform marks, watermark, signature, or stock-site text. Money, if shown, must be invented green bills with no portraits, text, serial numbers, or real banknote designs.",
 			"reference": "Text-only prompt; no stock or reference image supplied to generation."
 		},
 		{
-			"file": "channel-avatars/street-plate-diaries.png",
-			"sha256": "4fafd968e040c5d7a1cda19b9320f85975ada1252d67c55e7bfeb092049b7c3a",
-			"width": 256,
-			"height": 256,
+			"file": "channel-avatars/street-plate-diaries.jpg",
+			"sha256": "4cc9e66d5a0cd856308519350fc02dc1489a52ea59586ca75edfc72dca70b1ae",
+			"width": 144,
+			"height": 144,
 			"method": "generate",
 			"prompt": "Square raster avatar with a flat, bold centered emblem that reads clearly in a 36px circular crop. Generous margin around the emblem. Solid background covers the entire square, with no frames or borders. No letters, numbers, text or human faces. A steaming plate of street food on a saffron yellow background. Fully original fictional artwork for a public demo. No real people or likenesses, celebrities, existing game or film characters, brand names, logos, trademarks, store or platform marks, watermark, signature, or stock-site text. Money, if shown, must be invented green bills with no portraits, text, serial numbers, or real banknote designs.",
 			"reference": "Text-only prompt; no stock or reference image supplied to generation."
 		},
 		{
-			"file": "channel-avatars/copper-echo-lab.png",
-			"sha256": "5e37619612a3ce946a9ec6f08f037adb118721f85be7b20b0d45007c518db993",
-			"width": 256,
-			"height": 256,
+			"file": "channel-avatars/copper-echo-lab.jpg",
+			"sha256": "3228c7cbc268b50e33076d3e5145548671ec6b6cb06bd7c63a7fa4461abd9873",
+			"width": 144,
+			"height": 144,
 			"method": "generate",
 			"prompt": "Square raster avatar with a flat, bold centered emblem that reads clearly in a 36px circular crop. Generous margin around the emblem. Solid background covers the entire square, with no frames or borders. No letters, numbers, text or human faces. A copper studio microphone with sound waves on dark chocolate brown. Fully original fictional artwork for a public demo. No real people or likenesses, celebrities, existing game or film characters, brand names, logos, trademarks, store or platform marks, watermark, signature, or stock-site text. Money, if shown, must be invented green bills with no portraits, text, serial numbers, or real banknote designs.",
 			"reference": "Text-only prompt; no stock or reference image supplied to generation."
 		},
 		{
-			"file": "channel-avatars/velvet-comet-studio.png",
-			"sha256": "f386a2ca0cce55795155c8b437336eb2b01434addaf43bd80ab641e8bb6b9bdf",
-			"width": 256,
-			"height": 256,
+			"file": "channel-avatars/velvet-comet-studio.jpg",
+			"sha256": "7366fa77ab18d2b2e0842cd831bf10c30506369d043e7f8a5306feda7fda503b",
+			"width": 144,
+			"height": 144,
 			"method": "generate",
 			"prompt": "Square raster avatar with a flat, bold centered emblem that reads clearly in a 36px circular crop. Generous margin around the emblem. Solid background covers the entire square, with no frames or borders. No letters, numbers, text or human faces. A comet streaking over a film reel on deep velvet red. Use a clearly readable simple reel silhouette and comet tail. Fully original fictional artwork for a public demo. No real people or likenesses, celebrities, existing game or film characters, brand names, logos, trademarks, store or platform marks, watermark, signature, or stock-site text. Money, if shown, must be invented green bills with no portraits, text, serial numbers, or real banknote designs.",
 			"reference": "Text-only prompt; no stock or reference image supplied to generation."
 		},
 		{
-			"file": "video-thumbnails/bombay-street-food.png",
-			"sha256": "3d724df3aac2484355ff9c9cd5c25c3153a05722f73b565cb378afa12272695a",
+			"file": "video-thumbnails/bombay-street-food.jpg",
+			"sha256": "633ed864917a9c9f41110752d01e36d426f2fa87d312b78b72a6fd70ba3d97da",
 			"width": 1280,
 			"height": 720,
 			"method": "generate",
@@ -184,8 +185,8 @@
 			"reference": "Text-only prompt; no stock or reference image supplied to generation."
 		},
 		{
-			"file": "travel/kashmir-shikara.png",
-			"sha256": "a6988b2518f95ea06958181ccb1f93a2f24de8d502c9a9b1d483724e23517fd9",
+			"file": "travel/kashmir-shikara.jpg",
+			"sha256": "39d62965bece9472ecb909e2d3dddc510f3c109b15034e1ca2b3008dd4725a26",
 			"width": 1280,
 			"height": 720,
 			"method": "generate",
@@ -193,8 +194,8 @@
 			"reference": "Text-only prompt; no stock or reference image supplied to generation."
 		},
 		{
-			"file": "video-thumbnails/iphone-18-pro.png",
-			"sha256": "f0a47153b4ece9efea063a9b6ca165e24a9057e3aa7fae74f9a10f82a25c4675",
+			"file": "video-thumbnails/iphone-18-pro.jpg",
+			"sha256": "4a02be6d8811b954a4a406ca355c395b291f8ae01293c5a08402185f2df6cc6d",
 			"width": 1280,
 			"height": 720,
 			"method": "user-supplied",
@@ -202,8 +203,8 @@
 			"reference": "User-supplied 1200x630 product render of a phone, center-cropped to 16:9 and resized. Source and rights unverified; see THIRD-PARTY-LICENSES."
 		},
 		{
-			"file": "shorts/before-after-chatgpt.png",
-			"sha256": "4e2cc83e6dea55ae67c207873ec1c7e2a6be248e37c07fbdfad309ab71c3c988",
+			"file": "shorts/before-after-chatgpt.jpg",
+			"sha256": "5f3cbc708a2e3e2a8e8531968490d7f5358a28cf178f74183ea924764e989099",
 			"width": 720,
 			"height": 1280,
 			"method": "edit",
@@ -211,8 +212,8 @@
 			"reference": "memes/before-after-chatgpt.png scaled to 720px wide and padded with black to 9:16. No generation."
 		},
 		{
-			"file": "shorts/mouse-at-a-point.png",
-			"sha256": "22acde164ed7d1f5a53d620198e6927005399a6e301dfac83aeabb9bbbcd492b",
+			"file": "shorts/mouse-at-a-point.jpg",
+			"sha256": "5641762eb741029d5a75588bdbc19af38b61dfda8195fb30bb5ab0f6b35d1241",
 			"width": 720,
 			"height": 1280,
 			"method": "edit",
@@ -220,8 +221,8 @@
 			"reference": "memes/mouse-at-a-point.png scaled to 720px wide and padded with black to 9:16. No generation."
 		},
 		{
-			"file": "shorts/programmer-at-the-movies.png",
-			"sha256": "ee116d47b8c2dbc3ae53b3c9019b172b14911805ee5c7edcd4be36c15e19daa6",
+			"file": "shorts/programmer-at-the-movies.jpg",
+			"sha256": "834d000e6d6ec799376d40ffc90cc9d7a4e53f783d82c10896203ce8e3c9a51d",
 			"width": 720,
 			"height": 1280,
 			"method": "edit",
