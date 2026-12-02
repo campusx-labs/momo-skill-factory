@@ -16,11 +16,13 @@ import { requestJson } from "@/api/request-json";
 import { artwork, channelAvatars } from "@/constants/skeleton-screens/artwork";
 import { categories } from "@/constants/skeleton-screens/demo";
 import type { VideoFilters } from "@/constants/skeleton-screens/query-keys";
+import type { SimulationRun } from "@/lib/skeleton-screens/simulation-run";
 
 type Simulation = {
 	latency: VideoLatency;
 	images: ImageScenario;
 	outcome: VideoOutcome;
+	run: SimulationRun;
 };
 
 const videoCategories: readonly VideoCategory[] = categories.filter(
@@ -87,20 +89,33 @@ function isComment(value: unknown): value is VideoComment {
 }
 
 async function fetchResource(
-	resource: string,
-	simulation: Simulation,
+	resource: "feed" | keyof VideoSectionResponses,
+	{ latency, images, outcome: requestedOutcome, run }: Simulation,
 	params: Record<string, string>,
 	signal: AbortSignal,
 ) {
+	const attempt = `${resource}:${requestedOutcome}`;
+	const outcome = run.completedOutcomes.has(attempt)
+		? "success"
+		: requestedOutcome;
 	const search = new URLSearchParams({
 		...params,
-		...simulation,
-		latency: String(simulation.latency),
+		images,
+		outcome,
+		latency: String(latency),
 	});
+	const path = resource === "feed" ? "" : `/${resource}`;
 	const { response, body } = await requestJson(
-		`${getApiUrl()}/api/youtube/videos${resource}?${search}`,
+		`${getApiUrl()}/api/youtube/videos${path}?${search}`,
 		{ signal },
 	);
+	if (
+		!signal.aborted &&
+		((outcome === "empty" && response.ok) ||
+			(outcome === "error" && response.status === 503))
+	) {
+		run.completedOutcomes.add(attempt);
+	}
 	if (!response.ok)
 		throw new Error("Couldn't load this section. Please try again.");
 	return body;
@@ -113,7 +128,7 @@ export async function fetchVideoPage(
 	signal: AbortSignal,
 ): Promise<VideoPage> {
 	const body = await fetchResource(
-		"",
+		"feed",
 		simulation,
 		{
 			...filters,
@@ -139,7 +154,7 @@ export async function fetchVideoSection<K extends keyof VideoSectionResponses>(
 	simulation: Simulation,
 	signal: AbortSignal,
 ): Promise<VideoSectionResponses[K]> {
-	const body = await fetchResource(`/${resource}`, simulation, {}, signal);
+	const body = await fetchResource(resource, simulation, {}, signal);
 	const valid =
 		resource === "channels"
 			? Array.isArray(body) && body.every(isChannel)

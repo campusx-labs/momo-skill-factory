@@ -42,9 +42,8 @@ export function useVideoSection<K extends VideoResource>(
 					latency:
 						section === "details" ? settings.latency : settings.sectionLatency,
 					images: settings.images,
-					outcome: targeted
-						? run.consumeSection(resource, settings.sectionOutcome)
-						: "success",
+					outcome: targeted ? settings.sectionOutcome : "success",
+					run,
 				},
 				signal,
 			),

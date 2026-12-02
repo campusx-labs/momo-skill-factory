@@ -1,16 +1,12 @@
 import type { VideoPage } from "@momo/contracts/skeleton-screens";
 import { useInfiniteQuery } from "@tanstack/react-query";
-import { useState } from "react";
 import { fetchVideoPage } from "@/api/skeleton-screens/video-api";
 import type { LoadingSettings } from "@/constants/skeleton-screens/demo";
 import {
 	type VideoFilters,
 	videoKeys,
 } from "@/constants/skeleton-screens/query-keys";
-import {
-	createFeedAttempt,
-	type SimulationRun,
-} from "@/lib/skeleton-screens/simulation-run";
+import type { SimulationRun } from "@/lib/skeleton-screens/simulation-run";
 
 export function useVideoFeed(
 	filters: VideoFilters,
@@ -18,15 +14,6 @@ export function useVideoFeed(
 	run: SimulationRun,
 	enabled: boolean,
 ) {
-	const [attempt, setAttempt] = useState(() =>
-		createFeedAttempt(run.id, settings.outcome),
-	);
-	const currentAttempt =
-		attempt.runId === run.id && attempt.outcome === settings.outcome
-			? attempt
-			: createFeedAttempt(run.id, settings.outcome);
-	if (currentAttempt !== attempt) setAttempt(currentAttempt);
-
 	const query = useInfiniteQuery({
 		queryKey: videoKeys.feed(run.id, filters),
 		enabled,
@@ -42,7 +29,8 @@ export function useVideoFeed(
 				{
 					latency: settings.latency,
 					images: settings.images,
-					outcome: currentAttempt.consume(),
+					outcome: settings.outcome,
+					run,
 				},
 				signal,
 			),
