@@ -46,6 +46,7 @@ function Label({
 			numberOfLines={lines}
 			role={status ? "status" : undefined}
 			aria-live={status ? "polite" : undefined}
+			accessibilityLiveRegion={status ? "polite" : undefined}
 		>
 			{children}
 		</Text>

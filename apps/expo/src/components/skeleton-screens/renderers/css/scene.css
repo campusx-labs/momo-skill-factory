@@ -11,9 +11,6 @@
 	.video-css-box[data-surface="chip"] {
 		background: var(--color-video-chip);
 	}
-	.video-css-block {
-		background: var(--color-skeleton);
-	}
 	.video-css-box[data-surface="media-overlay"] {
 		background: var(--color-post-media-overlay);
 	}
@@ -68,6 +65,7 @@
 		font-weight: 600;
 	}
 	.video-css-block {
+		background: var(--color-skeleton);
 		border-radius: 4px;
 	}
 	.video-css-media {

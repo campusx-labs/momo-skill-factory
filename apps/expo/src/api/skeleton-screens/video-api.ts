@@ -109,6 +109,7 @@ async function fetchResource(
 		`${getApiUrl()}/api/youtube/videos${path}?${search}`,
 		{ signal },
 	);
+	// Count Error/Empty only after its response arrives so cancellation leaves it available.
 	if (
 		!signal.aborted &&
 		((outcome === "empty" && response.ok) ||
