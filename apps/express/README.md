@@ -10,14 +10,6 @@ A small Express server, run with Bun, that supplies data to the two demos.
 The server is for local development only. Data lives in memory and is lost
 when the server restarts.
 
-| I want to… | Go to |
-| --- | --- |
-| Start the server | [Run locally](#run-locally) |
-| Change a port or allowed origin | [Settings](#settings) |
-| See what each endpoint does | [API](#api) |
-| Change the sample posts or videos | [Edit the sample data](#edit-the-sample-data) |
-| Know what the server refuses | [Limits](#limits) |
-
 ---
 
 ## Run locally
@@ -50,8 +42,8 @@ A phone can't reach `127.0.0.1` on your computer. To test on one:
 2. Set `EXPO_PUBLIC_API_URL` in `apps/expo/.env` to your computer's network
    address, such as `http://192.168.1.10:8080`.
 
-The web demo can't run from another device over plain HTTP. It creates IDs with
-`crypto.randomUUID()`, which browsers allow only on `localhost` or HTTPS.
+The web demo needs `localhost` or HTTPS, so it can't run from another device
+over plain HTTP.
 
 ---
 
@@ -68,6 +60,9 @@ values for local development.
 | `NODE_ENV` | `development` | `development`, `test`, or `production`. `production` turns on stricter HTTPS headers. |
 
 The server stops at startup if a value is invalid.
+
+With the example settings, open the web app at `http://localhost:3000`. At
+`http://127.0.0.1:3000`, the API answers `Origin not allowed`.
 
 ---
 
@@ -124,8 +119,14 @@ control:
 | `images` | `fast`, `slow`, `mixed`, `failure` | How long each thumbnail takes to load, or whether one fails. The server sends this timing; the app applies it. |
 | `outcome` | `success`, `error`, `empty` | Whether the request works, fails, or returns nothing. |
 
-The video list also accepts filters: `category`, `search`, `page` (`0` to `3`),
-`subscriptions` (`true` to show only subscribed channels), and `channel`.
+The video list also accepts these filters.
+
+- `category` accepts `All`, `Gaming`, `Tech`, `Learning`, `Entertainment`,
+  `Music`, `Nature`, or `Travel`.
+- `search` accepts up to 120 characters.
+- `page` accepts `0` to `3`.
+- Set `subscriptions` to `true` to show only subscribed channels.
+- `channel` accepts a channel name up to 120 characters.
 
 ---
 
@@ -159,12 +160,10 @@ The server has no login, so it limits how much anyone can use.
 **Skeleton Screens**
 
 - The server handles up to 100 video requests at once.
-- Server delays are capped at 3 seconds. The app adds up to 4 more seconds
-  for thumbnails.
+- Responses wait at most 3 seconds, and thumbnail delays add up to 4 seconds more.
 
 **Before hosting it on the internet**
 
-IP limits use the address that connects directly to the server. Behind a
-reverse proxy, every visitor shares one limit. Review hosting and abuse
-controls first. Network timeouts are set in [index.ts](src/index.ts). When the
-server stops, it gives requests already in progress up to 10 seconds to finish.
+IP limits use the address that connects directly to the server. Visitors who
+connect through the same reverse proxy share its limit. Review hosting and abuse
+controls first.
