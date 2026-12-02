@@ -118,6 +118,8 @@ export default function SkeletonScreensScreen() {
 	}
 
 	function navigate(next: VideoTab) {
+		if (next === "shorts")
+			void client.cancelQueries({ queryKey: videoKeys.feeds(run.id) });
 		setTab(next);
 		setProfile(null);
 		setChannel("");
