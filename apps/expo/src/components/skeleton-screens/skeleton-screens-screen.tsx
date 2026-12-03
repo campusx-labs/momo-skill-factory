@@ -9,7 +9,7 @@ import { Platform, ScrollView, useWindowDimensions, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Button } from "@/components/ui/button";
 import { Text } from "@/components/ui/text";
-import type { ToolDrawerTriggerHandle } from "@/components/ui/tool-drawer.types";
+import type { ToolDrawerTriggerHandle } from "@/components/ui/tool-drawer";
 import {
 	defaultLoadingSettings,
 	type LoadingSettings,

@@ -28,7 +28,7 @@ import { scheduleOnRN } from "react-native-worklets";
 import { useCSSVariable } from "uniwind";
 import type { SheetProps } from "./sheet.types";
 import { SheetGestures } from "./sheet-gestures";
-import { shouldDismissSheet } from "./sheet-gestures.types";
+import { shouldDismissSheet } from "./sheet-gestures.utils";
 
 export { SheetScrollView } from "./sheet-gestures";
 

@@ -15,8 +15,8 @@ import {
 } from "@/components/ui/icons";
 import { Input } from "@/components/ui/input";
 import { Text } from "@/components/ui/text";
+import type { ToolDrawerTriggerHandle } from "@/components/ui/tool-drawer";
 import { ToolDrawerTrigger } from "@/components/ui/tool-drawer";
-import type { ToolDrawerTriggerHandle } from "@/components/ui/tool-drawer.types";
 import { categories } from "@/constants/skeleton-screens/demo";
 import { useDesktopLayout } from "@/hooks/use-desktop-layout";
 
