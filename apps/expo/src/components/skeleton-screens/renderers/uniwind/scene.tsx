@@ -1,7 +1,8 @@
+import { ScrollView, View } from "react-native";
+import { Button } from "@/components/ui/button";
 import { ImageOff } from "@/components/ui/icons";
 import { Image } from "@/components/ui/image";
 import { SkeletonBlock, SkeletonGroup } from "@/components/ui/skeleton";
-import { Button, ScrollView, View } from "@/components/ui/tailwind-controls";
 import { Text } from "@/components/ui/text";
 import { LoadingIndicator } from "../../loading-spinner";
 import type {

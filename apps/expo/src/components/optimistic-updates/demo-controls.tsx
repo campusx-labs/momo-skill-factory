@@ -1,8 +1,9 @@
 import { type ReactNode, useRef } from "react";
+import { View } from "react-native";
+import { Button } from "@/components/ui/button";
 import { Clock3, PanelLeft, X } from "@/components/ui/icons";
 import { Slider } from "@/components/ui/slider";
 import { Switch } from "@/components/ui/switch";
-import { Button, View } from "@/components/ui/tailwind-controls";
 import { Text } from "@/components/ui/text";
 import { ToolDrawer, ToolDrawerCloseButton } from "@/components/ui/tool-drawer";
 import type { DemoMode } from "@/constants/optimistic-updates/demo";

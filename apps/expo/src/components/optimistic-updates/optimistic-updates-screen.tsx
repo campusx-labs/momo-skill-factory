@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { Platform } from "react-native";
+import { Platform, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { DrawerMenuButton } from "@/components/common/drawer-menu-button";
 import { DemoControls } from "@/components/optimistic-updates/demo-controls";
@@ -12,9 +12,9 @@ import {
 	type FooterPanel,
 	PostFeedPanels,
 } from "@/components/optimistic-updates/post-feed-panels";
+import { Button } from "@/components/ui/button";
 import { Heart, Home, Plus, Search, SquarePlay } from "@/components/ui/icons";
 import { Image } from "@/components/ui/image";
-import { Button, View } from "@/components/ui/tailwind-controls";
 import { Text } from "@/components/ui/text";
 import { ToolDrawerTrigger } from "@/components/ui/tool-drawer";
 import type { ToolDrawerTriggerHandle } from "@/components/ui/tool-drawer.types";

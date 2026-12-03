@@ -14,6 +14,7 @@ import {
 	Platform,
 	Share,
 	useWindowDimensions,
+	View,
 } from "react-native";
 import Animated, {
 	cancelAnimation,
@@ -24,6 +25,7 @@ import Animated, {
 	withSpring,
 	withTiming,
 } from "react-native-reanimated";
+import { Button } from "@/components/ui/button";
 import {
 	Bookmark,
 	Copy,
@@ -38,7 +40,6 @@ import {
 import { Image } from "@/components/ui/image";
 import { Input } from "@/components/ui/input";
 import { Sheet, SheetScrollView } from "@/components/ui/sheet";
-import { Button, View } from "@/components/ui/tailwind-controls";
 import { Text } from "@/components/ui/text";
 import { Tooltip } from "@/components/ui/tooltip";
 import { artworkAssets } from "@/constants/optimistic-updates/artwork";

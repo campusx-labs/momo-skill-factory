@@ -1,5 +1,4 @@
-import { ActivityIndicator, Platform } from "react-native";
-import { View } from "@/components/ui/tailwind-controls";
+import { ActivityIndicator, Platform, View } from "react-native";
 import { Text } from "@/components/ui/text";
 
 export function LoadingSpinner({

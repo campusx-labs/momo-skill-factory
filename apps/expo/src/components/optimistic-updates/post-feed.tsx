@@ -1,8 +1,9 @@
 import { Asset } from "expo-asset";
 import { useEffect, useState } from "react";
-import { ActivityIndicator, Platform } from "react-native";
+import { ActivityIndicator, Platform, ScrollView, View } from "react-native";
 import { useResolveClassNames } from "uniwind";
 import { isPostFeedError } from "@/api/optimistic-updates/post-api";
+import { Button } from "@/components/ui/button";
 import {
 	ArrowLeft,
 	Check,
@@ -13,7 +14,6 @@ import {
 	WifiOff,
 } from "@/components/ui/icons";
 import { Image } from "@/components/ui/image";
-import { Button, ScrollView, View } from "@/components/ui/tailwind-controls";
 import { Text } from "@/components/ui/text";
 import { artworkAssets } from "@/constants/optimistic-updates/artwork";
 import {

@@ -1,8 +1,8 @@
 import { type ComponentRef, useRef, useState } from "react";
-import { AccessibilityInfo, Platform } from "react-native";
+import { AccessibilityInfo, Platform, View } from "react-native";
+import { Button } from "@/components/ui/button";
 import { ArrowLeft, Bell, Settings } from "@/components/ui/icons";
 import { Sheet } from "@/components/ui/sheet";
-import { Button, View } from "@/components/ui/tailwind-controls";
 import { Text } from "@/components/ui/text";
 
 export function VideoNotifications({

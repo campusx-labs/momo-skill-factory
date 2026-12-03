@@ -1,7 +1,5 @@
 import type { AriaAttributes, ComponentProps, ReactNode } from "react";
-import { View as NativeView, Platform, Pressable } from "react-native";
-
-export { ScrollView } from "react-native";
+import { Platform, Pressable } from "react-native";
 
 type ButtonProps = Omit<ComponentProps<typeof Pressable>, "children"> &
 	Pick<AriaAttributes, "aria-current" | "aria-haspopup"> & {
@@ -38,9 +36,4 @@ export function Button({
 			{children}
 		</Pressable>
 	);
-}
-
-/** Core View supplies relative positioning to absolute children. */
-export function View(props: ComponentProps<typeof NativeView>) {
-	return <NativeView {...props} />;
 }
