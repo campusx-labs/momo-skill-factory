@@ -3,7 +3,6 @@ import type {
 	Video,
 	VideoCategory,
 } from "@momo/contracts/skeleton-screens";
-import { useIsFetching, useQueryClient } from "@tanstack/react-query";
 import { type ComponentRef, useRef, useState } from "react";
 import { Platform, ScrollView, useWindowDimensions, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -14,8 +13,10 @@ import {
 	defaultLoadingSettings,
 	type LoadingSettings,
 } from "@/constants/skeleton-screens/demo";
-import { videoKeys } from "@/constants/skeleton-screens/query-keys";
-import { useVideoFeed } from "@/hooks/skeleton-screens/use-video-feed";
+import {
+	useVideoFeed,
+	useVideoSections,
+} from "@/hooks/skeleton-screens/use-video-feed";
 import { useVideoOnline } from "@/hooks/skeleton-screens/use-video-online";
 import { useDrawerOpener } from "@/hooks/use-drawer-opener";
 import { createSimulationRun } from "@/lib/skeleton-screens/simulation-run";
@@ -64,7 +65,6 @@ export default function SkeletonScreensScreen() {
 
 	const openSkillDrawer = useDrawerOpener();
 	const settingsTrigger = useRef<ToolDrawerTriggerHandle | null>(null);
-	const client = useQueryClient();
 	const insets = useSafeAreaInsets();
 	const { width } = useWindowDimensions();
 	const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
@@ -77,9 +77,7 @@ export default function SkeletonScreensScreen() {
 		run,
 		feedVisible && online,
 	);
-	const sectionFetching = useIsFetching({
-		queryKey: videoKeys.sections(run.id),
-	});
+	const sections = useVideoSections(run);
 	const scene = scenes[settings.setup];
 	const skeletons = settings.mode === "after";
 	const sectionProps = { options: { settings, run, online }, scene, skeletons };
@@ -118,8 +116,7 @@ export default function SkeletonScreensScreen() {
 	}
 
 	function navigate(next: VideoTab) {
-		if (next === "shorts")
-			void client.cancelQueries({ queryKey: videoKeys.feeds(run.id) });
+		if (next === "shorts") void sections.cancelFeeds();
 		setTab(next);
 		setProfile(null);
 		setChannel("");
@@ -136,7 +133,7 @@ export default function SkeletonScreensScreen() {
 			!feed.videos.length &&
 			!offline
 		) {
-			void feed.refetch({ cancelRefetch: false });
+			void feed.refresh();
 		}
 		navigate("home");
 	}
@@ -167,16 +164,12 @@ export default function SkeletonScreensScreen() {
 
 	function refresh() {
 		if (offline) return;
-		if (feedVisible) void feed.refetch({ cancelRefetch: false });
-		void client.refetchQueries(
-			{ queryKey: videoKeys.sections(run.id), type: "active" },
-			{ cancelRefetch: false },
-		);
+		if (feedVisible) void feed.refresh();
+		void sections.refreshSections();
 	}
 
 	function loadMore() {
-		if (!offline && !feed.isFetching)
-			void feed.fetchNextPage({ cancelRefetch: false });
+		if (!offline) feed.loadMore();
 	}
 
 	const heading =
@@ -199,7 +192,8 @@ export default function SkeletonScreensScreen() {
 				searchOpen={searchOpen}
 				draft={draft}
 				refreshing={
-					offline || (feedVisible ? feed.isFetching : sectionFetching > 0)
+					offline ||
+					(feedVisible ? feed.isFetching : sections.sectionFetching > 0)
 				}
 				onDraftChange={setDraft}
 				onSearch={() => setSearchOpen(true)}
