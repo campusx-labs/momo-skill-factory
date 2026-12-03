@@ -1,6 +1,8 @@
-import type { UseQueryResult } from "@tanstack/react-query";
 import type { ReactNode } from "react";
-import type { SectionOptions } from "@/hooks/skeleton-screens/use-video-section";
+import type {
+	SectionOptions,
+	VideoSectionQuery,
+} from "@/hooks/skeleton-screens/use-video-section";
 import type { Scene } from "../renderers/scene.types";
 
 export type SectionProps = {
@@ -10,7 +12,7 @@ export type SectionProps = {
 };
 
 type Props = {
-	query: UseQueryResult<unknown>;
+	query: VideoSectionQuery;
 	scene: Scene;
 	skeletons: boolean;
 	online: boolean;

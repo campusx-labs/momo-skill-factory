@@ -1,5 +1,5 @@
 import type { VideoSectionResponses } from "@momo/contracts/skeleton-screens";
-import { useQuery } from "@tanstack/react-query";
+import { type UseQueryResult, useQuery } from "@tanstack/react-query";
 import { fetchVideoSection } from "@/api/skeleton-screens/video-api";
 import type {
 	LoadingSettings,
@@ -15,6 +15,12 @@ export type SectionOptions = {
 	run: SimulationRun;
 	online: boolean;
 };
+
+/** The section query state that SectionState renders and retries. */
+export type VideoSectionQuery = Pick<
+	UseQueryResult<unknown>,
+	"data" | "isPending" | "isError" | "isFetching" | "fetchStatus" | "refetch"
+>;
 
 function sectionOf(resource: VideoResource): Exclude<SectionTarget, "all"> {
 	if (resource === "channels" || resource === "shorts") return resource;
