@@ -8,7 +8,7 @@ import {
 	useState,
 } from "react";
 import { createPortal } from "react-dom";
-import { Text } from "./text";
+import { Text } from "../text";
 import type { TooltipProps } from "./tooltip.types";
 
 const VIEWPORT_INSET = 10;

@@ -1,7 +1,7 @@
 import { View } from "react-native";
-import { Button } from "./button";
+import { Button } from "../button";
+import { Text } from "../text";
 import type { SliderProps } from "./slider.types";
-import { Text } from "./text";
 
 export function Slider({
 	value,
