@@ -12,7 +12,7 @@ import {
 	Search,
 	Settings2,
 	X,
-} from "@/components/ui/icons";
+} from "@/components/ui/icon";
 import { Input } from "@/components/ui/input";
 import { Text } from "@/components/ui/text";
 import type { ToolDrawerTriggerHandle } from "@/components/ui/tool-drawer";

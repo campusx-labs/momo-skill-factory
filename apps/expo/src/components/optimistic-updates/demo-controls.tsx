@@ -1,7 +1,7 @@
 import { type ReactNode, useRef } from "react";
 import { View } from "react-native";
 import { Button } from "@/components/ui/button";
-import { Clock3, PanelLeft, X } from "@/components/ui/icons";
+import { Clock3, PanelLeft, X } from "@/components/ui/icon";
 import { Slider } from "@/components/ui/slider";
 import { Switch } from "@/components/ui/switch";
 import { Text } from "@/components/ui/text";

@@ -36,7 +36,7 @@ import {
 	Repeat2,
 	Send,
 	X,
-} from "@/components/ui/icons";
+} from "@/components/ui/icon";
 import { Image } from "@/components/ui/image";
 import { Input } from "@/components/ui/input";
 import { Sheet, SheetScrollView } from "@/components/ui/sheet";

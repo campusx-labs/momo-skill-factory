@@ -35,9 +35,6 @@ import LucideWifiOff from "lucide-react-native/icons/wifi-off";
 import LucideX from "lucide-react-native/icons/x";
 import { fromLucide } from "./icon";
 
-export { Instagram } from "./instagram";
-export { Youtube } from "./youtube";
-
 export const ArrowLeft = fromLucide(LucideArrowLeft);
 export const Bell = fromLucide(LucideBell);
 export const Bookmark = fromLucide(LucideBookmark);

@@ -1,7 +1,7 @@
 import { type ComponentRef, useRef, useState } from "react";
 import { AccessibilityInfo, Platform, View } from "react-native";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft, Bell, Settings } from "@/components/ui/icons";
+import { ArrowLeft, Bell, Settings } from "@/components/ui/icon";
 import { Sheet } from "@/components/ui/sheet";
 import { Text } from "@/components/ui/text";
 

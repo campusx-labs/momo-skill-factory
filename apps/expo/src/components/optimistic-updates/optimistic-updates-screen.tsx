@@ -13,7 +13,7 @@ import {
 	PostFeedPanels,
 } from "@/components/optimistic-updates/post-feed-panels";
 import { Button } from "@/components/ui/button";
-import { Heart, Home, Plus, Search, SquarePlay } from "@/components/ui/icons";
+import { Heart, Home, Plus, Search, SquarePlay } from "@/components/ui/icon";
 import { Image } from "@/components/ui/image";
 import { Text } from "@/components/ui/text";
 import type { ToolDrawerTriggerHandle } from "@/components/ui/tool-drawer";

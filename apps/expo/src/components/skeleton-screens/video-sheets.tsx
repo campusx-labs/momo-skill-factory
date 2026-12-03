@@ -2,7 +2,7 @@ import type { Video } from "@momo/contracts/skeleton-screens";
 import { useState } from "react";
 import { View } from "react-native";
 import { Button } from "@/components/ui/button";
-import { X } from "@/components/ui/icons";
+import { X } from "@/components/ui/icon";
 import { Sheet, SheetScrollView } from "@/components/ui/sheet";
 import { Text } from "@/components/ui/text";
 import type { SectionProps } from "./sections/section-state";

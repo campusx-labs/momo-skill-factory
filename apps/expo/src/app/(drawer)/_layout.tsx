@@ -24,7 +24,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { BrandLogo } from "@/components/common/brand-logo";
 import { BlurSurface } from "@/components/ui/blur-surface";
 import { Button } from "@/components/ui/button";
-import { PanelLeftClose } from "@/components/ui/icons";
+import { PanelLeftClose } from "@/components/ui/icon";
 import { Text } from "@/components/ui/text";
 import { Tooltip } from "@/components/ui/tooltip";
 import { demos } from "@/constants/demo-registry";

@@ -12,7 +12,7 @@ import {
 	Heart,
 	RefreshCw,
 	WifiOff,
-} from "@/components/ui/icons";
+} from "@/components/ui/icon";
 import { Image } from "@/components/ui/image";
 import { Text } from "@/components/ui/text";
 import { artworkAssets } from "@/constants/optimistic-updates/artwork";

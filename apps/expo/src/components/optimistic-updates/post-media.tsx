@@ -25,7 +25,7 @@ import Animated, {
 	withTiming,
 } from "react-native-reanimated";
 import { Button } from "@/components/ui/button";
-import { ChevronLeft, ChevronRight, Heart } from "@/components/ui/icons";
+import { ChevronLeft, ChevronRight, Heart } from "@/components/ui/icon";
 import { Image } from "@/components/ui/image";
 import { Text } from "@/components/ui/text";
 import { artworkAssets } from "@/constants/optimistic-updates/artwork";

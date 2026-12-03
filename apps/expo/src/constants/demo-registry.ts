@@ -1,4 +1,4 @@
-import { Instagram, Youtube } from "@/components/ui/icons";
+import { Instagram, Youtube } from "@/components/common/demo-brand-logos";
 
 export const demos = [
 	{

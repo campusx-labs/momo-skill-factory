@@ -1,6 +1,6 @@
 import { ScrollView, View } from "react-native";
 import { Button } from "@/components/ui/button";
-import { ImageOff } from "@/components/ui/icons";
+import { ImageOff } from "@/components/ui/icon";
 import { Image } from "@/components/ui/image";
 import { SkeletonBlock, SkeletonGroup } from "@/components/ui/skeleton";
 import { Text } from "@/components/ui/text";

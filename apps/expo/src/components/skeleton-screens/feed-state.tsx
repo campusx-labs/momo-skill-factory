@@ -1,7 +1,7 @@
 import type { Video } from "@momo/contracts/skeleton-screens";
 import { View } from "react-native";
 import { Button } from "@/components/ui/button";
-import { Search, VideoOff } from "@/components/ui/icons";
+import { Search, VideoOff } from "@/components/ui/icon";
 import { Text } from "@/components/ui/text";
 import type { useVideoFeed } from "@/hooks/skeleton-screens/use-video-feed";
 import type { SimulationRun } from "@/lib/skeleton-screens/simulation-run";
