@@ -52,8 +52,10 @@
   Keep shared providers in `components/common/`, UI primitives in `components/ui/`,
   and the drawer generic through `constants/demo-registry.ts`.
   Keep Uniwind and Tailwind styles in `apps/expo/src/global.css`. Load HeroUI React
-  styles on web from `src/heroui.css` via `heroui-styles.web.ts`. Web components and
-  native fallbacks share app-owned `*.types.ts`.
+  styles on web from `src/heroui.css` via `heroui-styles.web.ts`. Give each UI
+  primitive a `components/ui/<name>/` folder whose `index.ts` names its public
+  exports; import it as `@/components/ui/<name>`, without a root barrel. Web
+  components and native fallbacks share the folder's `<name>.types.ts`.
 - Group components, hooks, API clients, and constants by demo feature.
   Keep demo server clients and shared transport in `src/api/` and focused
   utilities without network access in `src/lib/`.
