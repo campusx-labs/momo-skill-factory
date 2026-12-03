@@ -1,6 +1,6 @@
 import type { ComponentPropsWithRef } from "react";
 import { Platform, TextInput, type TextInputKeyPressEvent } from "react-native";
-import { type TypographyProps, useTypography } from "./typography";
+import { type TypographyProps, useTypography } from "../text";
 
 export type InputProps = ComponentPropsWithRef<typeof TextInput> &
 	TypographyProps & {
