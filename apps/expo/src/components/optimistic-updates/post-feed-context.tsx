@@ -88,7 +88,7 @@ export function PostFeedProvider({
 export function usePostFeedActions() {
 	const actions = useContext(LikesContext);
 	if (!actions)
-		throw new Error("Instagram components require PostFeedProvider");
+		throw new Error("Post feed components require PostFeedProvider");
 	return actions;
 }
 

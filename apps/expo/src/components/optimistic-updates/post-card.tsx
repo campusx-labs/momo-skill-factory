@@ -587,7 +587,7 @@ export function PostCard({
 						</SheetScrollView>
 						<View className="flex flex-row items-center gap-[12px]">
 							<Input
-								id={`instagram-comment-${post.id}`}
+								id={`post-comment-${post.id}`}
 								className="flex-1 min-w-0 border border-separator bg-surface-primary"
 								size="body"
 								placeholder="Add a comment..."

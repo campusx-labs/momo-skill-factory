@@ -148,7 +148,7 @@ export default function OptimisticUpdatesScreen() {
 			),
 		},
 	];
-	const instagramNavigation = (
+	const postNavigation = (
 		<View
 			className={
 				isDesktop
@@ -170,7 +170,7 @@ export default function OptimisticUpdatesScreen() {
 			}
 		>
 			{isDesktop && (
-				<View className="mx-[12px] mb-[28px]" testID="instagram-header">
+				<View className="mx-[12px] mb-[28px]" testID="post-feed-header">
 					<InstagramWordmark className="w-[104px] h-[30px]" />
 				</View>
 			)}
@@ -260,7 +260,7 @@ export default function OptimisticUpdatesScreen() {
 					}
 				>
 					{isDesktop ? (
-						instagramNavigation
+						postNavigation
 					) : (
 						<View
 							className={
@@ -268,7 +268,7 @@ export default function OptimisticUpdatesScreen() {
 									? "flex-row h-[48px] items-center gap-[4px] border-b border-separator"
 									: "flex-row h-[64px] items-center gap-[4px] border-b border-separator"
 							}
-							testID="instagram-header"
+							testID="post-feed-header"
 							style={{
 								paddingLeft: Math.max(insets.left, 4),
 								paddingRight: Math.max(insets.right, 16),
@@ -296,7 +296,7 @@ export default function OptimisticUpdatesScreen() {
 							onConsumeRejection={handleConsumeRejection}
 						/>
 					</View>
-					{!isDesktop && instagramNavigation}
+					{!isDesktop && postNavigation}
 				</View>
 				<PostFeedPanels
 					mode={mode}

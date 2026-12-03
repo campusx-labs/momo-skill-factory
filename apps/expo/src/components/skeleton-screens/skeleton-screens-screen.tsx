@@ -186,7 +186,7 @@ export default function SkeletonScreensScreen() {
 		<View
 			className="flex-1 overflow-hidden bg-video-surface"
 			style={{ paddingTop: insets.top }}
-			testID="youtube-page"
+			testID="video-page"
 		>
 			<VideoHeader
 				searchOpen={searchOpen}

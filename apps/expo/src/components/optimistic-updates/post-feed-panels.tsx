@@ -140,7 +140,7 @@ export function PostFeedPanels({
 						<View className="bg-fill-quaternary flex flex-row items-center rounded-[6px] px-[10px] gap-[8px]">
 							<Search size={20} colorClassName="accent-label-secondary" />
 							<Input
-								id="instagram-search"
+								id="post-search"
 								className="flex-1 min-w-0 h-[44px] border-0 bg-transparent"
 								size="body"
 								value={search}
@@ -245,7 +245,7 @@ export function PostFeedPanels({
 							))}
 						</View>
 						<TextArea
-							id="instagram-draft-caption"
+							id="post-draft-caption"
 							className="min-h-[88px] bg-fill-quaternary web:hover:border-input-border-hover web:focus:border-input-border-focus"
 							size="body"
 							value={draftCaption}

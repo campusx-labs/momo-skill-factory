@@ -203,7 +203,7 @@ export function VideoNavigation({
 				className="w-full max-w-[600px] flex-row"
 				role="navigation"
 				aria-label="Video navigation"
-				testID="youtube-navigation"
+				testID="video-navigation"
 			>
 				{tabs.map(({ id, label, Icon }) => (
 					<Button
