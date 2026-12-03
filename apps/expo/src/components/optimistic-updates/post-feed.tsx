@@ -2,7 +2,6 @@ import { Asset } from "expo-asset";
 import { useEffect, useState } from "react";
 import { ActivityIndicator, Platform, ScrollView, View } from "react-native";
 import { useResolveClassNames } from "uniwind";
-import { isPostFeedError } from "@/api/optimistic-updates/post-api";
 import { Button } from "@/components/ui/button";
 import {
 	ArrowLeft,
@@ -187,8 +186,8 @@ export function PostFeed(
 	const { view, onViewChange: setView } = options;
 	const expired =
 		change.expired ||
-		isPostFeedError(instance.error, "instance_expired") ||
-		isPostFeedError(recovery.error, "instance_expired") ||
+		instance.expired ||
+		recovery.expired ||
 		(recovery.variables === "restart" && !recovery.isSuccess);
 	const creators =
 		instance.data?.posts.filter(
@@ -228,12 +227,11 @@ export function PostFeed(
 					Start a new demo to get a fresh feed. The previous instance's likes
 					are no longer available.
 				</Text>
-				{recovery.isError &&
-					!isPostFeedError(recovery.error, "instance_expired") && (
-						<Text className="text-status-error" size="footnote" role="alert">
-							Couldn't start a new demo. {recovery.error.message}
-						</Text>
-					)}
+				{recovery.isError && !recovery.expired && (
+					<Text className="text-status-error" size="footnote" role="alert">
+						Couldn't start a new demo. {recovery.error.message}
+					</Text>
+				)}
 				<Button
 					icon={<RefreshCw size={18} colorClassName="accent-post-accent" />}
 					disabled={recovery.isPending || change.isPending}
