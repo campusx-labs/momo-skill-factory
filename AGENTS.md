@@ -51,11 +51,12 @@
   thin routes under `apps/expo/src/app/`, and assets under `apps/expo/assets/`.
   Keep shared providers in `components/common/`, UI primitives in `components/ui/`,
   and the drawer generic through `constants/demo-registry.ts`.
-  Keep Uniwind and Tailwind styles in `apps/expo/src/global.css`. Load HeroUI React
-  styles on web from `src/heroui.css` via `heroui-styles.web.ts`. Give each UI
-  primitive a `components/ui/<name>/` folder whose `index.ts` names its public
-  exports; import it as `@/components/ui/<name>`, without a root barrel. Web
-  components and native fallbacks share the folder's `<name>.types.ts`.
+  Keep Uniwind and Tailwind styles in `apps/expo/src/styles/global.css`. Load
+  HeroUI React styles on web from `src/styles/heroui.css` via
+  `heroui-styles.web.ts`. Give each UI primitive a `components/ui/<name>/` folder
+  whose `index.ts` names its public exports; import it as
+  `@/components/ui/<name>`, without a root barrel. Web components and native
+  fallbacks share the folder's `<name>.types.ts`.
 - Group components, hooks, API clients, and constants by demo feature.
   Keep demo server clients and shared transport in `src/api/` and focused
   utilities without network access in `src/lib/`.
@@ -81,7 +82,7 @@
 - Preserve the public, dark demo experience: no login, theme toggle, or global
   branded header. Launch the first drawer page directly and preserve shareable URLs.
 - Use one semantic typography scale across platforms and viewport widths, centralized
-  in `apps/expo/src/global.css`. Responsive layout is independent of font-family
+  in `apps/expo/src/styles/global.css`. Responsive layout is independent of font-family
   selection. Shared Text, Input, and TextArea primitives own font-family and emphasis
   behavior; font-loading fallbacks preserve semantic metrics.
 - Preserve the 304px compact drawer, the 64px desktop rail, 240px expansion, and

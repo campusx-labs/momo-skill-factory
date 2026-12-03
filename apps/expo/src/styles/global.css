@@ -5,6 +5,9 @@
 @import "tailwindcss/utilities.css" layer(utilities);
 @import "uniwind";
 
+/* Uniwind scans from this file's folder; keep scanning all of src/. */
+@source "..";
+
 /* Shared dark palette. */
 @theme static {
 	/* Keep copied colors in sync with components/skeleton-screens/renderers/native/scene.tsx. */
