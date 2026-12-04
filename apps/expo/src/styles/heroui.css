@@ -170,8 +170,8 @@
 	width: 100%;
 	--switch-control-bg: var(--color-separator);
 	--switch-control-bg-hover: var(--color-control-border-hover);
-	--switch-control-bg-checked: var(--color-post-accent);
-	--switch-control-bg-checked-hover: var(--color-post-accent);
+	--switch-control-bg-checked: var(--color-accent-primary);
+	--switch-control-bg-checked-hover: var(--color-accent-primary);
 	--accent-foreground: var(--color-label-primary);
 }
 
@@ -204,7 +204,7 @@
 		top: calc(50% - 2px);
 		height: 4px;
 		border-radius: 2px;
-		background: var(--color-post-accent);
+		background: var(--color-accent-primary);
 	}
 
 	.slider__thumb {

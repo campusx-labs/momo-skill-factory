@@ -32,7 +32,7 @@ export function Switch({
 				disabled={isDisabled}
 				onValueChange={onChange}
 				thumbColorClassName="accent-label-primary"
-				trackColorOnClassName="accent-post-accent"
+				trackColorOnClassName="accent-accent-primary"
 				trackColorOffClassName="accent-separator"
 			/>
 		</View>

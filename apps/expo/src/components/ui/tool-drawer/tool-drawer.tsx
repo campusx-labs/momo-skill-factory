@@ -8,7 +8,7 @@ import {
 	View,
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { Button } from "./tailwind-controls";
+import { Button } from "../button";
 import type {
 	ToolDrawerButtonProps,
 	ToolDrawerProps,

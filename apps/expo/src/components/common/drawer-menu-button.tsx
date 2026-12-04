@@ -1,7 +1,7 @@
 import { type ComponentRef, useRef } from "react";
 import type { View as NativeView } from "react-native";
-import { Menu } from "@/components/ui/icons";
-import { Button } from "@/components/ui/tailwind-controls";
+import { Button } from "@/components/ui/button";
+import { Menu } from "@/components/ui/icon";
 import { useDesktopLayout } from "@/hooks/use-desktop-layout";
 import { useDrawerOpener } from "@/hooks/use-drawer-opener";
 

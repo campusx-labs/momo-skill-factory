@@ -1,10 +1,7 @@
 import { useEffect, useEffectEvent } from "react";
 import { ScrollView } from "react-native";
-import type { SheetScrollViewProps } from "./sheet.types";
-import {
-	SHEET_DRAG_SLOP,
-	type SheetGestureProps,
-} from "./sheet-gestures.types";
+import type { SheetGestureProps, SheetScrollViewProps } from "./sheet.types";
+import { SHEET_DRAG_SLOP } from "./sheet-gestures.utils";
 
 const activeSheets: HTMLElement[] = [];
 let unlockedOverflow = "";

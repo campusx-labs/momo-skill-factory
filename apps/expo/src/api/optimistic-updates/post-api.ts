@@ -8,6 +8,8 @@ import { randomUUID } from "expo-crypto";
 import { artworkAssets } from "@/constants/optimistic-updates/artwork";
 import {
 	type DemoMode,
+	legacyPendingLikeStorageKey,
+	legacyReferenceStorageKey,
 	pendingLikeStorageKey,
 	referenceStorageKey,
 } from "@/constants/optimistic-updates/demo";
@@ -133,6 +135,18 @@ async function requestInstance(
 	return parseInstance(body);
 }
 
+/** Reads a tab value, moving one saved under its legacy key on first read. */
+function readTabValue(key: string, legacyKey: string) {
+	const storage = window.sessionStorage;
+	const value = storage.getItem(key);
+	if (value !== null) return value;
+	const legacy = storage.getItem(legacyKey);
+	if (legacy === null) return null;
+	storage.setItem(key, legacy);
+	storage.removeItem(legacyKey);
+	return legacy;
+}
+
 /** Restores a tab reference; pending allocation IDs survive reloads and response loss. */
 function readReference(mode: DemoMode): InstanceReference | undefined {
 	const existing = references.get(mode);
@@ -140,7 +154,10 @@ function readReference(mode: DemoMode): InstanceReference | undefined {
 	try {
 		if (typeof window === "undefined") return undefined;
 		const value: unknown = JSON.parse(
-			window.sessionStorage.getItem(referenceStorageKey(mode)) ?? "null",
+			readTabValue(
+				referenceStorageKey(mode),
+				legacyReferenceStorageKey(mode),
+			) ?? "null",
 		);
 		if (
 			typeof value !== "object" ||
@@ -253,7 +270,10 @@ function readPendingLike(mode: DemoMode): PendingLike | undefined {
 	try {
 		if (typeof window === "undefined") return undefined;
 		const value: unknown = JSON.parse(
-			window.sessionStorage.getItem(pendingLikeStorageKey(mode)) ?? "null",
+			readTabValue(
+				pendingLikeStorageKey(mode),
+				legacyPendingLikeStorageKey(mode),
+			) ?? "null",
 		);
 		if (
 			typeof value !== "object" ||

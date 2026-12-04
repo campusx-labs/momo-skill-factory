@@ -1,6 +1,8 @@
 import type { VideoCategory } from "@momo/contracts/skeleton-screens";
+import { ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { DrawerMenuButton } from "@/components/common/drawer-menu-button";
+import { Button } from "@/components/ui/button";
 import {
 	Compass,
 	Home,
@@ -10,12 +12,11 @@ import {
 	Search,
 	Settings2,
 	X,
-} from "@/components/ui/icons";
+} from "@/components/ui/icon";
 import { Input } from "@/components/ui/input";
-import { Button, ScrollView, View } from "@/components/ui/tailwind-controls";
 import { Text } from "@/components/ui/text";
+import type { ToolDrawerTriggerHandle } from "@/components/ui/tool-drawer";
 import { ToolDrawerTrigger } from "@/components/ui/tool-drawer";
-import type { ToolDrawerTriggerHandle } from "@/components/ui/tool-drawer.types";
 import { categories } from "@/constants/skeleton-screens/demo";
 import { useDesktopLayout } from "@/hooks/use-desktop-layout";
 
@@ -202,7 +203,7 @@ export function VideoNavigation({
 				className="w-full max-w-[600px] flex-row"
 				role="navigation"
 				aria-label="Video navigation"
-				testID="youtube-navigation"
+				testID="video-navigation"
 			>
 				{tabs.map(({ id, label, Icon }) => (
 					<Button

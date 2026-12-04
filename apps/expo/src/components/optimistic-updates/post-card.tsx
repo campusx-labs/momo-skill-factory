@@ -14,6 +14,7 @@ import {
 	Platform,
 	Share,
 	useWindowDimensions,
+	View,
 } from "react-native";
 import Animated, {
 	cancelAnimation,
@@ -24,6 +25,7 @@ import Animated, {
 	withSpring,
 	withTiming,
 } from "react-native-reanimated";
+import { Button } from "@/components/ui/button";
 import {
 	Bookmark,
 	Copy,
@@ -34,11 +36,10 @@ import {
 	Repeat2,
 	Send,
 	X,
-} from "@/components/ui/icons";
+} from "@/components/ui/icon";
 import { Image } from "@/components/ui/image";
 import { Input } from "@/components/ui/input";
 import { Sheet, SheetScrollView } from "@/components/ui/sheet";
-import { Button, View } from "@/components/ui/tailwind-controls";
 import { Text } from "@/components/ui/text";
 import { Tooltip } from "@/components/ui/tooltip";
 import { artworkAssets } from "@/constants/optimistic-updates/artwork";
@@ -586,7 +587,7 @@ export function PostCard({
 						</SheetScrollView>
 						<View className="flex flex-row items-center gap-[12px]">
 							<Input
-								id={`instagram-comment-${post.id}`}
+								id={`post-comment-${post.id}`}
 								className="flex-1 min-w-0 border border-separator bg-surface-primary"
 								size="body"
 								placeholder="Add a comment..."

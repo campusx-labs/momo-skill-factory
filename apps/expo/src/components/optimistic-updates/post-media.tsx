@@ -12,6 +12,7 @@ import {
 	type NativeSyntheticEvent,
 	Platform,
 	ScrollView,
+	View,
 } from "react-native";
 import Animated, {
 	cancelAnimation,
@@ -23,9 +24,9 @@ import Animated, {
 	withSequence,
 	withTiming,
 } from "react-native-reanimated";
-import { ChevronLeft, ChevronRight, Heart } from "@/components/ui/icons";
+import { Button } from "@/components/ui/button";
+import { ChevronLeft, ChevronRight, Heart } from "@/components/ui/icon";
 import { Image } from "@/components/ui/image";
-import { Button, View } from "@/components/ui/tailwind-controls";
 import { Text } from "@/components/ui/text";
 import { artworkAssets } from "@/constants/optimistic-updates/artwork";
 

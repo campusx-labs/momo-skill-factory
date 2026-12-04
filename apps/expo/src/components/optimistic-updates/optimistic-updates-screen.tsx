@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { Platform } from "react-native";
+import { Platform, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { DrawerMenuButton } from "@/components/common/drawer-menu-button";
 import { DemoControls } from "@/components/optimistic-updates/demo-controls";
@@ -12,12 +12,12 @@ import {
 	type FooterPanel,
 	PostFeedPanels,
 } from "@/components/optimistic-updates/post-feed-panels";
-import { Heart, Home, Plus, Search, SquarePlay } from "@/components/ui/icons";
+import { Button } from "@/components/ui/button";
+import { Heart, Home, Plus, Search, SquarePlay } from "@/components/ui/icon";
 import { Image } from "@/components/ui/image";
-import { Button, View } from "@/components/ui/tailwind-controls";
 import { Text } from "@/components/ui/text";
+import type { ToolDrawerTriggerHandle } from "@/components/ui/tool-drawer";
 import { ToolDrawerTrigger } from "@/components/ui/tool-drawer";
-import type { ToolDrawerTriggerHandle } from "@/components/ui/tool-drawer.types";
 import { Tooltip } from "@/components/ui/tooltip";
 import { artworkAssets } from "@/constants/optimistic-updates/artwork";
 import { INITIAL_LATENCY_MS } from "@/constants/optimistic-updates/demo";
@@ -148,7 +148,7 @@ export default function OptimisticUpdatesScreen() {
 			),
 		},
 	];
-	const instagramNavigation = (
+	const postNavigation = (
 		<View
 			className={
 				isDesktop
@@ -170,7 +170,7 @@ export default function OptimisticUpdatesScreen() {
 			}
 		>
 			{isDesktop && (
-				<View className="mx-[12px] mb-[28px]" testID="instagram-header">
+				<View className="mx-[12px] mb-[28px]" testID="post-feed-header">
 					<InstagramWordmark className="w-[104px] h-[30px]" />
 				</View>
 			)}
@@ -260,7 +260,7 @@ export default function OptimisticUpdatesScreen() {
 					}
 				>
 					{isDesktop ? (
-						instagramNavigation
+						postNavigation
 					) : (
 						<View
 							className={
@@ -268,7 +268,7 @@ export default function OptimisticUpdatesScreen() {
 									? "flex-row h-[48px] items-center gap-[4px] border-b border-separator"
 									: "flex-row h-[64px] items-center gap-[4px] border-b border-separator"
 							}
-							testID="instagram-header"
+							testID="post-feed-header"
 							style={{
 								paddingLeft: Math.max(insets.left, 4),
 								paddingRight: Math.max(insets.right, 16),
@@ -296,7 +296,7 @@ export default function OptimisticUpdatesScreen() {
 							onConsumeRejection={handleConsumeRejection}
 						/>
 					</View>
-					{!isDesktop && instagramNavigation}
+					{!isDesktop && postNavigation}
 				</View>
 				<PostFeedPanels
 					mode={mode}

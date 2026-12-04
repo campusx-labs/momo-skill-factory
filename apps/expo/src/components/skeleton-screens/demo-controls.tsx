@@ -1,7 +1,7 @@
 import { type ReactNode, useRef } from "react";
-import { Platform } from "react-native";
-import { PanelLeft, X } from "@/components/ui/icons";
-import { Button, View } from "@/components/ui/tailwind-controls";
+import { Platform, View } from "react-native";
+import { Button } from "@/components/ui/button";
+import { PanelLeft, X } from "@/components/ui/icon";
 import { Text } from "@/components/ui/text";
 import { ToolDrawer, ToolDrawerCloseButton } from "@/components/ui/tool-drawer";
 import {

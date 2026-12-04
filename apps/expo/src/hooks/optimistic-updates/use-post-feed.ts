@@ -65,6 +65,7 @@ function canRecoverInstance(client: QueryClient, mode: DemoMode) {
 /**
  * Loads one mode's local feed regardless of internet status.
  * Manual refetches return the rendered snapshot while writes or recovery block safe reads.
+ * `expired` reports that the server no longer holds this mode's instance.
  */
 export function usePostFeed(mode: DemoMode) {
 	const client = useQueryClient();
@@ -80,6 +81,7 @@ export function usePostFeed(mode: DemoMode) {
 	});
 	return {
 		...query,
+		expired: isPostFeedError(query.error, "instance_expired"),
 		refetch: (...args: Parameters<typeof query.refetch>) =>
 			canRecoverInstance(client, mode)
 				? query.refetch(...args)
@@ -87,7 +89,10 @@ export function usePostFeed(mode: DemoMode) {
 	};
 }
 
-/** Replaces this mode's feed after a safe reload or retryable instance restart. */
+/**
+ * Replaces this mode's feed after a safe reload or retryable instance restart.
+ * `expired` reports a recovery the server refused because the instance expired.
+ */
 export function useInstanceRecovery(mode: DemoMode) {
 	const client = useQueryClient();
 	const recovery = useMutation({
@@ -120,7 +125,11 @@ export function useInstanceRecovery(mode: DemoMode) {
 		recovery.mutate(action, { onSuccess });
 	}
 
-	return { ...recovery, recover };
+	return {
+		...recovery,
+		expired: isPostFeedError(recovery.error, "instance_expired"),
+		recover,
+	};
 }
 
 /**

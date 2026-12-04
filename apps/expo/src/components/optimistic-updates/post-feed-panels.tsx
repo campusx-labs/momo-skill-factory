@@ -1,5 +1,7 @@
 import type { ArtworkId } from "@momo/contracts/optimistic-updates";
 import { useState } from "react";
+import { View } from "react-native";
+import { Button } from "@/components/ui/button";
 import {
 	RefreshCw,
 	Save,
@@ -7,11 +9,10 @@ import {
 	SquarePlay,
 	Trash2,
 	X,
-} from "@/components/ui/icons";
+} from "@/components/ui/icon";
 import { Image } from "@/components/ui/image";
 import { Input } from "@/components/ui/input";
 import { Sheet, SheetScrollView } from "@/components/ui/sheet";
-import { Button, View } from "@/components/ui/tailwind-controls";
 import { Text } from "@/components/ui/text";
 import { TextArea } from "@/components/ui/textarea";
 import { artworkAssets } from "@/constants/optimistic-updates/artwork";
@@ -139,7 +140,7 @@ export function PostFeedPanels({
 						<View className="bg-fill-quaternary flex flex-row items-center rounded-[6px] px-[10px] gap-[8px]">
 							<Search size={20} colorClassName="accent-label-secondary" />
 							<Input
-								id="instagram-search"
+								id="post-search"
 								className="flex-1 min-w-0 h-[44px] border-0 bg-transparent"
 								size="body"
 								value={search}
@@ -244,7 +245,7 @@ export function PostFeedPanels({
 							))}
 						</View>
 						<TextArea
-							id="instagram-draft-caption"
+							id="post-draft-caption"
 							className="min-h-[88px] bg-fill-quaternary web:hover:border-input-border-hover web:focus:border-input-border-focus"
 							size="body"
 							value={draftCaption}
