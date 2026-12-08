@@ -234,13 +234,15 @@ Each skill lives in its own folder:
   describing what changes for people who use the skill.
 - Check that the skill still installs on its own. In an empty folder, run the
   commands below. Replace the `source` path with your checkout's `skills/`
-  folder, and `codex` with any `--agent` value from the [README](README.md#install-a-skill).
+  folder, `skeleton-screens` with the skill you changed, and `codex` with any
+  `--agent` value from the [README](README.md#install-a-skill).
 
   ```sh
   source=/absolute/path/to/momo-skill-factory/skills
+  skill=skeleton-screens
   agent=codex
   npx --yes skills@1.7.4 add "$source" --list
-  npx --yes skills@1.7.4 add "$source" --skill <skill-name> --agent "$agent" --copy --yes
+  npx --yes skills@1.7.4 add "$source" --skill "$skill" --agent "$agent" --copy --yes
   npx --yes skills@1.7.4 list --agent "$agent"
   ```
 
