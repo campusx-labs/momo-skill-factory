@@ -232,10 +232,29 @@ Each skill lives in its own folder:
   project and asks for approval before editing code must keep doing so.
 - Add a row to the `Unreleased` table in [CHANGELOG.md](CHANGELOG.md)
   describing what changes for people who use the skill.
-- Check that the skill still installs on its own, using the steps in the
-  [skills guide](skills/README.md#packaging-and-behavior-validation).
+- Check that the skill still installs on its own. In an empty folder, run the
+  commands below. Replace the `source` path with your checkout's `skills/`
+  folder, `skeleton-screens` with the skill you changed, and `codex` with any
+  `--agent` value from the [README](README.md#install-a-skill).
+
+  ```sh
+  source=/absolute/path/to/momo-skill-factory/skills
+  skill=skeleton-screens
+  agent=codex
+  npx --yes skills@1.7.4 add "$source" --list
+  npx --yes skills@1.7.4 add "$source" --skill "$skill" --agent "$agent" --copy --yes
+  npx --yes skills@1.7.4 list --agent "$agent"
+  ```
+
+  The installed copy lands in `.claude/skills/<skill-name>/` for Claude Code and
+  `.agents/skills/<skill-name>/` for the others. Compare it with
+  `skills/<skill-name>/` using `diff -r`. Cursor's listing says "not linked",
+  which is expected. The commands need access to the npm registry.
 - If you change how the skill behaves, verify the changed behavior in a fresh
-  agent session separately from the install check.
+  agent session separately from the install check. A successful install
+  doesn't show that the skill behaves correctly.
+- Report the checks you ran and their results in the *Validation and evidence*
+  and *Skill or agent integration evaluation* sections of your pull request description.
 
 **Adding a new skill:** use the same folder layout, add a row to the skill table
 in the [README](README.md#install-a-skill), and describe the skill in
