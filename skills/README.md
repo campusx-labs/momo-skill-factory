@@ -22,8 +22,7 @@ skill on their own when a request matches its description.
    project's checks. It reports what it verified and what it could not check,
    such as a test on a real device.
 
-The skeleton-screens skill also reviews its full diff, asks before committing,
-and never pushes.
+Each skill then reviews its changes, asks before committing, and never pushes.
 
 ## What is in a skill folder
 
