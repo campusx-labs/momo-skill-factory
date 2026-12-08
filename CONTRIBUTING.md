@@ -51,7 +51,7 @@ skills/
 
 | Path | What it contains |
 | --- | --- |
-| `skills/<skill-name>/` | A skill's instructions, references, and evaluations. Each skill installs on its own. |
+| `skills/<skill-name>/` | A skill's instructions and references. Each skill installs on its own. |
 | `apps/expo/` | The demo app. Code is grouped by demo, such as `components/optimistic-updates/`. |
 | `apps/express/` | The demo API. Each demo has a folder under `src/features/`. |
 | `packages/contracts/` | Request and response types shared by the app and the API. |
@@ -63,7 +63,7 @@ skills/
 **Welcome:**
 
 - Bug fixes in a skill, the demo apps, or the repository tooling.
-- Improvements to an existing skill's instructions, references, or evaluations.
+- Improvements to an existing skill's instructions or references.
 - New skills for React and React Native apps. Open a feature request first so
   the scope can be agreed.
 - Demo changes that show a skill's results more clearly.
@@ -225,7 +225,6 @@ Each skill lives in its own folder:
 | `skills/<skill-name>/SKILL.md` | The instructions the agent follows. |
 | `skills/<skill-name>/references/` | Detailed guides the skill reads when it needs them. |
 | `skills/<skill-name>/agents/openai.yaml` | Display details for agents that support them. |
-| `skills/optimistic-updates/evals/` | Test cases for checking optimistic-updates behavior. |
 
 - Keep every skill self-contained. It must work when installed on its own,
   without the demo apps or this repository's dependencies.
@@ -249,9 +248,9 @@ Each skill lives in its own folder:
   `.agents/skills/<skill-name>/` for the others. Compare it with
   `skills/<skill-name>/` using `diff -r`. Cursor's listing says "not linked",
   which is expected. The commands need access to the npm registry.
-- Evaluate behavior changes in a fresh agent session. For optimistic-updates,
-  use its [evaluation guide](skills/optimistic-updates/evals/README.md). A
-  successful install doesn't show that the skill behaves correctly.
+- If you change how the skill behaves, verify the changed behavior in a fresh
+  agent session separately from the install check. A successful install
+  doesn't show that the skill behaves correctly.
 - Report the checks you ran and their results in the *Validation and evidence*
   and *Skill or agent integration evaluation* sections of your pull request description.
 

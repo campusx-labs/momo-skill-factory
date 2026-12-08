@@ -36,14 +36,9 @@ layer management does not settle every domain conflict between overlapping edits
 - `setQuery(function, args, value)` updates that result. Setting `undefined` removes
   it and represents loading; do not treat that as confirmed empty data.
 
-Map every affected list/detail/summary function and argument variant. Preserve
-the original result shape. Handle missing results without manufacturing a complete
-document. Verify that newly mounted queries are covered when results arrive and
-the optimistic handler is replayed. Filters, order, counts, and pages need their
-own transformations. An approved narrower claim may omit provisional fields or
-effects, not readers of those fields. Retain CONDITIONAL if any affected reader
-cannot observe the pending result. Server-rendered snapshots/static result props
-are not reactive readers merely because a Convex provider is present.
+Verify replay when a newly mounted query's results arrive. Map each function
+and argument variant with its own filter, order, count and page transformations.
+Server-rendered snapshots and static result props do not subscribe to replay.
 
 ## Example: Rename in Loaded Detail and Lists
 
@@ -102,15 +97,9 @@ installed `convex/react` package rather than treating every result as an array:
 - `insertAtBottomIfLoaded` inserts only when the last page has been loaded.
 - `insertAtPosition` requires the real sort order/key contract.
 
-Helper eligibility does not prove every mounted pagination group is covered.
-In inspected Convex 1.40.0 and 1.46.0 implementations, the top/bottom helpers
-choose one matching page even when
-separate readers have distinct pagination IDs and identical business arguments;
-`insertAtPosition` skips loaded-empty pages. These are version-specific observed
-limits, not guarantees about other releases. Inspect the installed implementation
-and exercise multiple reader groups and loaded-empty results. Map every affected
-group through the native local store where needed, or retain CONDITIONAL; do not
-claim a single helper call establishes all-reader coverage.
+Inspect installed helpers and exercise top/bottom insertion across distinct
+pagination groups and positional insertion into loaded-empty pages. Map uncovered
+groups via the native local store or stay CONDITIONAL.
 
 Preserve page metadata, filters, totals, and ordering. Do not assert an item is
 present in unloaded pages or fabricate cursors. For create/delete/rename overlap,
@@ -127,10 +116,9 @@ Convex hook). Package presence or both providers alone is not behavioral proof.
 
 The documented adapter is beta; check the installed version/current guidance.
 Do not assume an ordinary TanStack cache patch survives incoming subscriptions,
-or ordinary invalidation/refetch semantics apply to reactive queries. Prove that
-each native and adapter reader sees pending, success, and rejection, including
-navigation while pending. If that cannot be established, remain CONDITIONAL.
-An independent REST/TanStack copy is not automatically an adapter-backed reader.
+or ordinary invalidation/refetch semantics apply to reactive queries. Verify that
+native replay reaches adapter data. Check whether an independent REST/TanStack
+copy actually subscribes to that Convex client.
 
 ## Sources and Version Lookup
 

@@ -30,7 +30,6 @@ and never pushes.
 - `SKILL.md` holds the rules the agent follows on every run.
 - `references/` holds detailed guidance. The agent opens only the files it needs.
 - `agents/` holds display metadata for agent hosts.
-- `evals/`, where present, holds test cases for maintainers. Agents don't use it.
 
 ## License
 
