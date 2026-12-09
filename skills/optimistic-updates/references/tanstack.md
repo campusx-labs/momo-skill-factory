@@ -1,19 +1,12 @@
 # TanStack Query: Ordinary API Data
 
-Use shared-cache optimism for the skill's all-reader contract. A projection
-centralized in the owning read layer is valid only when every affected reader
-uses it and the pending operation is owned by that same TanStack client. A single-view
-pending-variable projection is not a fallback for unrelated screens. This
-reference targets React Query v5 APIs; verify the target app's installed version,
-types, and transport before applying it.
+Use the owning QueryClient and shared read layer. These patterns target React
+Query v5. Verify the app's installed version, types and transport.
 
 ## Establish the Approved Foundation
 
-Inspect the executable app's own `package.json`, workspace/lockfile resolution,
-React version, React Native/Expo or web framework versions, package manager, and
-existing query/mutation hooks. React Query currently supports React 18+ and
-ReactDOM/React Native; confirm compatibility for the installed or proposed release
-instead of installing `latest` by habit.
+Confirm the installed or proposed release supports the app's React, ReactDOM
+or React Native, Expo or web framework versions before selecting packages.
 
 Package presence is not setup. Trace `QueryClientProvider` and the exact client
 used by affected readers. Keep a stable client for the browser/native app's
@@ -30,12 +23,8 @@ and sort. Inspect existing key factories and fetch-result shapes. List/detail
 keys and filtered/infinite keys are separate cache entries; a key prefix alone
 does not prove that every matched result can accept the same patch.
 
-When adoption or setup repair is required, include packages, providers, reader
-migrations, and verification in the approval plan. Do not install or edit setup
-until that concrete plan is approved. If required adoption is declined, stop
-implementation for the invocation without a local-state or other-library fallback.
-Do not offer Context/custom-store coordination as an alternate approval path
-after the refusal; report the stopped action rather than continuing negotiation.
+Include packages, providers, reader migrations and verification in the plan for
+adoption or setup repair. Follow the [approval and decline rules](../SKILL.md#contract).
 
 Validate ordinary reads, writes, navigation, and errors before adding optimism.
 For native lifecycle integration, inspect existing connectivity and AppState
@@ -61,7 +50,7 @@ not need to become REST. Remove competing ownership of the migrated records.
 
 Name compatibility upgrades separately. Verify ordinary reads, writes, rejection
 and navigation after migration, before optimism. Do not clear an old cache or
-remove a dependency still used elsewhere. If adoption is declined, stop.
+remove a dependency still used elsewhere. See the [decline rule](../SKILL.md#contract).
 
 An in-memory cache does not provide offline delivery after restart. Preserve any
 existing durable queue, correlation, retry and conflict guarantees during migration;
@@ -91,9 +80,9 @@ callbacks passed to `mutate`. Per-call callbacks can disappear on unmount and
 behave differently for consecutive calls. Preserve existing lifecycle callbacks
 and understand their ordering when extending an established hook.
 
-1. `onMutate`: cancel conflicting reads where supported, await that cancellation,
-   collect safe recovery information, and immutably patch each affected cached
-   shape. Include all relevant keys, not just the current screen.
+1. For cache patches, use `onMutate` to await cancellation of conflicting reads,
+   collect safe recovery information, and immutably patch affected cached shapes.
+   A shared read projection can instead overlay pending work on canonical data.
 2. `onError`: classify the source of the error, not just the mutation's status.
   A definitive server rejection, unknown transport outcome, and a committed
   write whose client reconciliation failed require different recovery. Remove
@@ -129,38 +118,72 @@ Do not update arbitrary prefix matches as though they all have the same shape.
 For infinite queries preserve `pages` and `pageParams`; do not invent page
 boundaries, cursors, or insertion positions without the server's contract.
 
-`setQueriesData` touches only existing matching entries. A query created or
-refetched during pending work can otherwise render old server data. Establish a
-shared owner-level mechanism that reapplies pending operations to incoming data
-and reaches every reader, or an equivalent verified read-lifecycle policy. Reuse
-an existing implementation where suitable; do not create a second independent
-cache or copy screen-local drafts as the shared server result.
-Refetching only the old server value or delaying the new reader until settlement
-does not satisfy pending visibility. If no viable owner-level approach is
-established, retain CONDITIONAL rather than proposing those as compliant options.
-A GET issued while the PATCH is pending can return the previous name. Do not
-assume the GET is already canonical for that unconfirmed write, or promise the
-list/header projection reaches a detail query that has not been created.
-For a newly mounted key, check whether the owner already has a complete compatible
-record. If it does, project that record immediately while the key's GET is pending;
-do not hide the known pending name behind `query.data` being absent. Do not copy a
-partial list shape into a complete detail cache. Hold the first GET unresolved in
-the reader test, then release a stale response and check the projection again.
+`setQueriesData` patches matching existing entries. Use the owning read layer
+to project pending operations over refetched data and complete compatible
+records for new keys, even before the first GET resolves. Keep unavailable fields
+loading instead of seeding a partial record into a full detail cache.
+`useMutationState` exposes shared mutation state without patching query data.
+Reuse the app's established mechanism before adding metadata to its QueryClient.
 
-Do not claim that `useMutationState` alone updates subscribed query data or future
-keys. It can expose shared pending variables, but an isolated UI projection does
-not satisfy this skill's default all-reader contract. Verify screen unmount,
-navigation, focus/refetch, overlapping writes, normalization, and safe recovery.
+Check installed cancellation behavior by exercising last-reader unmount/remount
+when pending data or a write gate depends on that query entry.
 
-Pending-operation metadata and canonical data can share the existing QueryClient,
-with read hooks projecting the current operation over compatible records. Reuse an
-established mechanism first; this is not a requirement to add a generic cache
-framework. Prove it against the app's actual response and conflict contracts.
+## Example: Rename with Shared Readers
 
-Check the installed minor version's cancellation behavior: a cancelled background
-GET can restore an older snapshot when the last reader unmounts. Unlimited gcTime
-or mutation scope alone does not prevent that rollback. Exercise background GET →
-rename → last-reader unmount/remount with the transport consuming AbortSignal.
+Assume a stable QueryClient, complete list rows, name-independent list order and
+membership, and a shared gate allowing one rename at a time across all items.
+Reads reflect acceptance. Record it in `saveName` if global callbacks can throw.
+`reportRenameError` returns `"rejected"`, `"unknown"`, or `"accepted"`. Report
+without throwing. Gate retries while uncertain. Settlement cancels in-flight reads,
+including a detail's first GET, so a pre-commit response cannot overwrite the result.
+
+```ts
+import { useMutation, useMutationState, useQuery, useQueryClient } from "@tanstack/react-query";
+import { getItems, getItem, saveName, reportRenameError, reportRefetchError, type Item } from "./items-api";
+const list = ["items", "list"] as const;
+const detail = (id: string) => ["items", "detail", id] as const;
+const mutationKey = ["rename-item"] as const;
+type Rename = Parameters<typeof saveName>[0];
+const usePendingRename = () => useMutationState({
+  filters: { mutationKey, exact: true, status: "pending" },
+  select: ({ state }) => state.variables as Rename,
+})[0];
+const project = (item: Item, pending?: Rename) =>
+  pending?.id === item.id ? { ...item, name: pending.name } : item;
+
+export function useItems() {
+  const { data } = useQuery({ queryKey: list, queryFn: getItems });
+  const pending = usePendingRename();
+  return data?.map((item) => project(item, pending));
+}
+export function useItem(id: string) {
+  const { data } = useQuery({ queryKey: detail(id), queryFn: ({ signal }) => getItem(id, signal) });
+  const { data: rows } = useQuery({ queryKey: list, queryFn: getItems, enabled: false });
+  const pending = usePendingRename();
+  const item = data ?? (pending?.id === id ? rows?.find((row) => row.id === id) : undefined);
+  return item && project(item, pending);
+}
+
+export function useRename() {
+  const client = useQueryClient();
+  const reads = (id: string) => [list, detail(id)].map((queryKey) => ({ queryKey, exact: true }));
+  const cancel = (id: string) => Promise.all(reads(id).map((filter) => client.cancelQueries(filter)));
+  return useMutation({
+    mutationKey, mutationFn: saveName, retry: false,
+    onSuccess: async (saved, { id }) => {
+      await cancel(id);
+      client.setQueryData<Item[]>(list, (rows) => rows?.map((row) => row.id === id ? saved : row));
+      client.setQueryData(detail(id), saved);
+    },
+    onSettled: async (saved, error, vars) => {
+      const awaitRecovery = !saved && reportRenameError(error, vars) !== "rejected";
+      const refresh = cancel(vars.id).then(() => Promise.all(reads(vars.id).map((filter) =>
+        client.invalidateQueries(filter, { throwOnError: true }).catch(reportRefetchError))));
+      if (awaitRecovery) await refresh;
+    },
+  });
+}
+```
 
 ## Sources and Version Lookup
 

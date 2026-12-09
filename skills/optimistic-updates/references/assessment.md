@@ -30,15 +30,10 @@ contract, not the label on the button:
    counts, search results, and paginated windows. If correctness costs outweigh
    the interaction benefit, do not recommend optimism.
 
-Use RECOMMEND only when useful provisional state and proportionate recovery are
-supported. Use CONDITIONAL for a resolvable missing boundary or fact. Use DO NOT
-RECOMMEND when benefit or recovery is inadequate. ALREADY PRESENT and NOT
-APPLICABLE / NOT IMPLEMENTED must include evidence and any requested repair scope.
-
-Give one verdict per write/action, with reader-specific gaps underneath it. Do
-not split the same rename into list, detail, and header actions. Carry supplied
-facts with their provenance; do not turn an established owner or reader into a
-new unknown without contradictory evidence. Canonical name normalization alone
+Cite evidence for ALREADY PRESENT and NOT APPLICABLE / NOT IMPLEMENTED, and
+include any requested repair scope. Attribute supplied evidence and reuse
+established facts unless contrary evidence calls them into question.
+Canonical name normalization alone
 does not make a display-only preview unsafe or require normalization idempotency;
 idempotency concerns retries of server effects and unknown outcomes.
 
@@ -58,50 +53,13 @@ Reading the same entity does not imply sharing one cached result. Record enough
 nearby evidence to distinguish query shapes without surveying unrelated modules.
 An installed library can coexist with API reads it does not own.
 
-| Actual Read Owner | Supported Approach | Boundary to Establish |
-| --- | --- | --- |
-| Convex reactive hooks | Native `withOptimisticUpdate` | Loaded query functions, argument variants, and replay/reconciliation |
-| TanStack ordinary API queries | `useMutation` with shared cache updates | Stable client, affected keys/shapes, refetch and future-reader behavior |
-| Convex/TanStack adapter | Prefer native Convex optimism | Same Convex client and observable pending/success/rejection in adapter reads |
-| Other API client/store/framework loader | Approved TanStack migration | Provider changes, complete affected-reader migration, and preserved ordinary behavior |
-| Same affected records across independent owners | CONDITIONAL | Resolve to one supported owner and prove every affected read shares it |
+Approval for TanStack adoption must reflect the actual migration size. Preserve
+unrelated domains. Apply the skill's [owner and reader contract](../SKILL.md#contract).
 
-Independent domains may use Convex and TanStack side by side. Only conflicting
-ownership of the same affected records needs resolution. For adoption, read
-[TanStack migration](./tanstack.md#required-migration) before proposing files or packages.
-
-Do not use two independent caches to simulate shared ownership. TanStack
-adoption may be small in a plain API app and substantial in a framework-loader
-app; approval must reflect that actual change size. Do not migrate unrelated
-data just because one action was approved.
-
-## Cross-Reader Contract
-
-The provisional entity change must be visible wherever its affected data is read
-in the same running app, including a newly mounted reader while pending. Each
-view retains its own membership and ordering semantics. A renamed item can
-leave one filtered list without appearing in every other list.
-
-Neither client discovers all representations of an entity automatically:
-
-- TanStack updates only the keys you target. `setQueriesData` updates matching
-  existing entries, not queries that will be created later.
-- Convex `getAllQueries` enumerates argument variants of the specified function,
-  not every function reading the table.
-
-If an absent or newly fetched read needs complete authoritative data, do not
-seed it with a partial entity solely to make the screen look optimistic. Define
-how the owning data layer preserves a shared pending result when that read
-arrives. If this cannot be established, keep the recommendation CONDITIONAL.
-Distinguish an absent query entry from absent entity data: when the shared owner
-already has a complete record compatible with the new reader, derive its pending
-view immediately instead of waiting for another GET. If the shapes differ, keep
-missing fields loading rather than inventing them. Test the first read held open
-as well as its eventual response; those are different visibility checks.
-An explicitly approved narrower claim may omit provisional fields or effects,
-not readers of those fields. Every affected reader of the retained provisional
-claim still needs pending visibility; dropping a detail/header/list reader is
-not a compliant way to narrow scope.
+When a newly fetched read needs authoritative data the owner lacks, keep missing
+fields loading. A pending view may use a complete compatible record already
+held by the owner. Keep the verdict CONDITIONAL if the owner's pending mechanism
+is unproven.
 
 ## Evidence to Reuse
 

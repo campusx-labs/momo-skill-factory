@@ -1,21 +1,37 @@
 # Skill catalog
 
-[optimistic-updates](optimistic-updates/SKILL.md) helps assess, implement, and test
-optimistic updates in React and React Native. The bundle includes instructions,
-references, agent metadata, and evaluation cases.
+Skills for coding agents working on React and React Native apps, including Expo.
+Each skill installs on its own. See the [installation instructions](../README.md#install-a-skill).
 
-**TanStack Query is required for non-Convex API data.** If the affected data uses
-another client, the skill requires your approval to migrate it before implementation.
+| Skill | What it does for you | Ask your agent | Before you start |
+| --- | --- | --- | --- |
+| [optimistic-updates](optimistic-updates/SKILL.md) | Makes actions such as likes, saves, and edits show their result immediately, then rolls back cleanly if the server rejects them. Assesses, implements, repairs, and tests. | "Use optimistic-updates to assess the like button on the post screen." | Non-Convex API data must use TanStack Query. If it uses another client, the skill proposes a migration and stops if you decline. Existing Convex data stays on Convex. |
+| [skeleton-screens](skeleton-screens/SKILL.md) | Replaces spinners and blank areas with placeholders shaped like the real content, so the screen doesn't jump when data arrives. Fixes skeletons that flicker, get stuck, or don't match. | "Use skeleton-screens to assess the loading state of the product page." | No setup. It works with your existing data client and UI kit. |
 
-[skeleton-screens](skeleton-screens/SKILL.md) helps assess, implement, repair, and
-verify skeleton loading in React and React Native. The bundle includes the skill
-instructions, task-specific references, and agent metadata.
+To call a skill by name, type `$skill-name` in Codex or `/skill-name` in Claude
+Code. In other agents, name the skill in your request. Agents may also pick a
+skill on their own when a request matches its description.
 
-**No setup is required.** The skill works with your existing data client and UI
-kit. Loading placeholders reuse the real content's layout, so the two stay in sync.
+## How a skill works
 
-Both skills propose concrete changes and wait for your approval before editing.
+1. **Assess.** The agent reads the code you point it at and proposes concrete
+   changes, with evidence from your code for each one. It may recommend no change.
+2. **Wait for approval.** Nothing is edited until you approve the plan. New
+   dependencies and migrations need their own approval.
+3. **Implement and verify.** The agent makes the approved changes and runs your
+   project's checks. It reports what it verified and what it could not check,
+   such as a test on a real device.
+
+Each skill then reviews its changes, asks before committing, and never pushes.
+
+## What is in a skill folder
+
+- `SKILL.md` holds the rules the agent follows on every run.
+- `references/` holds detailed guidance. The agent opens only the files it needs.
+- `agents/` holds display metadata for agent hosts.
+
+## License
 
 Read the [Restricted Use License](LICENSE) before installing. You can privately
-adapt these skills for your own app development. Installers may omit the catalog
-license file. See the [installation instructions](../README.md#install-a-skill).
+adapt these skills for your own app development. Installers may omit this
+license file when they copy a skill.
