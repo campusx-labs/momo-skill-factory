@@ -54,21 +54,27 @@
   Keep Uniwind and Tailwind styles in `apps/expo/src/global.css`. Load HeroUI React
   styles on web from `src/heroui.css` via `heroui-styles.web.ts`. Web components and
   native fallbacks share app-owned `*.types.ts`.
-- Group components, hooks, API clients, constants, and assets by demo feature.
-  `optimistic-updates` is the feature; Instagram is its presentation. Keep query keys,
-  storage keys, state, resets, and simulation controls scoped to that feature.
+- Group components, hooks, API clients, and constants by demo feature.
+  Keep demo server clients and shared transport in `src/api/` and focused
+  utilities without network access in `src/lib/`.
+  Use skill slugs for feature names, including `optimistic-updates` and
+  `skeleton-screens`. Name feature files, exports, and shared types after the
+  content they handle (post, video). Brand names appear only in visible text,
+  brand icons and assets, API paths, and the router mounted on each path.
+  Keep query keys, storage keys, state, resets, and simulation controls scoped
+  to each feature.
 - Use regular `.ts` backend files with Bun. Keep the Express entry point at
   `apps/express/src/index.ts`, and routes and centralized seed data under
-  `apps/express/src/features/optimistic-updates/`. Keep state scoped to the router.
+  `apps/express/src/features/<feature>/`. Keep state scoped to the router.
   Express scripts run from `apps/express/` and load `.env` there.
 - Each app and `packages/contracts/` owns a TypeScript configuration. Root typechecking
   and CI must check all three workspaces. Public API types live in
-  `packages/contracts/src/optimistic-updates.ts`, exposed through
-  `@momo/contracts/optimistic-updates` and consumed with `import type` only.
+  `packages/contracts/src/<feature>.ts`, exposed through
+  `@momo/contracts/<feature>` and consumed with `import type` only.
   Keep contracts free of server runtime dependencies. Apps must not import another
   app's source; skills must not import any app or contract package.
-- Keep Momo assets in `apps/expo/assets/branding/` and Instagram assets and attribution
-  in `apps/expo/assets/optimistic-updates/`. The frontend asset registry contains static
+- Keep Momo assets in `apps/expo/assets/branding/` and shared artwork in the top-level asset
+  categories listed in `apps/expo/assets/README.md`. Each feature's asset registry contains static
   image bindings and display geometry; editable demo content belongs to the API seed data.
 - Preserve the public, dark demo experience: no login, theme toggle, or global
   branded header. Launch the first drawer page directly and preserve shareable URLs.
@@ -76,8 +82,9 @@
   in `apps/expo/src/global.css`. Responsive layout is independent of font-family
   selection. Shared Text, Input, and TextArea primitives own font-family and emphasis
   behavior; font-loading fallbacks preserve semantic metrics.
-- Preserve the 304px compact drawer, the 64px desktop rail, 208px expansion, and
-  300ms collapse delay. Use shared UI primitives,
+- Preserve the 304px compact drawer, the 64px desktop rail, 240px expansion, and
+  300ms collapse delay. Compact demo headers open the drawer with the shared
+  `DrawerMenuButton`, which returns focus on web. Use shared UI primitives,
   semantic tokens, accessible controls, and existing blur/fallback behavior.
 - Use one shared TanStack Query client for this REST-backed demo. Preserve
   provisional state, rejection rollback, original-operation retries, revision-conflict

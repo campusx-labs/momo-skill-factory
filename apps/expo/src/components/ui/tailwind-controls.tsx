@@ -1,10 +1,11 @@
 import type { AriaAttributes, ComponentProps, ReactNode } from "react";
-import { View as NativeView, Pressable } from "react-native";
+import { View as NativeView, Platform, Pressable } from "react-native";
 
 export { ScrollView } from "react-native";
 
 type ButtonProps = Omit<ComponentProps<typeof Pressable>, "children"> &
 	Pick<AriaAttributes, "aria-current" | "aria-haspopup"> & {
+		"aria-pressed"?: boolean;
 		filled?: boolean;
 		icon?: ReactNode;
 		children?: ReactNode;
@@ -16,11 +17,14 @@ export function Button({
 	children,
 	icon,
 	role = "button",
+	"aria-pressed": pressed,
 	...props
 }: ButtonProps) {
 	return (
 		<Pressable
+			aria-selected={Platform.OS === "web" ? undefined : pressed}
 			{...props}
+			aria-pressed={Platform.OS === "web" ? pressed : undefined}
 			role={role}
 			className={[
 				"app-button",
