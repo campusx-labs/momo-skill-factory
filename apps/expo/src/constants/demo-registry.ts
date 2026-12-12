@@ -1,4 +1,4 @@
-import { Instagram } from "@/components/ui/icons";
+import { Instagram, Youtube } from "@/components/common/demo-brand-logos";
 
 export const demos = [
 	{
@@ -8,5 +8,13 @@ export const demos = [
 		skill: "optimistic-updates",
 		number: "01",
 		icon: Instagram,
+	},
+	{
+		slug: "skeleton-screens",
+		routeName: "skeleton-screens/index",
+		title: "Skeleton Screens",
+		skill: "skeleton-screens",
+		number: "02",
+		icon: Youtube,
 	},
 ] as const;

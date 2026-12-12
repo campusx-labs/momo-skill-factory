@@ -1,11 +1,13 @@
 import { type ReactNode, useRef } from "react";
-import { Clock3, PanelLeft, X } from "@/components/ui/icons";
+import { View } from "react-native";
+import { Button } from "@/components/ui/button";
+import { Clock3, PanelLeft, X } from "@/components/ui/icon";
 import { Slider } from "@/components/ui/slider";
 import { Switch } from "@/components/ui/switch";
-import { Button, View } from "@/components/ui/tailwind-controls";
 import { Text } from "@/components/ui/text";
 import { ToolDrawer, ToolDrawerCloseButton } from "@/components/ui/tool-drawer";
 import type { DemoMode } from "@/constants/optimistic-updates/demo";
+import { useDesktopLayout } from "@/hooks/use-desktop-layout";
 
 export function DemoControls({
 	trigger,
@@ -31,6 +33,8 @@ export function DemoControls({
 	onOpenDrawer: () => void;
 }) {
 	const openDrawerAfterClose = useRef(false);
+	// Desktop keeps the skill drawer visible as a rail.
+	const isDesktop = useDesktopLayout();
 	function handleOpenDrawerRequest() {
 		openDrawerAfterClose.current = true;
 		onControlsOpenChange(false);
@@ -72,13 +76,17 @@ export function DemoControls({
 					>
 						Like experience
 					</Text>
-					<Button
-						className="w-[44px] min-h-[0px] h-[44px] p-[0px]"
-						aria-label="Open drawer"
-						onPress={handleOpenDrawerRequest}
-					>
-						<PanelLeft size={22} colorClassName="accent-label-primary" />
-					</Button>
+					{isDesktop ? (
+						<View className="w-[44px]" />
+					) : (
+						<Button
+							className="w-[44px] min-h-[0px] h-[44px] p-[0px]"
+							aria-label="Open drawer"
+							onPress={handleOpenDrawerRequest}
+						>
+							<PanelLeft size={22} colorClassName="accent-label-primary" />
+						</Button>
+					)}
 				</View>
 			}
 		>

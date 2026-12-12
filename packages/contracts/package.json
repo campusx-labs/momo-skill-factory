@@ -5,6 +5,9 @@
 	"exports": {
 		"./optimistic-updates": {
 			"types": "./src/optimistic-updates.ts"
+		},
+		"./skeleton-screens": {
+			"types": "./src/skeleton-screens.ts"
 		}
 	},
 	"scripts": {
