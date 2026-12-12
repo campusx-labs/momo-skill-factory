@@ -2,12 +2,10 @@
 
 ## Plan Before Editing
 
-Identify the executable application and affected packages, then inspect their own
-`package.json` scripts, workspace configuration, CI, and governing instructions.
-Read the invoked script when it may deploy, generate code against a service, or
-target another package. Resolve command working directories and safe dev/test
-targets. Do not use factory/root scripts as a substitute for an app's checks
-unless they demonstrably invoke the relevant checks for that app.
+Use the target app's scripts and workspace/CI configuration. A parent-workspace
+script qualifies only if it demonstrably runs the affected app's checks. Read
+invoked scripts that may deploy, generate code against a service or target another
+package. Resolve working directories and safe dev/test targets.
 
 Record the proof method and exact lint, typecheck, and relevant build/bundle gates
 in the approval plan. Use existing authorized tests or runtime tooling. Explicitly
@@ -48,14 +46,12 @@ failures to manufacture success.
 
 ## Behavior Matrix
 
-Select relevant cases for the action; do not require unrelated cases for every
-change. Required all-reader and recovery claims must have evidence.
+Select cases that exercise the action's actual readers and recovery policy.
 
 | Case | Observable Evidence |
 | --- | --- |
-| Pending | The provisional change is visible before the authoritative response, not only after a successful write |
-| Existing readers | Every affected list/detail/header/selector/count updates under its own membership/order semantics |
-| New reader | Mount or navigate to an affected reader while pending, including a previously absent query key/argument variant |
+| Pending | Observe the provisional change in each affected existing reader before the authoritative response. Check each view's shape, membership and order. |
+| New reader | Mount an affected reader with an absent query key or argument variant. For an API GET, hold the first request open and observe the pending change on any compatible known record, then release a stale response and check again. |
 | Success | Canonical fields replace provisional values; no duplicate temporary entity or invalid dependent navigation |
 | Committed write, reconciliation failure | A client callback/refetch error after acceptance does not trigger snapshot rollback, claim server rejection, or automatically repeat the write |
 | Definitive rejection | Safe state recovery does not erase newer work; input needed to retry is preserved and rejection is handled |
@@ -83,18 +79,20 @@ A combined script can cover several gates if its commands and results support
 that claim. Check affected shared packages as required by their actual dependents
 and repository policy; do not run an unrelated app's build for reassurance.
 
-Record each gate as passed, failed, blocked, or not applicable with its reason.
-For application code, absence of a build script does not alone make build validation
-not applicable. For Markdown-only skill authoring, app builds are not applicable:
-validate frontmatter/resources, plugin packaging, and available skill evaluations
-instead, plus applicable repository lint/typechecks.
+Record each gate as passed, failed, blocked or not applicable with its reason.
+A missing build script alone does not make the build gate inapplicable. Report
+pre-existing unrelated failures separately and leave them for separate approval.
+A web bundle covers web build only. Use focused runtime checks for behavior.
+Apply the [reporting statuses](../SKILL.md#5-report-evidence-and-remaining-scope).
 
-Report pre-existing unrelated failures separately; do not fix them without
-authorization. A required failing or blocked gate prevents "fully verified".
-Use IMPLEMENTED, VERIFICATION FAILED when any required executed check fails;
-list unavailable/unexecuted gates separately. Use IMPLEMENTED, VERIFICATION
-BLOCKED only when no required executed check failed but required evidence is
-unavailable, forbidden, or not yet executed.
-Finish with action status, commands and working directories, actual platform
-coverage, remaining scope, and blockers. A web bundle is not iOS/Android build
-or behavioral evidence, and passing lint/typecheck/build is not proof of optimism.
+## Review
+
+- Compare the diff with the approved plan and Contract. Check provisional
+  claim limits and pending visibility in every affected reader, including new mounts.
+- Confirm rejection removes only its own change and unknown outcomes remain
+  distinct from rejection. Check canonical identity reconciliation for duplicates.
+- Check for a second cache or owner, dead code, duplication and deviations from
+  app conventions.
+- Confirm findings at the changed lines and fix those in the approved plan.
+  Recheck changed hunks and rerun affected focused and static checks. Limit review
+  to two rounds and report remaining findings.

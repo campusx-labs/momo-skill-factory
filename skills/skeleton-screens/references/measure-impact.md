@@ -1,4 +1,4 @@
-# Measure Product Outcomes
+# Measure Impact
 
 Use existing authorized instrumentation. If a measure needs new collection,
 propose it before adding production tracking. Measure the current experience

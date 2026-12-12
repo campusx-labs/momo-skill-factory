@@ -1,15 +1,14 @@
-# Shared Frames
+# Shared Layout
 
-A frame is the component or container that owns the layout. If the content component
-already owns it, keep both states there or extract just the structure they share
-into a frame with slots. Reuse an existing skeleton that uses the same structure.
+If an existing component owns the layout, keep both states there or extract the
+common structure into a component with slots. Reuse an existing skeleton built on that component.
 To repair a copy, pass the loaded children and decorative placeholders through the
 same slots, then delete the duplicated markup. If extraction is blocked or outside
 the approved scope, stop the layout change and report the constraint.
 
 Choose the slot content where the code decides what to render while loading and
 after the content arrives. Placeholders should work without records, queries,
-effects, or interactive controls. Reuse frames where the layouts match and
+effects, or interactive controls. Reuse layout components where the layouts match and
 primitives where the layouts differ. If the app has no design system, use its
 actual styles and elements. Name inconsistent layout rules that block a match
 and propose the smallest local correction.
@@ -88,11 +87,32 @@ const loading = (
 );
 ```
 
+`PlaceholderGroup` hides its placeholders and runs their only animation:
+
+```tsx
+function PlaceholderGroup({ children }: { children: ReactNode }) {
+  const opacity = useRef(new Animated.Value(1)).current;
+  const reduceMotion = useReducedMotion(); // the app's AccessibilityInfo wrapper
+  useEffect(() => {
+    if (reduceMotion !== false) return; // static while unknown or reduced
+    const pulse = Animated.loop(Animated.sequence([0.55, 1].map((toValue) =>
+      Animated.timing(opacity, { toValue, duration: 800, useNativeDriver: true }))));
+    pulse.start();
+    return () => pulse.stop();
+  }, [reduceMotion, opacity]);
+  return <Animated.View style={{ opacity }} accessibilityElementsHidden
+    importantForAccessibility="no-hide-descendants">{children}</Animated.View>;
+}
+```
+
+On the web, the wrapper takes `aria-hidden` and one CSS opacity animation, which
+`prefers-reduced-motion: reduce` turns off.
+
 ## Lists
 
 Choose a bounded placeholder count representative of the viewport. Avoid implying
 an exact result count before it is known. Keep the existing `FlatList` or other
 virtualizer with its header and separators. Pass placeholder keys as loading data
-and render those rows through the shared row frame. Keep real record IDs stable
+and render those rows through the shared row component. Keep real record IDs stable
 and use placeholder keys that cannot collide with them. The list can remain the
 visible scroll container. Its decorative rows stay plain views or elements.

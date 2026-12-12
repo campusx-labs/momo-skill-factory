@@ -36,37 +36,35 @@ assessment may recommend no optimistic change.
 ## 1. Inspect the Requested Scope
 
 Start at the action's event, hook, and real write. For a screen, discover its
-server-changing actions; for a module or app, inventory actions by data boundary.
-Keep one verdict per action: a rename read by list, detail, and header is one
-write with three readers. Distinguish local drafts, placeholders, and existing
-optimism. For task CRUD and dependent effects, use the workflow examples in
-[assessment](./references/assessment.md#screens-and-dependent-actions).
+server-changing actions. For a module or app, inventory actions by data boundary.
+Distinguish placeholders, existing optimism and local-only controls such as
+drafts, filters, selection and tabs; list local-only controls once as
+NOT APPLICABLE. Keep one verdict per action with reader-specific gaps
+underneath. A rename read by list, detail and header is one action with three
+readers. For broad scope, assess in bounded batches and claim only the coverage
+you assessed. Do not create a report file unless requested or conventional.
 
 Identify the executable app and inspect its manifest, workspace/lockfile
-resolution, installed APIs, providers, and verification scripts. A factory root,
-sibling demo, or installed package alone is not evidence about the target owner.
-Establish a shared context once per boundary: app path, versions, package manager,
-stable client/provider, ordinary reads/writes, query conventions, SSR/native
-lifecycle, governing rules, and available checks. Reuse it; inspect action-specific
-readers, contracts, recovery, and conflicts without repeatedly rescanning setup.
+resolution, installed APIs, actual reads, provider and scripts. Establish shared
+context once per boundary: app path, versions, package manager, ordinary writes,
+query conventions, SSR/native lifecycle, governing rules and checks. Inspect
+action-specific readers, contracts, recovery and conflicts against that context.
 
-For broad requests, delegate independent read-only assessments when the host
-supports and permits it. Supply the shared context, assigned actions, relevant
-references, evidence requirements, and no-write boundary; forbid recursive
-delegation. Aggregate conflicts and keep one writer per overlapping slice.
-Without delegation, use bounded sequential batches and track remaining scope.
-Never claim app-wide coverage from a sample. Keep a compact action ledger in the
-conversation: action, verdict, owner/readers, dependency or gap, approval, and
-verification status. Do not create a report file unless requested or conventional.
+| When | Read |
+| --- | --- |
+| Establishing any verdict, including dependent actions | [Assessment](./references/assessment.md) |
+| Actual reads use native Convex or its TanStack adapter | [Convex](./references/convex.md) |
+| Actual reads use ordinary API TanStack Query | [TanStack](./references/tanstack.md) |
+| A suitable non-Convex action uses fetch hooks, another client, framework loaders or broken setup | [TanStack foundation](./references/tanstack.md#required-migration) |
+| Independent owners read the same affected records | Relevant owner references to resolve the split |
+| Preparing an implementation plan and again after approval, before editing | [Verification](./references/verification.md) |
 
 ## 2. Decide and Select the Supported Route
 
-Read [assessment](./references/assessment.md). Establish the provisional claim,
-interaction benefit, authoritative contract, affected readers, recovery, and
-concurrency/refetch policy. Attribute supplied evidence rather than inventing
-inspection or rediscovering established facts without a reason.
+Establish the provisional claim, interaction benefit, authoritative contract,
+affected readers, recovery and concurrency/refetch policy.
 
-Use one action verdict:
+Choose the verdict:
 
 - **RECOMMEND:** useful, predictable result with an evidenced reader and recovery
   mechanism. A plausible design alone is insufficient.
@@ -83,17 +81,8 @@ recommendation when repository evidence, attributed supplied proof, or a bounded
 experiment establishes all relevant conditions. A successful uniqueness precheck
 is not a reservation, and an old GET response is not pending-read coverage.
 
-Route by actual reads:
-
-| Data path | Read next | Action |
-| --- | --- | --- |
-| Existing native Convex or Convex adapter | [Convex](./references/convex.md) | Native optimism; prove adapter propagation if present |
-| Existing ordinary API TanStack owner | [TanStack](./references/tanstack.md) | Reuse the verified client and shared readers |
-| Fetch hooks, another client, framework loaders, or broken setup | [TanStack foundation](./references/tanstack.md#required-migration) | Plan the required TanStack foundation and complete affected-reader migration |
-| Same affected records across independent owners | Relevant owner references | Remain conditional until one coherent supported path is established |
-
-Do not install Convex to avoid TanStack. Do not migrate unrelated domains merely
-because an app has several owners. An ineligible action needs no cache migration.
+Keep split ownership of the affected records conditional until a coherent
+supported path is established. An ineligible action needs no cache migration.
 
 ## 3. Agree on a Concrete Plan
 
@@ -104,49 +93,42 @@ Present the evidence and action verdicts, then the named implementation scope:
 - Packages, compatibility, provider changes, migration size, and preserved behavior.
 - Success/identity reconciliation, rejection, uncertain outcomes, retry input,
   refetch policy, overlapping writes, and dependencies between actions.
-- Focused behavior proof and exact target-app lint, typecheck, and build/bundle
-  checks from [verification](./references/verification.md).
+- Focused behavior proof and exact target-app lint, typecheck and build/bundle gates.
 
-Ask for approval only where the existing authorization does not cover this plan.
-If a condition requires a prototype, propose a bounded disposable feasibility
-check with its hypothesis, allowed files/commands, and observable pass condition.
-Approval for that check does not authorize application migration or implementation.
-Resolve the condition from its result before upgrading the verdict or editing the
-app. Honor repository restrictions on new tests, dependencies, fixtures, and tools.
+Ask for approval where existing authorization does not cover the plan. If needed,
+get approval for a disposable feasibility check with a hypothesis, allowed files
+and commands, and an observable pass condition, then use the result to decide
+the verdict and get separate approval for app edits.
 
-## 4. Implement and Verify in Slices
+## 4. Implement, Verify and Review
 
-Establish the approved foundation and verify ordinary reads, writes, errors, and
-navigation first. Then use the relevant owner reference and installed APIs to
-make the smallest coherent change. Keep shared correctness in the data/mutation
-layer, preserve application conventions, and avoid unrelated cleanup.
+Establish the approved foundation and verify ordinary reads, writes, errors and
+navigation first. Use installed APIs to make the smallest coherent change in
+the owning data/mutation layer. Run the focused check and follow
+[local repair and final gates](./references/verification.md#focused-discriminating-check).
 
-Immediately run the cheapest check capable of exposing the intended defect.
-Repair that slice before expanding. If evidence contradicts the approach,
-reassess the nearest controlling boundary. After three unsuccessful repairs of
-the same defect, report the evidence and blocker instead of accumulating fixes.
-
-Prove pending visibility, existing/new readers, canonical success, rejection,
-uncertain outcomes, and relevant overlap/lifecycle/query shapes under controlled
-latency and failure in an authorized dev/test target. Run the required target-app
-static and build/bundle checks. A fast successful request, a diff, or a web build
-is not proof of optimism or native behavior.
+After checks, use the [review checklist](./references/verification.md#review) on
+the full diff, including new files. When the host supports and permits it, give
+only the diff, approved plan and rules to a read-only reviewer on another model,
+ideally another family, or a fresh read-only session if that is unavailable.
+If neither returns findings or clearance, reread the diff from disk as a self-review.
 
 ## 5. Report Evidence and Remaining Scope
 
-Report per-action outcomes, changed boundaries, actual commands/results, platform
-coverage, and unassessed or unresolved scope. Attribute supplied logs. Never mark
-planned checks as passed or promise offline durability from an in-memory cache.
+Report per-action outcomes, changed boundaries, commands with working directories
+and results, actual platform coverage, review findings, and unassessed or
+unresolved scope. Say who reviewed. Call it a self-review unless a separate
+reviewer ran and returned findings or clearance. Name how you launched a
+separate reviewer that returned a result. A failed launch or empty wait is a
+self-review. Attribute supplied logs. Never mark planned checks as passed or
+promise offline durability from an in-memory cache.
 
-For implemented work, any required executed failure means **IMPLEMENTED,
-VERIFICATION FAILED**; list blocked checks separately. Otherwise missing required
-evidence means **IMPLEMENTED, VERIFICATION BLOCKED**. Neither is fully verified.
-For ineligible or declined work, report the assessment/refusal and no implementation.
+For implemented work, any required check that ran and failed means
+**IMPLEMENTED, VERIFICATION FAILED**. List blocked checks separately. Otherwise,
+missing required evidence means **IMPLEMENTED, VERIFICATION BLOCKED**. Either
+status leaves verification incomplete. Report ineligible or declined work as
+assessed without implementation.
 
-## Maintaining This Skill
-
-Read the [evaluation procedure](./evals/README.md) before changing evaluations.
-The [workflow cases](./evals/evals.json) and [trigger cases](./evals/triggers.json)
-are specifications, not recorded passes. Give executors only raw inputs and
-fixtures, not grading answers. Grade decisions, artifacts, and execution evidence;
-keep discovery, packaging, library checks, and application behavior separate.
+If you changed files, end with exactly
+"Should I commit these changes on the current branch?"
+Commit only after an explicit yes, include only files you changed, and never push.

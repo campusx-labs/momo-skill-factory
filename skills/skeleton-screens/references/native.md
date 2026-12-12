@@ -11,16 +11,15 @@ and accessibility behavior.
 Account for safe areas, orientation, tablet widths, font scaling, and RTL where
 supported. Use known layout constraints on the first render. If measurement is
 necessary, avoid collapsing the first frame and repeated measure/update loops.
-Keep the app's pull-to-refresh controls, screen-focus refetch, and app-state
-handling. Stop native animation and timers when the relevant lifecycle makes the
-placeholder inactive.
+Keep the app's pull-to-refresh controls, screen-focus refetch, and app-state handling.
 
 ## Accessibility and Motion
 
 Use `accessibilityElementsHidden` on iOS and `importantForAccessibility="no-hide-descendants"`
 on Android to hide decorative descendants. Setting the parent to non-accessible
-alone may leave children exposed. Keep the mounted status outside the hidden
-placeholder group and use `accessibilityLiveRegion="polite"` (or `aria-live`) on Android. iOS has no live
+alone may leave children exposed. Keep the status outside the hidden group and
+apply the [first-render status timing](web.md#accessibility-and-rendering).
+Use `accessibilityLiveRegion="polite"` (or `aria-live`) on Android. iOS has no live
 regions. When a wait needs announcing, use
 `AccessibilityInfo.announceForAccessibility` at the start and end. Check actual
 announcements with VoiceOver or TalkBack on the platforms exercised. On React

@@ -6,81 +6,87 @@ description: "Assess, implement, repair, and verify skeleton screens in React we
 
 # Skeleton Screens
 
-Use skeletons to show the shape of unavailable content. Assess loading UI for an
-experience, screen, module, or app. Exclude splash screens, optimistic mutations,
-standalone action or upload progress, and general backend performance.
+Assess skeleton previews of unavailable content across experiences, screens,
+modules, or apps. Exclude splash screens, optimistic mutations, standalone action
+or upload progress, and general backend performance.
 
-If the request is out of scope or nothing requested loads asynchronously, give the
-decision, reason, and better fit in a few sentences. Skip the references, table,
-approval question, and closing status.
+For an out-of-scope request, or a screen or smaller target with no asynchronous
+loading, briefly give the decision, reason, and better fit. Skip references,
+table, approval question, and status.
 
 ## Core Rules
 
-- Share one structural layout for loading and loaded states at every level drawn,
-  including media proportions, text sizing, and responsive rules. One shared container
-  sets section order and spacing. The loading branch does not write a second
-  arrangement. Shared tokens alone are insufficient.
-- Reuse placeholder components. If none fit, build lightweight reusable components
-  with the app's existing UI tools. Keep appearance, animation, and reduced motion
-  separate from layout.
+- Share one structural layout at every drawn level for loading and loaded states,
+  including media proportions with reserved space and a same-size failure
+  replacement, text sizing, and responsive rules. The shared container owns
+  section order and spacing. Reusing tokens across duplicate arrangements is insufficient.
+- Reuse existing placeholders. If none fit, build lightweight primitives with existing UI tools.
+  Separate appearance, animation, and reduced motion from layout.
 - Keep usable current content during refresh. Never present another entity's data as
   the newly selected entity.
-- Keep the existing data client, UI kit, navigation, and public component contracts.
-  Skeletons require no migration to Suspense, a different cache, or a new library.
-- One group hides decorative placeholders from assistive technology and owns the single
-  animation for placeholders that disappear together. Prefer static shapes or subtle motion
-  and honor reduced motion. Keep focusable elements, including scrolling rows, out of hidden
-  placeholders. Preserve usable content outside the group. Keep focus in place when
-  content replaces placeholders.
-- Mount a concise region status empty and change only its text. Mount before loading
-  when possible. If the data client is already loading on first render, set text
-  after mount. Use busy state where useful and clear it when loading ends.
+- Preserve the data client, cache, request owner, UI kit, navigation, and public component contracts.
+  Skeletons require no Suspense migration or new library.
+- Group placeholders that disappear together. Hide the group from assistive technology
+  and keep focusable elements, including scrolling rows, outside it. Give the group
+  one animation at most. Prefer static shapes or subtle motion and honor reduced
+  motion. Keep outside content usable and preserve focus on replacement.
+- Mount a concise region status empty, before loading when possible, and update only its text.
 
 ## Workflow
 
-1. **Inspect.** Follow the target app's instructions. Use actual loaders, renderers,
+1. **Inspect.** Follow app instructions. Inspect actual loaders, renderers,
    and installed APIs. Check version-specific docs when needed or requested. Attribute
    supplied evidence. Mark source-only or screenshot assessments provisional and avoid
    inferring unobserved behavior.
-2. **Propose.** Use the format below once the verdicts, layout owners, and unknowns
-   are supported. Ask for missing information if it prevents a concrete proposal.
-   If nothing needs changing, explain why.
-3. **Get approval.** Wait for approval of the named regions and concrete changes,
-   including dependencies, before editing the app. Invocation alone is insufficient.
-   Honor “assess only” and any “go ahead” covering the concrete plan. If approval is
-   declined, leave the app untouched.
-4. **Implement and verify.** Finish one loading behavior at a time, covering layout,
-   state, content arrival, recovery, and accessibility together. Group components that
-   share the behavior and check representative consumers when changing a shared component
-   without expanding unrelated product work.
-   Run a focused behavior check after each complete change. Fix failures or reconsider
-   the controlling state before expanding. Run required repository checks at the required
-   points and before completion. Rerun checks when later edits invalidate their evidence.
-5. **Report.** List changes, remaining scope, and deviations from the approved plan with
-   reasons. Give each check's evidence and platform with passed, failed, blocked, or not
-   applicable. Static checks leave required runtime behavior unverified. Claim speed or UX
-   gains only with matched evidence. Leave unmeasured outcomes unknown.
+2. **Propose.** Use the template below when evidence supports verdicts, layout owners,
+   and unknowns. Ask for details needed for a concrete proposal. Reconcile app
+   and module tables with the route inventory. Include a row for every in-scope
+   route and user action, including NOT APPLICABLE cases. Explain when changes are unnecessary.
+3. **Get approval.** When proposing edits, put the proposal and approval question
+   in your first reply without editing. Imperative or urgent requests (“add,” “fix,”
+   “just do it quickly”) do not grant approval. Wait for explicit approval of
+   concrete regions, changes, and dependencies. Honor “assess only” and declines.
+4. **Implement and verify.** After approval, open [Verify and Review](references/verification.md)
+   before the first edit and follow it.
+5. **Review.** Review the full diff, including new files, against the approved
+   plan, Core Rules, and the [Review checklist](references/verification.md#review)
+   after checks. Prefer a read-only reviewer on another model, ideally another
+   family, then a fresh read-only session.
+   Give either only those materials. Otherwise reread the diff from disk yourself.
+   Confirm, fix, and recheck findings as that checklist directs.
+   After the last edit, remove scratch files you created, then reread the full diff
+   from disk, including new files, before reporting.
+6. **Report.** Say who reviewed the diff. Call it a self-review unless a separate
+   reviewer ran and returned findings or clearance; then name how you launched it.
+   A failed launch or empty wait is a self-review. After a self-review, advise an
+   independent review. Use the [report outline](references/verification.md#review).
+   Name missing runtime evidence. Describe unobserved visual or UX effects as
+   intended. Claim gains only with matched evidence.
+7. **Close.** End with one status label. If you changed files, add this exact
+   last line: "Should I commit these changes on the current branch?"
+   Implementation approval covers edits only.
+   After an explicit yes to committing, include only files you changed. Ask before
+   including files with pre-existing uncommitted changes. Honor declines, stay on
+   the current branch, and never push.
 
 ## References
 
-Read only the rows that apply to the current step.
+Read only references relevant to this step.
 
 | When | Read |
 | --- | --- |
-| Assess a region with asynchronous content | [Loading decisions](references/assessment.md) |
-| Choose, repair, or build the shared layout for a proposed change | [Shared frames](references/shared-frame.md) |
-| A web-specific decision or approved web work | [React web](references/web.md) |
-| A native-specific decision or approved iOS or Android work | [React Native](references/native.md) |
-| Prepare or run checks for an approved change | [Verification](references/verification.md) |
-| The user asks to measure product benefit or rendering overhead | [Product measurement](references/measurement.md) |
+| Assess async loading | [Loading decisions](references/assessment.md) |
+| Choose or repair layout | [Shared Layout](references/shared-layout.md) |
+| Web decisions or changes | [React web](references/web.md) |
+| iOS or Android decisions or changes | [React Native](references/native.md) |
+| Plan checks or work after approval | [Verify and Review](references/verification.md) |
+| Measure product or rendering impact on request | [Measure Impact](references/measure-impact.md) |
 
 ## Proposal and Status
 
 Use one row per region and lifecycle. Include initial load, refresh, pagination,
 navigation, user actions, and empty, error, offline, or expired outcomes as applicable.
-Omit rows outside the requested scope. Give media its own row for reserved space
-and failure replacement. Show ready content while its media loads.
-Loaded data does not mean loaded images.
+Omit rows outside the requested scope.
 
 | Verdict | Use when |
 | --- | --- |
@@ -97,21 +103,18 @@ Loaded data does not mean loaded images.
 | --- | --- | --- | --- | --- |
 | <region> | <lifecycle> | <label> | <file:line or attributed supplied fact> | <change or reason for none> |
 
-- **Shared layout owner:** <component or frame to extract>
-- **Placeholders:** <reused or new lightweight components>
-- **State mapping:** <when placeholders appear, stay, or end>
+- **Plan:** <layout owner; placeholders; when they appear, stay, and end; dependency or structural changes (or none) with compatibility evidence>
 - **Affected consumers:** <other consumers of changed components>
-- **Dependencies or structural changes:** <none, or changes with compatibility evidence>
 - **Verification plan:** <behavior cases and repository checks>
 - **Unknowns:** <missing evidence, how to resolve it, and whether any speed or UX benefit was measured>
 ```
 
-Ask which concrete changes to approve only when proposing actionable work and approval
-is still needed. Close an in-scope report with one status label.
+Ask which actionable changes to approve when needed. In assess-only reports with
+actionable rows, state that implementation requires approval.
 
 ```text
 ASSESSED, NO CHANGES: No application edits.
-IMPLEMENTED, VERIFIED: All required checks passed.
+IMPLEMENTED, VERIFIED: Required checks passed, including observed runtime evidence for the changed loading behavior.
 IMPLEMENTED, VERIFICATION FAILED: A required check failed, even if others were blocked.
-IMPLEMENTED, VERIFICATION BLOCKED: Required evidence could not be collected.
+IMPLEMENTED, VERIFICATION BLOCKED: Name the missing evidence. Typecheck and build alone leave runtime verification blocked.
 ```
