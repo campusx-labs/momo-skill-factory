@@ -9,7 +9,11 @@ import { useDrawerOpener } from "@/hooks/use-drawer-opener";
  * Opens the skill drawer from a compact demo header. Desktop keeps the drawer
  * visible as a rail, so the button renders nothing there.
  */
-export function DrawerMenuButton() {
+export function DrawerMenuButton({
+	"aria-label": label = "Open skill drawer",
+}: {
+	"aria-label"?: string;
+} = {}) {
 	const isDesktop = useDesktopLayout();
 	const button = useRef<ComponentRef<typeof NativeView>>(null);
 	const openDrawer = useDrawerOpener();
@@ -20,7 +24,7 @@ export function DrawerMenuButton() {
 		<Button
 			ref={button}
 			className="w-[44px] min-h-[0px] h-[44px] p-[0px]"
-			aria-label="Open skill drawer"
+			aria-label={label}
 			onPress={() => openDrawer(() => button.current)}
 		>
 			<Menu size={23} />

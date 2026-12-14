@@ -61,6 +61,7 @@ The demos are optional and run without installing a skill.
 | --- | --- | --- |
 | Optimistic Updates | [optimistic-updates](skills/optimistic-updates/SKILL.md) | Instagram-style post likes in two modes: **Before** waits for the server, and **After** updates immediately and rolls back if the server rejects the change. |
 | Skeleton Screens | [skeleton-screens](skills/skeleton-screens/SKILL.md) | A fictional video feed with **Before** spinners and **After** skeletons. Thumbnails, the feed, and video details each load on their own. On web, you can switch between three UI setups. |
+| Haptics Feedback | [haptics-feedback](skills/haptics-feedback/SKILL.md) | A simulated ride with haptic cues for selection, pickup placement, driver assignment, and arrival. **Before** and **After** compare the same ride with haptics off and on. |
 
 ### 1. Set up
 
@@ -111,6 +112,16 @@ and rejects `http://127.0.0.1:3000`. If you already have an
 3. Try **Show more** and open a video to see its description and comments load
    independently. **Application setup** switches between Uniwind and React
    Native. The web app also offers React + CSS.
+
+**Haptics Feedback**
+
+1. Open **Haptics Feedback** from the drawer or visit [the demo route](http://localhost:3000/haptics-feedback).
+2. Change ride options, then choose **Pickup** and drag the pin to an entrance
+   or use the entrance buttons. Confirm the pickup and request a ride to see
+   the driver get assigned, approach, and arrive.
+3. Open ride settings to switch between **Before** and **After** or choose
+   **Replay ride**. Use a supported iOS or Android phone to feel the cues. The
+   web demo runs without haptics.
 
 ### Run on iOS or Android
 

@@ -1,6 +1,6 @@
 # Application assets
 
-## Browse social artwork
+## Browse demo artwork
 
 | Category | Images |
 | --- | --- |
@@ -11,6 +11,7 @@
 | [Video thumbnails](video-thumbnails/) | GTA VI cover, $1M in 30 days, five levels of Claude, iPhone 18 Pro, glass cabin, Bombay street food |
 | [Shorts](shorts/) | Three memes padded to 9:16 for portrait cards |
 | [Channel avatars](channel-avatars/) | Eight fictional channel emblems |
+| [Rides](rides/) | Auto rickshaw, white sedan, and white SUV cutouts |
 
 See the [artwork notices](../../../THIRD-PARTY-LICENSES) for meme sources.
 
@@ -27,6 +28,9 @@ maps video artwork and channel avatar IDs to bundled images. Lettered thumbnails
 lead the feed; travel and entertainment images fill later pages, and Shorts mix
 those images with padded memes. Edit its
 fictional catalog in [the Express seed data](../../express/src/features/skeleton-screens/data.ts).
+The [Haptics Feedback registry](../src/constants/haptics-feedback/artwork.ts)
+maps ride options to the bundled vehicles. Its map uses locally drawn SVG
+streets, buildings, parks, and labels.
 When moving an asset, update its imports, configuration, and attribution.
 
 ## Artwork sources
@@ -40,6 +44,7 @@ When moving an asset, update its imports, configuration, and attribution.
 | `video-thumbnails/gta-vi-cover.jpg` | User-supplied copy of Rockstar Games' Grand Theft Auto VI cover art, cropped to 16:9 without the publisher watermark. Not licensed. |
 | `video-thumbnails/iphone-18-pro.jpg` | User-supplied phone product render, cropped to 16:9. Source and rights unverified. |
 | `shorts/*.jpg` | The matching `memes/` images scaled and padded with black. |
+| `rides/auto.png`, `rides/sedan.png`, `rides/suv.png` | Built-in OpenAI ImageGen, 14 November 2026. The prompts describe a green-and-yellow three-wheeler, white four-door sedan, and white six-seat SUV. User-supplied examples served as visual direction. Each original 1254 × 1254 PNG retains its alpha channel. See the exact prompts in [provenance.json](provenance.json). |
 | `branding/instagram/instagram-wordmark.svg`, `branding/instagram/instagram-wordmark.png` | Wikimedia Commons SVG and a white PNG made from it. |
 
 Skeleton Screens JPEGs were encoded at quality 85 with macOS `sips`. Channel
@@ -47,7 +52,7 @@ avatars were resized to 144 × 144 pixels. Thumbnails and Shorts retain their
 dimensions.
 
 [provenance.json](provenance.json) records sources, dimensions, hashes, and
-applicable prompts for twenty-five generated, edited, or supplied images. The demo uses
+applicable prompts for twenty-eight generated, edited, or supplied images. The demo uses
 fictional account and channel names. A Shutterstock preview served as visual direction only,
 with no source image supplied to generation.
 

@@ -37,6 +37,21 @@
 	--color-video-brand: #ff0033;
 	--color-skeleton: #353535;
 
+	--color-ride-map: #e5e9e8;
+	--color-ride-block: #d9e0de;
+	--color-ride-road: #ffffff;
+	--color-ride-road-edge: #ced7d5;
+	--color-ride-park: #c5dfa5;
+	--color-ride-map-label: #527582;
+	--color-ride-route: #3d4650;
+	--color-ride-surface: #171717;
+	--color-ride-selected: #222222;
+	--color-ride-muted: #92979a;
+	--color-ride-accent: #8de4b5;
+	--color-ride-badge: #315f9f;
+	--color-ride-map-detail: #ccd5d3;
+	--color-ride-location: #319bc2;
+
 	--color-control-background: #242424;
 	--color-control-hover: #333333;
 	--color-control-press: #424242;
