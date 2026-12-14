@@ -1,0 +1,4 @@
+interface:
+  display_name: "Haptics Feedback"
+  short_description: "Plan, implement, and audit UI haptics"
+  default_prompt: "Use $haptics-feedback to plan, implement, or audit standard haptic feedback for this interaction on its target platforms."

@@ -1,4 +1,4 @@
-import { Instagram, Youtube } from "@/components/common/demo-brand-logos";
+import { Instagram, Uber, Youtube } from "@/components/common/demo-brand-logos";
 
 export const demos = [
 	{
@@ -16,5 +16,13 @@ export const demos = [
 		skill: "skeleton-screens",
 		number: "02",
 		icon: Youtube,
+	},
+	{
+		slug: "haptics-feedback",
+		routeName: "haptics-feedback/index",
+		title: "Haptics Feedback",
+		skill: "haptics-feedback",
+		number: "03",
+		icon: Uber,
 	},
 ] as const;

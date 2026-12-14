@@ -64,6 +64,14 @@ YouTube name and logo:
   YouTube or Google. Review brand use before release.
   https://brand.youtube/
 
+Uber name and wordmark:
+  The Haptics Feedback demo uses the Uber wordmark from Simple Icons in the
+  drawer. The Simple Icons artwork is distributed under CC0 1.0. Uber retains
+  its trademark rights. Momo Skill Factory is unaffiliated with Uber. Review
+  brand use before release.
+  https://github.com/simple-icons/simple-icons/blob/develop/icons/uber.svg
+  https://github.com/simple-icons/simple-icons/blob/develop/LICENSE.md
+
 Momo Skill Factory logo:
   apps/expo/assets/branding/momo-with-glasses-transparent.png
   The maintainer supplied the Momo artwork. Launcher icons and the favicon
@@ -80,7 +88,7 @@ Momo Skill Factory banner:
   are not yet recorded. Review their licenses before release.
 
 Demo artwork:
-  apps/expo/assets/provenance.json records twenty-five generated,
+  apps/expo/assets/provenance.json records twenty-eight generated,
   edited, or supplied images. quote-cards/notes-02.png and quote-cards/notes-03.png are existing typography
   cards with their ocean-photo avatars replaced by the violet DP monogram from
   quote-cards/notes-01.png. The versions in commit b5bd285 still contain the ocean
@@ -90,6 +98,7 @@ Demo artwork:
   and adds the generated travel/kashmir-shikara.jpg. Its Shorts shelf mixes
   those images with shorts/, three memes from memes/ padded to 9:16, so the
   meme notices below apply to them.
+  The Haptics Feedback demo uses three generated vehicle cutouts in rides/.
   First-party rights follow the demo and evaluation terms in LICENSE.
   Generation does not establish exclusive rights or clearance of third-party
   claims.
@@ -137,7 +146,7 @@ Incredible India campaign name:
 
 Fonts and icons:
   Inter uses SIL Open Font License 1.1. Lucide and Feather notices appear
-  below. Thirty-four icons come from lucide-react-native@1.72.0. The
+  below. Forty-five icons come from lucide-react-native@1.72.0. The
   Instagram and YouTube icons use instagram.svg and youtube.svg from
   lucide-static@0.577.0, the last Lucide release with brand icons. Verify the
   notices for the actual release files.
@@ -880,6 +889,7 @@ expo-crypto@58.0.9 / LICENSE
 expo-file-system@58.0.15 / LICENSE
 expo-font@58.0.12 / LICENSE
 expo-glass-effect@58.0.6 / LICENSE
+expo-haptics@58.0.8 / LICENSE
 expo-image@58.0.19 / LICENSE
 expo-keep-awake@58.0.4 / LICENSE
 expo-linking@58.0.17 / LICENSE
@@ -1618,7 +1628,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 ===============================================================================
 
 Used in apps/expo/src/components/ui/icon/ and
-apps/expo/src/components/common/demo-brand-logos.tsx. Thirty-four icons are
+apps/expo/src/components/common/demo-brand-logos.tsx. Forty-five icons are
 imported from lucide-react-native@1.72.0 in ui/icon/lucide.ts (Home uses house,
 MoreHorizontal uses ellipsis and Trash2 uses trash). demo-brand-logos.tsx
 redraws instagram.svg and youtube.svg from lucide-static@0.577.0, under its

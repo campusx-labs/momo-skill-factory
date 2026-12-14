@@ -60,10 +60,11 @@
 - Group components, hooks, API clients, and constants by demo feature.
   Keep demo server clients and shared transport in `src/api/` and focused
   utilities without network access in `src/lib/`.
-  Use skill slugs for feature names, including `optimistic-updates` and
-  `skeleton-screens`. Name feature files, exports, and shared types after the
-  content they handle (post, video). Brand names appear only in visible text,
-  brand icons and assets, API paths, and the router mounted on each path.
+  Use skill slugs for feature names, including `optimistic-updates`,
+  `skeleton-screens`, and `haptics-feedback`. Name feature files, exports, and
+  shared types after the content they handle (post, video). Brand names appear
+  only in visible text, brand icons and assets, API paths, and the router
+  mounted on each path.
   Keep query keys, storage keys, state, resets, and simulation controls scoped
   to each feature.
 - Use regular `.ts` backend files with Bun. Keep the Express entry point at

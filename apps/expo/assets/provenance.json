@@ -228,6 +228,36 @@
 			"method": "edit",
 			"prompt": null,
 			"reference": "memes/programmer-at-the-movies.png scaled to 720px wide and padded with black to 9:16. No generation."
+		},
+		{
+			"file": "rides/auto.png",
+			"sha256": "ccb1b08df75cb76f93839b050093fb38f3e33801cd1c0526203080efec68b60a",
+			"width": 1254,
+			"height": 1254,
+			"method": "generate",
+			"prompt": "Use case: stylized-concept. Create ONE polished 3D product icon of a recognizable Indian green-and-yellow three-wheeled auto rickshaw for a premium ride-hailing app. Front three-quarter view, front faces toward lower right, vehicle's passenger opening visible at right rear. Yellow upper front band, emerald green lower body, black fabric canopy, clear pale blue windshield, single front wheel and two rear wheels, realistic proportions, round headlamp, small mirrors, clean rounded surfaces, soft ambient studio lighting, subtle contact shadow. Match the quality and visual language of a tasteful white 3D sedan app icon, not flat clip art, not chunky pixel art. Isolated single complete vehicle centered in a square with generous 12 percent transparent padding; fill about 76 percent of width. Fully TRANSPARENT background and alpha, no ground plane, no square backdrop. No person, no text, no logo, no license text, no watermark. Must remain immediately recognizable at 64 pixels wide. Original design.",
+			"reference": "User-supplied vehicle examples served as visual direction. Source examples are outside this repository.",
+			"generated_on": "2026-11-14"
+		},
+		{
+			"file": "rides/sedan.png",
+			"sha256": "af7881e9fc38e13fb7ad1d96daff7fa7a9a352fcb07918e5ecee4f28f6e18a8b",
+			"width": 1254,
+			"height": 1254,
+			"method": "generate",
+			"prompt": "Use case: stylized-concept. Create ONE refined 3D product icon of a modern WHITE FOUR-DOOR SEDAN for a premium ride-hailing app. Front three-quarter camera view looking down gently from above; front bumper points lower right, left side and windshield visible. Smooth white body, charcoal glass windows, black tires, neat alloy hubs, discreet mirrors and soft rounded edges, realistic sedan proportions (not hatchback). Clean premium clay/product-render aesthetic with subtle realistic shading, small tidy highlights, soft studio lighting and minimal contact shadow, restrained detail readable at 64 pixels wide. Isolated complete car centered in a square, generous 12 percent transparent padding; vehicle fills about 76 percent of width. Fully TRANSPARENT background and alpha; no ground plane, no square background. No people, no words, no logo, no license text, no watermark. Original design.",
+			"reference": "User-supplied vehicle examples served as visual direction. Source examples are outside this repository.",
+			"generated_on": "2026-11-14"
+		},
+		{
+			"file": "rides/suv.png",
+			"sha256": "7aa875089f1c67f41e75de1f2de33d435ffb8164da64522c1a9c4f164109a002",
+			"width": 1254,
+			"height": 1254,
+			"method": "generate",
+			"prompt": "Use case: stylized-concept. Create ONE refined 3D product icon of a modern WHITE SIX-SEAT SUV / MPV for the XL option in a premium ride-hailing app. Match a clean white sedan product-render family. Front three-quarter camera view looking down gently from above; front bumper points lower right, left side and windshield visible. Taller roof and longer cabin with three side windows, smooth white body, charcoal glass, black tires, tidy alloy hubs, subtle mirrors, restrained chrome, realistic SUV proportions. Tasteful smooth 3D illustration, soft studio lighting, gentle realistic shading and minimal contact shadow. Isolated complete vehicle centered in a square with generous 12 percent transparent padding; fills about 76 percent of width. Must read clearly at 64 pixels wide. Fully TRANSPARENT background and alpha, no ground plane or square backdrop. No people, no words, no logo, no license text, no watermark. Original design.",
+			"reference": "User-supplied vehicle examples served as visual direction. Source examples are outside this repository.",
+			"generated_on": "2026-11-14"
 		}
 	]
 }

@@ -32,8 +32,10 @@ first. The installer may omit that file when it copies a skill.
 | --- | --- | --- | --- |
 | [optimistic-updates](skills/optimistic-updates/SKILL.md) | Assess, implement, and test optimistic updates in React and React Native, including Expo. | Non-Convex API data must use TanStack Query. If it uses another client, the skill proposes a migration and stops if you decline. Existing Convex data stays on Convex. | `npx skills@1.7.4 add campusx-labs/momo-skill-factory --skill optimistic-updates --agent codex --copy` |
 | [skeleton-screens](skills/skeleton-screens/SKILL.md) | Assess missing or broken loading placeholders in React and React Native, including Expo. Implement and verify approved changes. | No setup needed. The skill works with your existing data client and UI kit. | `npx skills@1.7.4 add campusx-labs/momo-skill-factory --skill skeleton-screens --agent codex --copy` |
+| [haptics-feedback](skills/haptics-feedback/SKILL.md) | Plan, add, or review standard UI haptics in Expo and on the web. | Specify the interaction and target platforms. Ask for a plan if you want to review it before edits. | `npx skills@1.7.4 add campusx-labs/momo-skill-factory --skill haptics-feedback --agent codex --copy` |
 
-Each skill asks for your approval before making changes.
+Each skill needs your approval before making changes. For `haptics-feedback`, a
+direct request to implement supplies that approval.
 
 The install commands use `--agent codex`. Replace `codex` with the value for
 your agent:
@@ -59,6 +61,7 @@ The demos are optional and run without installing a skill.
 | --- | --- | --- |
 | Optimistic Updates | [optimistic-updates](skills/optimistic-updates/SKILL.md) | Instagram-style post likes in two modes: **Before** waits for the server, and **After** updates immediately and rolls back if the server rejects the change. |
 | Skeleton Screens | [skeleton-screens](skills/skeleton-screens/SKILL.md) | A fictional video feed with **Before** spinners and **After** skeletons. Thumbnails, the feed, and video details each load on their own. On web, you can switch between three UI setups. |
+| Haptics Feedback | [haptics-feedback](skills/haptics-feedback/SKILL.md) | A simulated ride with haptic cues for selection, pickup placement, driver assignment, and arrival. **Before** and **After** compare the same ride with haptics off and on. |
 
 ### 1. Set up
 
@@ -109,6 +112,16 @@ and rejects `http://127.0.0.1:3000`. If you already have an
 3. Try **Show more** and open a video to see its description and comments load
    independently. **Application setup** switches between Uniwind and React
    Native. The web app also offers React + CSS.
+
+**Haptics Feedback**
+
+1. Open **Haptics Feedback** from the drawer or visit [the demo route](http://localhost:3000/haptics-feedback).
+2. Change ride options, then choose **Pickup** and drag the pin to an entrance
+   or use the entrance buttons. Confirm the pickup and request a ride to see
+   the driver get assigned, approach, and arrive.
+3. Open ride settings to switch between **Before** and **After** or choose
+   **Replay ride**. Use a supported iOS or Android phone to feel the cues. The
+   web demo runs without haptics.
 
 ### Run on iOS or Android
 
