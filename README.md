@@ -53,12 +53,12 @@ checkout.
 
 ## Try the demo
 
-The demo is optional. You don't need it to use a skill, and it runs without
-installing one.
+The demos are optional and run without installing a skill.
 
 | Demo | Skill | What it shows |
 | --- | --- | --- |
 | Optimistic Updates | [optimistic-updates](skills/optimistic-updates/SKILL.md) | Instagram-style post likes in two modes: **Before** waits for the server, and **After** updates immediately and rolls back if the server rejects the change. |
+| Skeleton Screens | [skeleton-screens](skills/skeleton-screens/SKILL.md) | A fictional video feed with **Before** spinners and **After** skeletons. Thumbnails, the feed, and video details each load on their own. On web, you can switch between three UI setups. |
 
 ### 1. Set up
 
@@ -89,7 +89,9 @@ and rejects `http://127.0.0.1:3000`. If you already have an
 `apps/express/.env`, make sure it sets `PORT=8080` and
 `CORS_ORIGINS=http://localhost:3000`.
 
-### 3. Try it
+### 3. Try the demos
+
+**Optimistic Updates**
 
 1. In **Before**, like a post. The heart and count update after the server
    confirms.
@@ -98,6 +100,15 @@ and rejects `http://127.0.0.1:3000`. If you already have an
 3. Close settings and like a post again. The heart and count update
    immediately, then roll back when the server rejects the change.
 4. You'll see a **Like undone** notice with a **Retry** action.
+
+**Skeleton Screens**
+
+1. Open **Skeleton Screens** from the drawer or visit [the demo route](http://localhost:3000/skeleton-screens).
+2. Choose **You** to open loading settings. Pick **Before** or **After**,
+   set the feed speed and image scenario, then select **Replay first load**.
+3. Try **Show more** and open a video to see its description and comments load
+   independently. **Application setup** switches between Uniwind and React
+   Native. The web app also offers React + CSS.
 
 ### Run on iOS or Android
 
@@ -120,7 +131,7 @@ Useful references while you work:
 - [Skill catalog](skills/README.md)
 - [Expo assets](apps/expo/assets/README.md)
 - [Express backend](apps/express/README.md)
-- [Shared API types](packages/contracts/src/optimistic-updates.ts)
+- [Shared API types](packages/contracts/src)
 - [Changelog](CHANGELOG.md)
 
 To report a vulnerability, follow [SECURITY.md](SECURITY.md) instead of opening
@@ -133,10 +144,10 @@ a public issue.
 This is a source-available project. Mohini Chauhan licenses it under the
 custom [Restricted Use License](LICENSE).
 CampusX is the project affiliation. You may use and privately adapt the skills
-to build and sell your own apps. You may run the demo locally for evaluation
-or demonstration and share screenshots or recordings to explain it. Credit
+to build and sell your own apps. You may run the demos locally for evaluation
+or demonstration and share screenshots or recordings to explain them. Credit
 Momo Skill Factory and Mohini Chauhan and respect third-party rights.
-Redistributing the skills or demo files, or using the demo in a product,
+Redistributing the skills or demo files, or using a demo in a product,
 requires separate written permission.
 
 See [THIRD-PARTY-LICENSES](THIRD-PARTY-LICENSES) for upstream terms, artwork sources,

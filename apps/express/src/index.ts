@@ -4,6 +4,7 @@ import cors from "cors";
 import express, { type ErrorRequestHandler } from "express";
 import helmet from "helmet";
 import { createInstagramRouter } from "./features/optimistic-updates/routes";
+import { createYoutubeRouter } from "./features/skeleton-screens/routes";
 
 /** Environment-backed addresses with safe local binding defaults. */
 const portValue = process.env.PORT ?? "8080";
@@ -107,6 +108,7 @@ app.get("/health", (_request, response) => {
 });
 
 app.use("/api/instagram/instances", createInstagramRouter());
+app.use("/api/youtube/videos", createYoutubeRouter());
 
 app.use((_request, response) => {
 	response.status(404).json({ error: "Not found" });

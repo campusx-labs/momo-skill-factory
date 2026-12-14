@@ -1,12 +1,12 @@
 import { setTimeout as delay } from "node:timers/promises";
 import type {
-	InstagramErrorCode,
 	InstanceAllocationRequest,
 	LikePostRequest,
 	Post,
+	PostFeedErrorCode,
 } from "@momo/contracts/optimistic-updates";
 import express, { type RequestHandler, Router } from "express";
-import { getInitialPostState, getInstagramInstance } from "./data";
+import { getInitialPostState, getPostFeedInstance } from "./data";
 
 /** Mutable post fields retained per instance, without duplicating feed content. */
 type PostState = Pick<Post, "liked" | "revision">;
@@ -16,7 +16,7 @@ type WriteResult =
 	| { status: 200; changes: ReadonlyMap<string, PostState> }
 	| {
 			status: number;
-			body: { error: string; rejected: true; code?: InstagramErrorCode };
+			body: { error: string; rejected: true; code?: PostFeedErrorCode };
 	  };
 
 /** Router-private allocation, like changes, expiry, and idempotency bookkeeping. */
@@ -253,7 +253,7 @@ export function createInstagramRouter() {
 			}
 			existing.state.expiresAt = Date.now() + INSTANCE_LIFETIME_MS;
 			response.json(
-				getInstagramInstance(existing.instanceId, existing.state.changes),
+				getPostFeedInstance(existing.instanceId, existing.state.changes),
 			);
 			return;
 		}
@@ -293,7 +293,7 @@ export function createInstagramRouter() {
 			operations: new Map(),
 		};
 		instances.set(id, state);
-		response.status(201).json(getInstagramInstance(id, state.changes));
+		response.status(201).json(getPostFeedInstance(id, state.changes));
 	};
 
 	/** Returns the current snapshot and renews the instance inactivity deadline. */
@@ -307,7 +307,7 @@ export function createInstagramRouter() {
 			return;
 		}
 		state.expiresAt = Date.now() + INSTANCE_LIFETIME_MS;
-		response.json(getInstagramInstance(request.params.id, state.changes));
+		response.json(getPostFeedInstance(request.params.id, state.changes));
 	};
 
 	/** Replays a retained reset, or replaces an idle instance in its existing quota slot. */
@@ -332,7 +332,7 @@ export function createInstagramRouter() {
 			}
 			existing.state.expiresAt = Date.now() + INSTANCE_LIFETIME_MS;
 			response.json(
-				getInstagramInstance(existing.instanceId, existing.state.changes),
+				getPostFeedInstance(existing.instanceId, existing.state.changes),
 			);
 			return;
 		}
@@ -362,7 +362,7 @@ export function createInstagramRouter() {
 		state.operations.clear();
 		state.expiresAt = Date.now() + INSTANCE_LIFETIME_MS;
 		instances.set(id, state);
-		response.json(getInstagramInstance(id, state.changes));
+		response.json(getPostFeedInstance(id, state.changes));
 	};
 
 	/**
@@ -418,7 +418,7 @@ export function createInstagramRouter() {
 			.status(result.status)
 			.json(
 				"changes" in result
-					? getInstagramInstance(request.params.id, result.changes)
+					? getPostFeedInstance(request.params.id, result.changes)
 					: result.body,
 			);
 	};

@@ -1,5 +1,5 @@
-import "../global.css";
-import "../heroui-styles";
+import "../styles/global.css";
+import "../styles/heroui-styles";
 import { Slot } from "expo-router";
 import { AppProviders } from "@/components/common/app-providers";
 

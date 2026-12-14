@@ -4,6 +4,6 @@ const { withUniwindConfig } = require("uniwind/metro");
 const config = getDefaultConfig(__dirname);
 
 module.exports = withUniwindConfig(config, {
-	cssEntryFile: "./src/global.css",
+	cssEntryFile: "./src/styles/global.css",
 	dtsFile: "./src/uniwind-types.d.ts",
 });

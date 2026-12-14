@@ -34,7 +34,7 @@ export type Post = {
 };
 
 /** Complete API snapshot containing the feed and composer choices. */
-export type InstagramInstance = {
+export type PostFeedInstance = {
 	id: string;
 	posts: Post[];
 	artworks: ArtworkOption[];
@@ -55,7 +55,7 @@ export type LikePostRequest = {
 };
 
 /** Error codes that select feed reload or instance-restart recovery. */
-export type InstagramErrorCode = "instance_expired" | "revision_conflict";
+export type PostFeedErrorCode = "instance_expired" | "revision_conflict";
 
 /** Stable client-generated ID, reused when creating or resetting a demo instance. */
 export type InstanceAllocationRequest = { instanceId: string };

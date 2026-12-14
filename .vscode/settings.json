@@ -24,7 +24,7 @@
 	"files.autoSave": "afterDelay",
 	"files.autoSaveDelay": 1000,
 	"files.associations": {
-		"**/apps/expo/src/global.css": "tailwindcss"
+		"**/apps/expo/src/styles/global.css": "tailwindcss"
 	},
 	"chatgpt.openOnStartup": true,
 	"tailwindCSS.classAttributes": [

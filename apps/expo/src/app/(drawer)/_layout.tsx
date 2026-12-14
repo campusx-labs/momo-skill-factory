@@ -14,12 +14,17 @@ import {
 	useRef,
 	useState,
 } from "react";
-import { type View as NativeView, Platform } from "react-native";
+import {
+	type View as NativeView,
+	Platform,
+	ScrollView,
+	View,
+} from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { BrandLogo } from "@/components/common/brand-logo";
 import { BlurSurface } from "@/components/ui/blur-surface";
-import { PanelLeftClose } from "@/components/ui/icons";
-import { Button, ScrollView, View } from "@/components/ui/tailwind-controls";
+import { Button } from "@/components/ui/button";
+import { PanelLeftClose } from "@/components/ui/icon";
 import { Text } from "@/components/ui/text";
 import { Tooltip } from "@/components/ui/tooltip";
 import { demos } from "@/constants/demo-registry";
@@ -116,7 +121,7 @@ function AppDrawerContent({
 					aria-current={isActive ? "page" : undefined}
 					onPress={() => handleNavigate(reel.routeName)}
 				>
-					<View className="flex flex-row items-center web:transition-all web:duration-100 web:ease-[ease]">
+					<View className="flex flex-row flex-1 min-w-[0px] items-center pr-[12px] web:transition-all web:duration-100 web:ease-[ease]">
 						<View className="flex flex-col w-[44px] h-[44px] items-center justify-center shrink-[0]">
 							<reel.icon
 								size={isDesktop ? 18 : 20}
@@ -132,7 +137,7 @@ function AppDrawerContent({
 										? "shrink-[1] text-surface-primary"
 										: "shrink-[1] text-label-primary"
 								}
-								size="body"
+								size="subheadline"
 								emphasized={isActive}
 								numberOfLines={1}
 							>
@@ -149,7 +154,7 @@ function AppDrawerContent({
 		<BlurSurface
 			blurTarget={blurTarget}
 			className={
-				isDesktop ? (isExpanded ? "w-[208px] z-[1]" : "w-16 z-[1]") : "w-full"
+				isDesktop ? (isExpanded ? "w-[240px] z-[1]" : "w-16 z-[1]") : "w-full"
 			}
 			style={{
 				borderRadius: isWeb ? 16 : 0,
