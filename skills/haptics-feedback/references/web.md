@@ -20,9 +20,13 @@ limitation rather than inventing a custom vibration pattern.
 - Access `navigator.vibrate` only in browser execution and feature-detect it.
   Missing support is a normal silent fallback. Calling it successfully does not
   establish that hardware played the pulse.
-- Playback requires prior user activation and can be suppressed by the browser
-  or device. A confirmed async outcome still belongs at completion; do not move
-  success to the initial press to bypass delivery restrictions.
+- Report which targets lack playback for the selected route. The Vibration API
+  is unavailable in Safari, iOS browsers, and Firefox (Firefox for Android
+  exposes the method but does not vibrate). On supported browsers, playback
+  requires sticky user activation: a prior tap, click, or key press on the
+  page. Playback can still be suppressed. A confirmed async outcome still
+  belongs at completion; do not move success to the initial press to bypass
+  delivery restrictions.
 - Use the semantic interaction handler or an explicit, guarded transition.
   Never invoke haptics during render. React effects may rerun in development;
   avoid using mount or a broad state effect as a stand-in for a one-time action.

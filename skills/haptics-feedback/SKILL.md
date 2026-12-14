@@ -1,7 +1,7 @@
 ---
 name: haptics-feedback
 license: Momo Skill Factory Restricted Use License 1.0 (see skills/LICENSE in the source catalog)
-description: Plan, implement, or audit standard UI haptic feedback for selections, gestures, snaps, and action outcomes. Use for interaction haptics, including Android action-based feedback and basic browser vibration.
+description: Plan, implement, or audit standard UI haptic feedback for selections, gestures, snaps, and action outcomes. Use when a request concerns how an interaction feels to touch (haptics, vibration, ticks, buzzes), including Android action-based feedback and basic browser vibration. Not for visual animation or sound alone.
 ---
 
 # Haptics Feedback
@@ -19,7 +19,8 @@ Use the system preset's duration. On web, allow one brief vibration pulse when
 it serves the intended benefit. Custom waveforms, authored pulse sequences,
 continuous effects, texture simulation, and specialised hardware are outside
 this skill. Explain the boundary when requested and offer a suitable standard
-effect if one exists; do not silently substitute it.
+effect if one exists; do not silently substitute it. Do not offer to build the
+excluded effect as a follow-up.
 
 ## Choose the requested work
 
@@ -54,8 +55,12 @@ and fallback. Reuse a supplied specification and resolve only missing decisions.
 Before editing application code, implementation inspects the app and presents
 a concrete implementation outline: integration points/files, APIs and platform
 mappings, necessary dependency/configuration changes, safeguards, and checks.
-Keep both outputs proportional to the interaction; chat is sufficient unless
-the user requests a file or the work warrants a persistent document.
+Write the outline in chat before the first application edit, then continue; an
+outline that first appears in the final report does not satisfy this. Keep
+edits within the outline. If the requested interaction requires an additional
+change, state what will change and why before making it. Keep both outputs
+proportional to the interaction; chat is sufficient unless the user requests a
+file or the work warrants a persistent document.
 
 For a request to prepare work for review or wait for approval, present the
 specification and outline together and stop before application edits. An

@@ -17,9 +17,23 @@ Check the action's meaning rather than substituting a generic impact by name.
 `Segment_Frequent_Tick` serves dense choices and may remain silent when hardware
 cannot produce a sufficiently subtle effect. Do not defeat that fallback.
 
+Each action has a minimum Android version: `Confirm` and `Reject` need Android
+11 (API 30); `Toggle_On`, `Toggle_Off`, `Drag_Start`, `Segment_Tick`, and
+`Segment_Frequent_Tick` need Android 14 (API 34). Check any other chosen action
+against the Android API reference. Below the minimum, the native call rejects
+rather than falling back; `expo-haptics` releases before 55.0.0 (SDK 54 and
+earlier) can leave that rejection unhandled even when the caller catches it.
+Compare each action's minimum with the app's supported Android range and check
+`Platform.Version` before calling. Below the minimum, skip the call or use an
+available standard action with the same meaning. Report the choice and the
+affected versions.
+
 Keep existing built-in feedback. Use preset duration; do not emulate effects
 with timers. Split platform mappings when needed and never invoke an
-Android-only API on iOS or web. Expo web inherits [browser limits](web.md).
+Android-only API on iOS or web. For Expo web, follow [browser delivery](web.md)
+and check the installed `expo-haptics` version. Version 55.0.12 added an iOS
+Safari fallback using a hidden checkbox; iOS 26.5 blocked that technique, so
+treat iOS Safari as silent unless verified on a device.
 
 ## Integration and evidence
 
@@ -42,3 +56,5 @@ documentation for the application's SDK. Use `latest` as a navigation entry,
 not proof that its APIs exist in the app. Search only the unresolved topic if
 the versioned page cannot be located directly. If a required method is missing,
 verify a compatible standard alternative rather than forcing a package upgrade.
+Do not write a native module or patch the package to reach a missing action;
+report the gap and the compatible alternative.
