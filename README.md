@@ -34,7 +34,8 @@ first. The installer may omit that file when it copies a skill.
 | [skeleton-screens](skills/skeleton-screens/SKILL.md) | Assess missing or broken loading placeholders in React and React Native, including Expo. Implement and verify approved changes. | No setup needed. The skill works with your existing data client and UI kit. | `npx skills@1.7.4 add campusx-labs/momo-skill-factory --skill skeleton-screens --agent codex --copy` |
 | [haptics-feedback](skills/haptics-feedback/SKILL.md) | Plan, add, or review standard UI haptics in Expo and on the web. | Specify the interaction and target platforms. Ask for a plan if you want to review it before edits. | `npx skills@1.7.4 add campusx-labs/momo-skill-factory --skill haptics-feedback --agent codex --copy` |
 
-Each skill asks for your approval before making changes.
+Each skill needs your approval before making changes. For `haptics-feedback`, a
+direct request to implement supplies that approval.
 
 The install commands use `--agent codex`. Replace `codex` with the value for
 your agent:

@@ -15,15 +15,16 @@ skill on their own when a request matches its description.
 
 ## How a skill works
 
-1. **Assess.** The agent reads the code you point it at and proposes concrete
-   changes, with evidence from your code for each one. It may recommend no change.
-2. **Wait for approval.** Nothing is edited until you approve the plan. New
-   dependencies and migrations need their own approval.
-3. **Implement and verify.** The agent makes the approved changes and runs your
-   project's checks. It reports what it verified and what it could not check,
-   such as a test on a real device.
+1. **Assess.** When planning is needed, the agent reads the code you point it at
+   and proposes concrete changes. It may recommend no change.
+2. **Get approval.** `optimistic-updates` and `skeleton-screens` ask for approval
+   before editing. A direct request to implement with `haptics-feedback`
+   supplies that approval.
+3. **Implement and verify.** The agent makes the approved changes, reviews them,
+   and runs your project's checks. It reports what it verified and what it could
+   not check, such as a test on a real device.
 
-Each skill then reviews its changes, asks before committing, and never pushes.
+`optimistic-updates` and `skeleton-screens` ask before committing and never push.
 
 ## What is in a skill folder
 
