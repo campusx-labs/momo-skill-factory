@@ -60,7 +60,7 @@ export default function RideScreen() {
 				>
 					{!desktop && (
 						<View className="rounded-full bg-ride-surface">
-							<DrawerMenuButton aria-label="Open demo navigation" />
+							<DrawerMenuButton />
 						</View>
 					)}
 					<View className="flex-1" pointerEvents="none" />

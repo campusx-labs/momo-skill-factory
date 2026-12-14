@@ -74,7 +74,8 @@ export function RideSheet({
 	const handlePan = Gesture.Pan()
 		.enabled(selecting && !desktop)
 		.minDistance(12)
-		.onEnd((event) => {
+		.onEnd((event, success) => {
+			if (!success) return;
 			if (event.translationY < -24) scheduleOnRN(onExpandedChange, true);
 			else if (event.translationY > 24) scheduleOnRN(onExpandedChange, false);
 		});

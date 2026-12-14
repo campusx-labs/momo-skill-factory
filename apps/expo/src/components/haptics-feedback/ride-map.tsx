@@ -143,7 +143,8 @@ export function RideMap({
 				),
 			);
 		})
-		.onEnd(() => {
+		.onEnd((_event, success) => {
+			if (!success) return;
 			let index = 0,
 				distance = Number.POSITIVE_INFINITY;
 			for (let i = 0; i < pickupPoints.length; i++) {

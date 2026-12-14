@@ -37,9 +37,14 @@ export function Youtube(props: IconProps) {
 }
 
 /** Uber wordmark from Simple Icons: github.com/simple-icons/simple-icons/blob/develop/icons/uber.svg */
-export function Uber(props: IconProps) {
+export function Uber({ size = 24, ...props }: IconProps) {
 	return (
-		<Icon {...props} viewBox="0 0 24 24">
+		<Icon
+			{...props}
+			width={Math.min(size * 1.4, 28)}
+			height={size}
+			viewBox="0 7.9 24 8.2"
+		>
 			<Path
 				fill="currentColor"
 				stroke="none"

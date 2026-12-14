@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { Platform, View } from "react-native";
 import { Button } from "@/components/ui/button";
 import { RotateCcw, SlidersHorizontal, X } from "@/components/ui/icon";
@@ -7,21 +7,15 @@ import {
 	ToolDrawer,
 	ToolDrawerCloseButton,
 	ToolDrawerTrigger,
-	type ToolDrawerTriggerHandle,
 } from "@/components/ui/tool-drawer";
 import type { RideDemo } from "@/hooks/haptics-feedback/use-ride-demo";
 
 export function RideDemoControls({ demo }: { demo: RideDemo }) {
 	const [open, setOpen] = useState(false);
-	const trigger = useRef<ToolDrawerTriggerHandle | null>(null);
 
 	function handleReplay() {
 		demo.reset();
 		setOpen(false);
-	}
-
-	function handleClosed() {
-		if (Platform.OS === "web") trigger.current?.focus();
 	}
 
 	return (
@@ -29,12 +23,9 @@ export function RideDemoControls({ demo }: { demo: RideDemo }) {
 			aria-label="Ride haptics settings"
 			isOpen={open}
 			onOpenChange={setOpen}
-			onClosed={handleClosed}
+			onClosed={() => {}}
 			trigger={
 				<ToolDrawerTrigger
-					ref={(target) => {
-						trigger.current = target;
-					}}
 					isOpen={open}
 					aria-label="Open ride haptics settings"
 					className="size-11 rounded-full bg-ride-surface p-0"
