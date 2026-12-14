@@ -32,6 +32,7 @@ first. The installer may omit that file when it copies a skill.
 | --- | --- | --- | --- |
 | [optimistic-updates](skills/optimistic-updates/SKILL.md) | Assess, implement, and test optimistic updates in React and React Native, including Expo. | Non-Convex API data must use TanStack Query. If it uses another client, the skill proposes a migration and stops if you decline. Existing Convex data stays on Convex. | `npx skills@1.7.4 add campusx-labs/momo-skill-factory --skill optimistic-updates --agent codex --copy` |
 | [skeleton-screens](skills/skeleton-screens/SKILL.md) | Assess missing or broken loading placeholders in React and React Native, including Expo. Implement and verify approved changes. | No setup needed. The skill works with your existing data client and UI kit. | `npx skills@1.7.4 add campusx-labs/momo-skill-factory --skill skeleton-screens --agent codex --copy` |
+| [haptics-feedback](skills/haptics-feedback/SKILL.md) | Plan, add, or review standard UI haptics in Expo and on the web. | Specify the interaction and target platforms. Ask for a plan if you want to review it before edits. | `npx skills@1.7.4 add campusx-labs/momo-skill-factory --skill haptics-feedback --agent codex --copy` |
 
 Each skill asks for your approval before making changes.
 
